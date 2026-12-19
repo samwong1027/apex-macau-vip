@@ -1,0 +1,2218 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>APEX MACAU · VIP Showcase</title>
+  <meta name="theme-color" content="#F7F6F2" />
+  <style>
+    :root {
+      --bg: #F6F5F0;
+      --surface: #FFFFFF;
+      --glass: rgba(255, 255, 255, 0.84);
+      --glass-strong: rgba(255, 255, 255, 0.94);
+      --border: rgba(24, 24, 27, 0.08);
+      --border-strong: rgba(24, 24, 27, 0.14);
+      --text: #18181B;
+      --text-2: #52525B;
+      --text-3: #8E8E93;
+      --gold: #9A7B4F;
+      --gold-soft: rgba(154, 123, 79, 0.11);
+      --gold-border: rgba(154, 123, 79, 0.28);
+      --dark: #18181B;
+      --green: #15803D;
+      --green-soft: rgba(21, 128, 61, 0.09);
+      --shadow-sm: 0 2px 10px rgba(24, 24, 27, 0.04);
+      --shadow-md: 0 12px 32px rgba(24, 24, 27, 0.07);
+      --shadow-lg: 0 24px 60px rgba(24, 24, 27, 0.12);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Pearl Ambient Background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(214, 194, 163, 0.18), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(226, 222, 213, 0.35), transparent 45%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 28px;
+      background: var(--glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      height: 26px;
+      width: auto;
+      object-fit: contain;
+      filter: brightness(0.15);
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--border-strong);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-dark {
+      background: var(--dark);
+      color: #FFF;
+      border-color: var(--dark);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #FFF;
+      border-color: var(--gold);
+    }
+
+    .btn-soft {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: var(--gold-border);
+      box-shadow: none;
+    }
+
+    .bag-badge {
+      background: var(--gold);
+      color: #FFF;
+      font-size: 12px;
+      font-weight: 700;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Brand Navigation Bar */
+    .brand-bar-wrap {
+      position: sticky;
+      top: 63px;
+      z-index: 35;
+      background: rgba(246, 245, 240, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 28px;
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .brand-bar::-webkit-scrollbar { display: none; }
+
+    .brand-pill {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .brand-pill:hover { border-color: var(--border-strong); color: var(--text); }
+    .brand-pill.active {
+      background: var(--dark);
+      color: #FFFFFF;
+      border-color: var(--dark);
+      box-shadow: 0 6px 18px rgba(24, 24, 27, 0.16);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 26px 28px 60px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      gap: 16px;
+    }
+
+    .section-title {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--text-2);
+      margin: 4px 0 0;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--gold-border);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(180deg, #FBFAF8 0%, #F1EFEA 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product-card:hover .card-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .slide-count-pill {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(24, 24, 27, 0.68);
+      backdrop-filter: blur(8px);
+      color: #FFF;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-brand {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .card-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 6px;
+      line-height: 1.35;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.5;
+      margin: 0 0 16px;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-price {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .card-price span {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-3);
+      margin-right: 3px;
+    }
+
+    .quick-add {
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .quick-add:hover {
+      background: var(--dark);
+      color: #FFF;
+      border-color: var(--dark);
+    }
+
+    /* Product Detail View (DINDIN-inspired Light Luxury + Smooth Swipe Gallery) */
+    .detail-view {
+      display: none;
+      animation: fadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .detail-view.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .back-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Smooth Swipeable Gallery */
+    .gallery-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .carousel-stage {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #F4F2EC;
+    }
+
+    .carousel-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      cursor: grab;
+    }
+    .carousel-track:active { cursor: grabbing; }
+    .carousel-track::-webkit-scrollbar { display: none; }
+
+    .carousel-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      scroll-snap-align: center;
+      position: relative;
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #F4F2EC;
+      user-select: none;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #FAF9F6;
+      pointer-events: none;
+    }
+
+    .slide-caption-bar {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .slide-pill {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .swipe-hint {
+      background: rgba(24, 24, 27, 0.72);
+      color: #FFF;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      color: var(--text);
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+      transition: all 0.2s ease;
+      z-index: 5;
+    }
+    .nav-arrow:hover { background: #FFF; transform: translateY(-50%) scale(1.06); }
+    .nav-arrow.prev { left: 14px; }
+    .nav-arrow.next { right: 14px; }
+
+    /* Before/After Interactive Slide */
+    .ba-slide {
+      width: 100%;
+      height: 100%;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #FAF8F4 0%, #EFECE4 100%);
+    }
+
+    .ba-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      flex: 1;
+      margin: 12px 0;
+    }
+
+    .ba-box {
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ba-box-head {
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .ba-box-head.before { background: #F5F5F4; color: var(--text-2); }
+    .ba-box-head.after { background: var(--gold-soft); color: var(--gold); }
+
+    .ba-box-img {
+      flex: 1;
+      min-height: 180px;
+      background: #FAF9F6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .ba-box-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ba-box-foot {
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Thumbnails Strip */
+    .thumb-strip {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .thumb-strip::-webkit-scrollbar { display: none; }
+
+    .thumb-item {
+      flex: 0 0 auto;
+      width: 96px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      background: var(--bg);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      padding: 4px;
+    }
+    .thumb-item.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+    .thumb-item img {
+      width: 100%;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+    .thumb-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-2);
+      text-align: center;
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .thumb-item.active .thumb-label { color: var(--gold); }
+
+    /* Right Info Panel */
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .detail-brand {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .detail-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 6px 0 10px;
+      line-height: 1.25;
+    }
+
+    .detail-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin: 14px 0 18px;
+    }
+
+    .detail-price {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .detail-price small {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-3);
+      margin-right: 4px;
+    }
+
+    .official-price-box {
+      display: none;
+      background: var(--bg);
+      border: 1px dashed var(--gold-border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: var(--text-2);
+    }
+    .official-price-box.show { display: block; }
+    .official-price-box strong { color: var(--gold); font-size: 16px; }
+
+    .highlights-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .highlights-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-2);
+      background: var(--bg);
+      padding: 10px 14px;
+      border-radius: 12px;
+    }
+
+    .highlights-list li::before {
+      content: "✦";
+      color: var(--gold);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .detail-cta {
+      display: flex;
+      gap: 10px;
+    }
+
+    .detail-cta .btn {
+      flex: 1;
+      justify-content: center;
+      padding: 15px 20px;
+      font-size: 15px;
+    }
+
+    /* Full-Screen Closing Cart (成版成交購物車) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 60;
+      display: none;
+    }
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer {
+      width: 100vw;
+      height: 100%;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      animation: fadeScaleIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes fadeScaleIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .drawer-head {
+      padding: 16px 32px;
+      background: var(--glass-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-title { font-size: 21px; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
+
+    .drawer-main {
+      flex: 1;
+      overflow-y: auto;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 32px 40px;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .drawer-main { grid-template-columns: 1fr; padding: 18px 18px 36px; }
+    }
+
+    .drawer-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .drawer-foot {
+      position: sticky;
+      top: 0;
+      padding: 24px 26px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: var(--shadow-md);
+    }
+
+    .bag-item {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bag-item.is-gift {
+      background: var(--green-soft);
+      border-color: rgba(21, 128, 61, 0.25);
+    }
+
+    .bag-item-top {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .bag-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #FFF;
+      border: 1px solid var(--border);
+    }
+
+    .bag-item-info { flex: 1; min-width: 0; }
+    .bag-item-name { font-size: 14px; font-weight: 700; margin: 0 0 3px; }
+    .bag-item-price { font-size: 13px; color: var(--text-2); }
+
+    .qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 8px;
+    }
+    .qty-ctrl button {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .vip-controls {
+      display: none;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-strong);
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .vip-mode .vip-controls { display: flex; }
+
+    .mini-chip {
+      border: 1px solid var(--border-strong);
+      background: #FFF;
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mini-chip.gift-active {
+      background: var(--green);
+      color: #FFF;
+      border-color: var(--green);
+    }
+
+    .vip-input {
+      width: 78px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .drawer-foot {
+      padding: 18px 24px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: var(--text-2);
+      margin-bottom: 6px;
+    }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 22px;
+      font-weight: 800;
+      margin: 10px 0 16px;
+      color: var(--text);
+    }
+    .save-pill {
+      display: inline-block;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    /* Fullscreen Client Presentation Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0.55);
+      backdrop-filter: blur(12px);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: min(760px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--gold-border);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .form-field { display: flex; flex-direction: column; gap: 6px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { font-size: 12px; font-weight: 700; color: var(--text-2); }
+    .form-field input, .form-field select, .form-field textarea {
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      font-size: 14px;
+      font-family: inherit;
+      background: var(--bg);
+    }
+
+    /* Promo Upsell Banner Strip */
+    .promo-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .promo-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FAF6EE 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .promo-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .promo-thumb {
+      width: 92px;
+      height: 92px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: #F3F1EC;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .promo-info { flex: 1; min-width: 0; }
+    .promo-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .promo-title { font-size: 16px; font-weight: 800; margin: 0 0 4px; color: var(--text); }
+    .promo-desc { font-size: 12px; color: var(--text-2); margin: 0 0 10px; line-height: 1.45; }
+    .promo-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .promo-price { font-size: 17px; font-weight: 800; color: var(--text); }
+    .promo-price s { font-size: 12px; color: var(--text-3); font-weight: 500; margin-left: 4px; }
+
+    /* Enhanced Bag Controls */
+    .drawer { width: 100vw !important; max-width: 100vw !important; }
+    .bag-sec-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin: 6px 0 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .bag-thumb {
+      width: 64px !important;
+      height: 64px !important;
+      border-radius: 12px !important;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #F3F1EC;
+      flex-shrink: 0;
+    }
+    .disc-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      margin-left: 6px;
+    }
+    .tradein-box {
+      background: #FAF7F0;
+      border: 1px dashed var(--gold-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 10px 0;
+    }
+    .tradein-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .tradein-chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+    /* v4 Boutique Display Shelf + Restrained Luxury Shimmer + Floating Ribbon */
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      100% { transform: translateX(220%) skewX(-20deg); }
+    }
+    @keyframes marqueeDrift {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .promo-marquee-wrap {
+      overflow: hidden;
+      background: linear-gradient(90deg, #FBF9F4 0%, #F5EFE3 50%, #FBF9F4 100%);
+      border-bottom: 1px solid var(--gold-border);
+      padding: 8px 0;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .promo-marquee-track {
+      display: flex;
+      gap: 14px;
+      width: max-content;
+      animation: marqueeDrift 28s linear infinite;
+      will-change: transform;
+    }
+    .promo-marquee-wrap:hover .promo-marquee-track,
+    .promo-marquee-wrap:active .promo-marquee-track {
+      animation-play-state: paused;
+    }
+    .promo-ribbon-pill {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--gold-border);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(154, 123, 79, 0.08);
+      white-space: nowrap;
+    }
+    .promo-ribbon-pill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 110, 0.28), transparent);
+      animation: shimmerSweep 4.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .promo-ribbon-pill span.tag {
+      color: var(--gold);
+      font-weight: 800;
+    }
+    /* Boutique Pedestal Cutout Effect */
+    .card-img-wrap {
+      background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #F6F3EC 68%, #ECE6DA 100%) !important;
+    }
+    .card-img-wrap img {
+      mix-blend-mode: multiply;
+      filter: drop-shadow(0 14px 18px rgba(24, 24, 27, 0.12));
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .product-card:active { transform: scale(0.985); }
+    .carousel-track { touch-action: pan-x; }
+    .vip-crest {
+      appearance: none;
+      border: 1px solid var(--gold-border);
+      background: #FAF7F0;
+      color: var(--gold);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .vip-crest .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: transparent;
+      border: 1px solid var(--gold-border);
+    }
+    .vip-crest.active {
+      background: var(--dark);
+      color: #E8CFA2;
+      border-color: var(--dark);
+    }
+    .vip-crest.active .dot {
+      background: #E8CFA2;
+      border-color: #E8CFA2;
+      box-shadow: 0 0 6px #E8CFA2;
+    }
+    .guide-frame {
+      width: 100%;
+      height: 76vh;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #FAF9F6;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .guide-frame img { max-width: 100%; height: auto; display: block; border-radius: 12px; }
+    .guide-frame iframe { width: 100%; height: 100%; border: 0; border-radius: 14px; }
+    .boutique-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .boutique-stat {
+      background: #FAF8F3;
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+    .boutique-stat strong { display: block; font-size: 24px; color: var(--gold); margin-bottom: 4px; }
+    .boutique-stat span { font-size: 12px; color: var(--text-2); font-weight: 600; }
+    .toast-pill {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(24, 24, 27, 0.92);
+      color: #FFFFFF;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 120;
+    }
+    .toast-pill.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 960px) {
+      .detail-layout { grid-template-columns: 1fr; }
+      .promo-strip { grid-template-columns: 1fr; }
+      .boutique-grid { grid-template-columns: 1fr; }
+      .topbar, .brand-bar-wrap, .container { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar (Long-press Logo 2.5s for Hidden Admin Studio) -->
+  <header class="topbar">
+    <div class="brand-lockup" id="brandLockup" onclick="showCatalog()" title="APEX MACAU">
+      <img src="./assets/apex-logo.png" alt="APEX" class="brand-logo" onerror="this.style.display='none'" />
+      <div class="brand-divider"></div>
+      <div class="brand-sub">MACAU BOUTIQUE</div>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn" onclick="openBrandScale()">🏛️ 品牌實力</button>
+      <button class="btn" onclick="resetForNextClient()" title="清空上一位客人紀錄">✨ 新客重置</button>
+      <button class="btn btn-dark" onclick="openBag()">
+        🛍️ 尊享禮遇袋 <span class="bag-badge" id="bagCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Brand Filter Bar -->
+  <div class="brand-bar-wrap" id="brandBarWrap">
+    <div class="brand-bar" id="brandBar"></div>
+  </div>
+
+  <!-- Floating Promotion Ribbon (Pauses on Touch) -->
+  <div class="promo-marquee-wrap" id="promoMarqueeWrap">
+    <div class="promo-marquee-track">
+      <button class="promo-ribbon-pill" onclick="applyUpsellPeelingPromo()"><span class="tag">✨ 限時專櫃禮遇</span> 煥采修護全效套裝 · 同日升級尊享抵扣</button>
+      <button class="promo-ribbon-pill" onclick="applyVipDevicePromo()"><span class="tag">💎 澳門限定</span> DUALSONIC 旗艦拉提儀 · 尊享 ELESQ 修護禮遇</button>
+      <button class="promo-ribbon-pill" onclick="openBrandScale()"><span class="tag">🏛️ 港澳直營</span> 香港及澳門多間旗艦專櫃 · 原廠正貨保養</button>
+      <button class="promo-ribbon-pill" onclick="applyUpsellPeelingPromo()"><span class="tag">✨ 限時專櫃禮遇</span> 煥采修護全效套裝 · 同日升級尊享抵扣</button>
+      <button class="promo-ribbon-pill" onclick="applyVipDevicePromo()"><span class="tag">💎 澳門限定</span> DUALSONIC 旗艦拉提儀 · 尊享 ELESQ 修護禮遇</button>
+      <button class="promo-ribbon-pill" onclick="openBrandScale()"><span class="tag">🏛️ 港澳直營</span> 香港及澳門多間旗艦專櫃 · 原廠正貨保養</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- Catalog View -->
+    <section id="catalogView">
+      <div class="section-head">
+        <div>
+          <h1 class="section-title" id="catalogTitle">澳門專櫃陳列館</h1>
+          <p class="section-sub">輕觸任何產品探索詳情、實測對比與產品用法卡；左右滑動即可流暢瀏覽</p>
+        </div>
+      </div>
+
+      <!-- Limited-Time Promotion Sets (100% Customer-Facing Luxury Copy) -->
+      <div class="promo-strip" id="promoStrip">
+        <div class="promo-card">
+          <img src="./assets/set-avinichi.png" class="promo-thumb" alt="煥采修護全效套裝" />
+          <div class="promo-info">
+            <span class="promo-date">✨ 限時專櫃禮遇 · 至 12/31</span>
+            <h3 class="promo-title">煥采修護全效套裝（日霜＋晚霜＋去角質）</h3>
+            <p class="promo-desc">全方位日夜修護組合，同日選購單品即可享專櫃升級禮遇</p>
+            <div class="promo-foot">
+              <div class="promo-price">MOP 3,000 <s>MOP 4,580</s></div>
+              <button class="btn btn-gold" style="padding:7px 14px;font-size:12px;" onclick="applyUpsellPeelingPromo()">選配此禮遇套裝</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="promo-card">
+          <img src="./assets/set-maxalpha-elesq.png" class="promo-thumb" alt="DUALSONIC 旗艦拉提套裝" />
+          <div class="promo-info">
+            <span class="promo-date">💎 澳門限定 · 旗艦儀器尊享</span>
+            <h3 class="promo-title">DUALSONIC 旗艦拉提＋ELESQ 尊享禮遇</h3>
+            <p class="promo-desc">選購旗艦雙層超聲波拉提儀，即享專櫃指定 ELESQ 修護禮遇</p>
+            <div class="promo-foot">
+              <div class="promo-price">MOP 12,800 <s>MOP 16,480</s></div>
+              <button class="btn btn-dark" style="padding:7px 14px;font-size:12px;" onclick="applyVipDevicePromo()">選配旗艦禮遇</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <!-- Product Detail View -->
+    <section id="detailView" class="detail-view">
+      <div class="back-bar">
+        <button class="btn" onclick="showCatalog()">← 返回陳列館</button>
+        <span style="font-size:13px;color:var(--text-2);font-weight:600;">👆 左右滑動瀏覽產品實測與前後對比</span>
+      </div>
+
+      <div class="detail-layout">
+        <!-- Left: Smooth Swipeable Gallery -->
+        <div class="gallery-card">
+          <div class="carousel-stage">
+            <button class="nav-arrow prev" onclick="stepSlide(-1)">‹</button>
+            <button class="nav-arrow next" onclick="stepSlide(1)">›</button>
+            <div class="carousel-track" id="carouselTrack"></div>
+          </div>
+          <div class="thumb-strip" id="thumbStrip"></div>
+        </div>
+
+        <!-- Right: Product Info -->
+        <div class="info-card">
+          <div class="detail-brand" id="dBrand"></div>
+          <h2 class="detail-title" id="dName"></h2>
+          <p style="font-size:14px;color:var(--text-2);line-height:1.6;margin:0;" id="dDesc"></p>
+
+          <div class="detail-price-row">
+            <div class="detail-price" id="dPrice"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-soft" onclick="openUsageGuide()">📄 產品用法卡</button>
+              <button class="btn btn-soft" onclick="toggleOfficialPrice()">🌐 官網參考價</button>
+            </div>
+          </div>
+
+          <div class="official-price-box" id="officialPriceBox"></div>
+
+          <ul class="highlights-list" id="dHighlights"></ul>
+
+          <div class="detail-cta">
+            <button class="btn btn-dark" onclick="addCurrentToBag(false)">＋ 加入尊享禮遇袋</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Full-Screen Closing Cart (成版成交購物車) -->
+  <div class="drawer-backdrop" id="bagDrawer">
+    <div class="drawer" id="bagPanel">
+      <div class="drawer-head">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button class="btn" onclick="closeBag()" style="padding:8px 16px;">← 繼續選購</button>
+          <h3 class="drawer-title">🛍️ 尊享禮遇成交清單</h3>
+          <button class="vip-crest" id="vipToggleBtn" onclick="toggleVipMode()" title="VIP 顧問專屬模式"><span class="dot"></span>VIP</button>
+        </div>
+        <button class="btn btn-soft" onclick="resetForNewClient()" style="padding:8px 16px;font-size:13px;">✨ 新客重置</button>
+      </div>
+      <div class="drawer-main">
+        <div class="drawer-body" id="bagItems"></div>
+        <div class="drawer-foot">
+          <div id="bagSummary"></div>
+          <div style="display:flex;gap:10px;margin-top:14px;">
+            <button class="btn btn-gold" onclick="openClientQuote()" style="flex:1;justify-content:center;padding:15px 20px;font-size:15px;">✨ 全屏預覽尊享禮遇單</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Usage Card / PDF Viewer Modal -->
+  <div class="modal-backdrop" id="guideModal" onclick="if(event.target===this) closeModal('guideModal')">
+    <div class="modal" style="width:min(960px,95vw);max-height:92vh;overflow:hidden;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <div>
+          <div class="detail-brand">APEX MACAU · PRODUCT GUIDE</div>
+          <h3 id="guideTitle" style="margin:4px 0 0;font-size:20px;">產品用法卡</h3>
+        </div>
+        <button class="btn" onclick="closeModal('guideModal')">關閉</button>
+      </div>
+      <div class="guide-frame" id="guideFrame"></div>
+    </div>
+  </div>
+
+  <!-- Brand Scale & HK/Macau Boutiques Modal -->
+  <div class="modal-backdrop" id="brandModal" onclick="if(event.target===this) closeModal('brandModal')">
+    <div class="modal" style="width:min(880px,94vw);max-height:90vh;overflow:auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <div>
+          <div class="detail-brand">APEX RETAIL GROUP · HK & MACAU</div>
+          <h2 style="margin:4px 0 0;font-size:24px;">港澳直營旗艦專櫃與品牌實力</h2>
+        </div>
+        <button class="btn" onclick="closeModal('brandModal')">關閉</button>
+      </div>
+      <div class="boutique-grid">
+        <div class="boutique-stat"><strong>香港 ＋ 澳門</strong><span>跨區直營專櫃網絡</span></div>
+        <div class="boutique-stat"><strong>巴黎人 · 倫敦人</strong><span>澳門核心地標雙旗艦</span></div>
+        <div class="boutique-stat"><strong>100% 原廠</strong><span>官方授權正貨及售後保養</span></div>
+      </div>
+      <div style="border-radius:18px;overflow:hidden;border:1px solid var(--border);margin-bottom:14px;">
+        <img src="./assets/store-dualsonic.jpg" alt="APEX Boutique" style="width:100%;max-height:360px;object-fit:cover;display:block;" />
+      </div>
+      <p style="font-size:14px;color:var(--text-2);line-height:1.7;margin:0;">
+        APEX RETAIL LIMITED 立足香港及澳門，於香港多個核心地標及澳門巴黎人、倫敦人設有直營專櫃，專注引進韓國及歐美院線級美容儀器與高端護膚系列。每件產品均提供專櫃一對一專業指導及完善售後保障。
+      </p>
+    </div>
+  </div>
+
+  <div class="toast-pill" id="toastPill"></div>
+
+  <!-- Client Presentation Modal -->
+  <div class="modal-backdrop" id="quoteModal" onclick="if(event.target===this) closeModal('quoteModal')">
+    <div class="modal-box" id="quoteContent"></div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div class="modal-backdrop" id="adminModal" onclick="if(event.target===this) closeModal('adminModal')">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div class="detail-brand">SAM ADMIN STUDIO</div>
+          <h3 style="margin:4px 0 0;font-size:22px;">👑 澳門產品與 Demo 圖後台</h3>
+        </div>
+        <button class="btn" onclick="closeModal('adminModal')">關閉</button>
+      </div>
+      <p style="font-size:13px;color:var(--text-2);margin:10px 0 0;">隨時新增產品或一次揀多張 Demo 圖／小紅書截圖上架，紅米 Tablet 即時睇到。</p>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label>品牌</label>
+          <select id="admBrand">
+            <option>DUALSONIC</option>
+            <option>AVINICHI</option>
+            <option>ELESQ</option>
+            <option>DO-ENA</option>
+            <option>LIONESSE</option>
+            <option>澳門精選套裝</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>澳門售價 (MOP)</label>
+          <input type="number" id="admPrice" placeholder="例如 9800" />
+        </div>
+        <div class="form-field full">
+          <label>產品名稱</label>
+          <input type="text" id="admName" placeholder="例如 DUALSONIC Maximum Alpha 旗艦拉提機" />
+        </div>
+        <div class="form-field full">
+          <label>一句核心賣點</label>
+          <input type="text" id="admDesc" placeholder="例如 韓國專利雙層 HIFU，10 分鐘即時見輪廓線" />
+        </div>
+        <div class="form-field full">
+          <label>上傳產品圖 / Demo 圖（可一次揀多張）</label>
+          <input type="file" id="admImages" accept="image/*" multiple />
+        </div>
+      </div>
+
+      <div style="margin-top:20px;display:flex;justify-content:flex-end;gap:10px;">
+        <button class="btn" onclick="resetDemoData()">重設預設資料</button>
+        <button class="btn btn-dark" onclick="saveNewProduct()">＋ 即時上架到澳門 Showcase</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BRANDS = ["全部澳門精選", "DUALSONIC", "AVINICHI", "NAPARA", "ELESQ", "DO-ENA", "LIONESSE", "澳門精選套裝"];
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: "ds-max-alpha",
+        brand: "DUALSONIC",
+        tag: "澳門皇牌主打",
+        name: "DUALSONIC Maximum Alpha",
+        price: 11290,
+        officialUsd: 1890,
+        desc: "韓國專利雙層超聲波 HIFU＋RF 射頻＋微電流 7 合 1 旗艦美容儀，一機直達筋膜層提拉緊緻。",
+        highlights: [
+          "雙層 HIFU 專利技術：同時照顧真皮層與 SMAS 筋膜層，輪廓線即時向上提",
+          "7 合 1 全能模式：提拉、收毛孔、淡紋、導入精華一部搞掂",
+          "免換機頭設計：無耗材壓力，屋企 10 分鐘做到美容院級療程"
+        ],
+        slides: [
+          { type: "image", src: "./assets/ds-maximum-alpha.webp", label: "01 產品主圖" },
+          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/01.jpg", label: "02 iPad Demo · 01" },
+          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/02.jpg", label: "03 iPad Demo · 02" },
+          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/03.jpg", label: "04 iPad Demo · 03" },
+          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/04.jpg", label: "05 iPad Demo · 04" },
+          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/05.jpg", label: "06 iPad Demo · 05" },
+          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/06.jpg", label: "07 iPad Demo · 06" },
+          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/07.jpg", label: "08 iPad Demo · 07" },
+          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/08.jpg", label: "09 iPad Demo · 08" },
+          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/09.jpg", label: "10 iPad Demo · 09" }
+        ]
+      },
+      {
+        id: "ds-pro-alpha",
+        brand: "DUALSONIC",
+        tag: "院線頂級 HIFU",
+        name: "DUALSONIC Professional Alpha",
+        price: 35000,
+        officialUsd: 4500,
+        desc: "高能量院線級雙層 HIFU，配備面頭＋眼頭，專攻深層鬆弛、雙下巴同眼周細紋。",
+        highlights: [
+          "雙重深度精準聚焦：3.0mm＋4.5mm 同步輸出，緊緻度大幅提升",
+          "專屬眼周機頭：針對眼袋、眼尾下垂與魚尾紋精準拉提",
+          "每兩星期做一次，懶人最愛高效抗老神器"
+        ],
+        slides: [
+          { type: "image", src: "./assets/ds-professional-alpha.webp", label: "01 產品主圖" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/01.jpg", label: "02 iPad Demo · 01" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/02.jpg", label: "03 iPad Demo · 02" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/03.jpg", label: "04 iPad Demo · 03" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/04.jpg", label: "05 iPad Demo · 04" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/05.jpg", label: "06 iPad Demo · 05" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/06.jpg", label: "07 iPad Demo · 06" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/07.jpg", label: "08 iPad Demo · 07" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/08.jpg", label: "09 iPad Demo · 08" }
+        ]
+      },
+      {
+        id: "ds-pro",
+        brand: "DUALSONIC",
+        tag: "經典專業 HIFU",
+        name: "DUALSONIC Professional",
+        price: 18700,
+        officialUsd: 2450,
+        desc: "經典院線級雙層 HIFU 美容儀，深層提拉蘋果肌、收緊下顎線與眼周輪廓。",
+        highlights: [
+          "雙層超聲波直達 3.0mm 與 4.5mm 筋膜層",
+          "配備面部與眼部專屬探頭，長效維持緊緻輪廓",
+          "澳門專櫃高性價比專業 HIFU 之選"
+        ],
+        slides: [
+          { type: "image", src: "./assets/ds-professional.webp", label: "01 產品主圖" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro/01.jpg", label: "02 iPad Demo · 01" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro/02.jpg", label: "03 iPad Demo · 02" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro/03.jpg", label: "04 iPad Demo · 03" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro/04.jpg", label: "05 iPad Demo · 04" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro/05.jpg", label: "06 iPad Demo · 05" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro/06.jpg", label: "07 iPad Demo · 06" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro/07.jpg", label: "08 iPad Demo · 07" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro/08.jpg", label: "09 iPad Demo · 08" }
+        ]
+      },
+      {
+        id: "ds-alto",
+        brand: "DUALSONIC",
+        tag: "輕奢入門機",
+        name: "DUALSONIC Alto 7 頻射頻儀",
+        price: 6363,
+        officialUsd: 980,
+        desc: "7 重不同頻率射頻均勻加熱真皮層，喚醒膠原蛋白自生，改善暗沉與鬆弛。",
+        highlights: [
+          "溫熱舒適體驗：零痛感，敏感肌同初次接觸美容儀客人最易接受",
+          "配合 DO-ENA 或專用凝膠，滑動 5 分鐘即見水光飽滿感",
+          "澳門人氣套裝首選，極易配搭護膚品做 VIP 組合"
+        ],
+        slides: [
+          { type: "image", src: "./assets/ds-alto.webp", label: "01 產品主圖" },
+          { type: "image", src: "./assets/ipad-demo/devices/alto/01.jpg", label: "02 iPad Demo · 01" },
+          { type: "image", src: "./assets/ipad-demo/devices/alto/02.jpg", label: "03 iPad Demo · 02" },
+          { type: "image", src: "./assets/ipad-demo/devices/alto/03.jpg", label: "04 iPad Demo · 03" },
+          { type: "image", src: "./assets/ipad-demo/devices/alto/04.jpg", label: "05 iPad Demo · 04" },
+          { type: "image", src: "./assets/ipad-demo/devices/alto/05.jpg", label: "06 iPad Demo · 05" },
+          { type: "image", src: "./assets/ipad-demo/devices/alto/06.jpg", label: "07 iPad Demo · 06" },
+          { type: "image", src: "./assets/ipad-demo/devices/alto/07.jpg", label: "08 iPad Demo · 07" }
+        ]
+      },
+      {
+        id: "avinichi-peel",
+        brand: "AVINICHI",
+        tag: "Open Wallet 王牌",
+        name: "AVINICHI Noni Polishing Peel 去角質",
+        price: 1580,
+        officialUsd: 210,
+        desc: "諾麗果溫和去角質，專櫃 30 秒現場實測即見柔滑亮澤，打開後續精華吸收通道。",
+        highlights: [
+          "一星期一次，溫和帶走老廢角質與多餘油脂",
+          "現場手背 Demo 觸感差異最明顯，極易破冰體驗",
+          "配搭同系列日霜與晚霜，完整建構居家修護程序"
+        ],
+        slides: [
+          { type: "image", src: "./assets/avinichi-noni-peel.webp", label: "01 產品主圖" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/01.jpg", label: "02 iPad Demo · 01" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/02.jpg", label: "03 iPad Demo · 02" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/03.jpg", label: "04 iPad Demo · 03" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/04.jpg", label: "05 iPad Demo · 04" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/05.jpg", label: "06 iPad Demo · 05" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/06.jpg", label: "07 iPad Demo · 06" }
+        ]
+      },
+      {
+        id: "avinichi-filler",
+        brand: "AVINICHI",
+        tag: "澳門爆單王",
+        name: "AVINICHI 即時撫紋精華 (Filler)",
+        price: 7880,
+        officialUsd: 1050,
+        desc: "專櫃現場 60 秒即見撫平眼袋、淚溝同表情紋，客人照鏡即刻 WOW 嘅成交利器。",
+        highlights: [
+          "60 秒即時視覺效果：落舖半邊面 Demo 效果最震撼",
+          "無須注射：居家安全撫紋，特別適合見客、影相、重要場合前使用",
+          "配搭早晚霜長效鎖水，回購率極高"
+        ],
+        slides: [
+          { type: "image", src: "./assets/avinichi-filler.webp", label: "01 產品主圖" },
+          { type: "image", src: "./assets/set-avinichi.png", label: "02 AVINICHI 澳門熱賣套裝" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/繁 00 皮膚結構/01.jpg", label: "03 皮膚結構解說圖" }
+        ]
+      },
+      {
+        id: "napara-peel",
+        brand: "NAPARA",
+        tag: "微磨砂去角質",
+        name: "NAPARA Micro-Resurfacing Facial Peel",
+        price: 1580,
+        officialUsd: 210,
+        desc: "微磨砂去角質 60ml，蘊含神經酰胺 NP 與核桃殼粉，溫和煥亮暗沉膚色。",
+        highlights: [
+          "潔淨乾爽皮膚打圈按摩，即刻呈現細緻透亮感",
+          "搭配 Napara 日霜、晚霜與維 C 精華效果更完整",
+          "澳門專櫃高回購護膚入門單品"
+        ],
+        slides: [
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/01.jpg", label: "01 iPad Demo · 01" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/02.jpg", label: "02 iPad Demo · 02" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/03.jpg", label: "03 iPad Demo · 03" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/04.jpg", label: "04 iPad Demo · 04" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/05.jpg", label: "05 iPad Demo · 05" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/06.jpg", label: "06 iPad Demo · 06" }
+        ]
+      },
+      {
+        id: "elesq-ab-cream",
+        brand: "ELESQ",
+        tag: "皇牌修護",
+        name: "ELESQ Aqua Balancing Cream 保濕面霜",
+        price: 1476,
+        officialUsd: 210,
+        desc: "專為配搭 DUALSONIC 儀器後黃金修護期而設，深層補水鎖緊膠原（同系列 Toner MOP 622 / Eye Serum MOP 738）。",
+        highlights: [
+          "儀器後黃金吸收期必配：即時舒緩兼倍大拉提光澤感",
+          "質地輕盈絲滑，澳門潮濕天氣一樣清爽唔笠",
+          "常見於 Maximum Alpha 高單價 VIP 組合"
+        ],
+        slides: [
+          { type: "image", src: "./assets/elesq-ab-cream.webp", label: "01 面霜主圖" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/01.jpg", label: "02 iPad Demo · 01" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/02.jpg", label: "03 iPad Demo · 02" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/03.jpg", label: "04 iPad Demo · 03" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/04.jpg", label: "05 iPad Demo · 04" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/05.jpg", label: "06 iPad Demo · 05" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/06.jpg", label: "07 iPad Demo · 06" }
+        ]
+      },
+      {
+        id: "doena-ampoule",
+        brand: "DO-ENA",
+        tag: "高濃安瓶",
+        name: "DO-ENA Lifting Collagen Ampoule 膠原安瓶",
+        price: 550,
+        officialUsd: 80,
+        desc: "高濃度活性膠原安瓶直達肌底，為乾燥缺水肌迅速注入光澤彈性（同系列 Toner MOP 430 / Cream MOP 630）。",
+        highlights: [
+          "快速提亮暗沉膚色，Demo 手背即時睇到水潤度差異",
+          "配搭 Alto 美容儀導入，吸收率加倍",
+          "極適合做高性價比加購或 VIP 專屬贈品"
+        ],
+        slides: [
+          { type: "image", src: "./assets/doena-ampoule.webp", label: "01 安瓶主圖" },
+          { type: "image", src: "./assets/doena-cream.webp", label: "02 修護面霜" },
+          { type: "image", src: "./assets/set-alto-doena.png", label: "03 澳門精選套裝" }
+        ]
+      },
+      {
+        id: "lionesse-wp",
+        brand: "LIONESSE",
+        tag: "白珍珠亮白",
+        name: "LIONESSE White Pearl 白珍珠日霜",
+        price: 2350,
+        officialUsd: 320,
+        desc: "奢華白珍珠亮白修護，重現通透陶瓷肌（同系列晚霜 MOP 2,350 / 維 C 精華 MOP 3,000 / 潔面 MOP 2,350）。",
+        highlights: [
+          "專櫃人氣白珍珠亮白系列，送禮自用極具高級感",
+          "配搭去角質現場實測，即時提亮兼細滑",
+          "澳門旅客高回購經典系列"
+        ],
+        slides: [
+          { type: "image", src: "./assets/set-lionesse.png", label: "01 澳門套裝實拍" },
+          { type: "image", src: "./assets/lio-wp-day.webp", label: "02 白珍珠日霜" },
+          { type: "image", src: "./assets/lio-wp-vc.webp", label: "03 維 C 亮白精華" }
+        ]
+      },
+      {
+        id: "macau-vip-set",
+        brand: "澳門精選套裝",
+        tag: "VIP 皇牌組合",
+        name: "澳門專櫃 VIP 皇牌逆齡套裝",
+        price: 12766,
+        officialUsd: 1890,
+        desc: "DUALSONIC Maximum Alpha（MOP 11,290）配搭 ELESQ 皇牌修護面霜（MOP 1,476），買機送護膚一步到位。",
+        highlights: [
+          "專為澳門專櫃設計嘅高成交組合，原價與優惠價對比震撼",
+          "一機＋全套修護，解決客人「買完機唔知搽咩」嘅顧慮",
+          "可直接於尊享禮遇清單自由拆開「選購＋贈送」清晰展示"
+        ],
+        slides: [
+          { type: "image", src: "./assets/set-maxalpha-elesq.png", label: "01 套裝實拍圖" },
+          { type: "image", src: "./assets/promo-poster.png", label: "02 澳門專櫃優惠海報" },
+          { type: "image", src: "./assets/set-alto-doena.png", label: "03 入門套裝參考" }
+        ]
+      }
+    ];
+
+    let products = JSON.parse(localStorage.getItem("apex_macau_v5_products") || "null") || DEFAULT_PRODUCTS;
+    let activeBrand = "全部澳門精選";
+    let currentProduct = null;
+    let currentSlideIdx = 0;
+    let bag = [];
+    let vipMode = false;
+    let orderDiscountPct = 0;
+    let tradeInCredit = 0;
+    let tradeInLabel = "已購 Peeling 抵扣";
+
+    function applyUpsellPeelingPromo() {
+      bag = [
+        { id: "promo-peeling-set", name: "限時升級修護套裝（Peeling＋日霜＋晚霜）", brand: "澳門限時 PROMO", price: 4940, thumb: "./assets/set-avinichi.png", qty: 1, isGift: false, discountPct: 0, customPrice: 3000 },
+        { id: "doena-ampoule", name: "DO-ENA 膠原安瓶", brand: "DO-ENA", price: 550, thumb: "./assets/doena-ampoule.webp", qty: 1, isGift: true, discountPct: 0, customPrice: null }
+      ];
+      orderDiscountPct = 0;
+      tradeInCredit = 1580;
+      tradeInLabel = "扣返已購 Peeling";
+      vipMode = false;
+      openBag();
+    }
+
+    function applyVipDevicePromo() {
+      bag = [
+        { id: "ds-max-alpha", name: "DUALSONIC Maximum Alpha", brand: "DUALSONIC", price: 11290, thumb: "./assets/ds-maximum-alpha.webp", qty: 1, isGift: false, discountPct: 0, customPrice: null },
+        { id: "elesq-ab-cream", name: "ELESQ Aqua Balancing Cream 保濕面霜", brand: "ELESQ", price: 1476, thumb: "./assets/elesq-ab-cream.webp", qty: 1, isGift: true, discountPct: 0, customPrice: null }
+      ];
+      orderDiscountPct = 0;
+      tradeInCredit = 0;
+      vipMode = false;
+      openBag();
+    }
+
+    function fmt(n) {
+      return "MOP " + Math.round(n).toLocaleString("en-US");
+    }
+
+    function renderBrandBar() {
+      const bar = document.getElementById("brandBar");
+      bar.innerHTML = BRANDS.map(b => `
+        <button class="brand-pill ${b === activeBrand ? 'active' : ''}" onclick="selectBrand('${b}')">${b}</button>
+      `).join("");
+    }
+
+    function selectBrand(b) {
+      activeBrand = b;
+      renderBrandBar();
+      showCatalog();
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const list = activeBrand === "全部澳門精選" ? products : products.filter(p => p.brand === activeBrand);
+      document.getElementById("catalogTitle").textContent = activeBrand === "全部澳門精選" ? "澳門專櫃精選產品" : activeBrand;
+      document.getElementById("productGrid").innerHTML = list.map(p => `
+        <div class="product-card" onclick="openDetail('${p.id}')">
+          <div class="card-img-wrap">
+            <img src="${p.slides[0]?.src || './assets/ds-maximum-alpha.webp'}" alt="${p.name}" loading="lazy" />
+            ${p.tag ? `<span class="card-tag">${p.tag}</span>` : ''}
+            <span class="slide-count-pill">📷 ${p.slides.length} 張圖 / Demo</span>
+          </div>
+          <div class="card-body">
+            <div class="card-brand">${p.brand}</div>
+            <h3 class="card-name">${p.name}</h3>
+            <p class="card-desc">${p.desc}</p>
+            <div class="card-footer">
+              <div class="card-price"><span>MOP</span>${p.price.toLocaleString()}</div>
+              <button class="quick-add" onclick="event.stopPropagation(); addToBag('${p.id}', false)">＋ 加入袋</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function showCatalog() {
+      document.getElementById("catalogView").style.display = "block";
+      document.getElementById("detailView").classList.remove("active");
+      document.getElementById("brandBarWrap").style.display = "block";
+    }
+
+    function openDetail(id) {
+      currentProduct = products.find(p => p.id === id);
+      if (!currentProduct) return;
+      currentSlideIdx = 0;
+
+      document.getElementById("catalogView").style.display = "none";
+      document.getElementById("detailView").classList.add("active");
+      document.getElementById("dBrand").textContent = currentProduct.brand;
+      document.getElementById("dName").textContent = currentProduct.name;
+      document.getElementById("dDesc").textContent = currentProduct.desc;
+      document.getElementById("dPrice").innerHTML = `<small>MOP</small>${currentProduct.price.toLocaleString()}`;
+      document.getElementById("officialPriceBox").classList.remove("show");
+      document.getElementById("officialPriceBox").innerHTML = `美國／國際官網建議零售價：<strong>USD $${(currentProduct.officialUsd || Math.round(currentProduct.price / 7.5)).toLocaleString()}</strong>（約 MOP ${Math.round((currentProduct.officialUsd || Math.round(currentProduct.price / 7.5)) * 8.05).toLocaleString()}）`;
+      document.getElementById("dHighlights").innerHTML = (currentProduct.highlights || []).map(h => `<li>${h}</li>`).join("");
+
+      const track = document.getElementById("carouselTrack");
+      track.innerHTML = currentProduct.slides.map((s, idx) => {
+        if (s.type === "ba") {
+          return `
+            <div class="carousel-slide">
+              <div class="ba-slide">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span class="slide-pill">${s.label}</span>
+                  <span class="swipe-hint">← 繼續向左掃</span>
+                </div>
+                <div class="ba-grid">
+                  <div class="ba-box">
+                    <div class="ba-box-head before"><span>BEFORE</span><span>使用前</span></div>
+                    <div class="ba-box-img"><img src="${s.beforeImg}" alt="Before" /></div>
+                    <div class="ba-box-foot">${s.beforeNote}</div>
+                  </div>
+                  <div class="ba-box">
+                    <div class="ba-box-head after"><span>AFTER</span><span>Demo 實測後</span></div>
+                    <div class="ba-box-img"><img src="${s.afterImg}" alt="After" /></div>
+                    <div class="ba-box-foot">${s.afterNote}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="carousel-slide">
+            <img src="${s.src}" alt="${s.label}" />
+            <div class="slide-caption-bar">
+              <span class="slide-pill">${s.label}</span>
+              ${idx < currentProduct.slides.length - 1 ? '<span class="swipe-hint">← 向左掃睇下一張</span>' : '<span class="swipe-hint">已睇晒全部圖片 ✓</span>'}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const strip = document.getElementById("thumbStrip");
+      strip.innerHTML = currentProduct.slides.map((s, idx) => `
+        <div class="thumb-item ${idx === 0 ? 'active' : ''}" onclick="goToSlide(${idx})" id="thumb-${idx}">
+          <img src="${s.type === 'ba' ? s.afterImg : s.src}" alt="${s.label}" />
+          <div class="thumb-label">${s.label}</div>
+        </div>
+      `).join("");
+
+      track.scrollLeft = 0;
+      track.onscroll = () => {
+        const w = track.clientWidth || 1;
+        const idx = Math.round(track.scrollLeft / w);
+        if (idx !== currentSlideIdx) {
+          currentSlideIdx = idx;
+          updateThumbActive();
+        }
+      };
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateThumbActive() {
+      document.querySelectorAll(".thumb-item").forEach((el, i) => {
+        el.classList.toggle("active", i === currentSlideIdx);
+      });
+    }
+
+    function goToSlide(idx) {
+      const track = document.getElementById("carouselTrack");
+      currentSlideIdx = Math.max(0, Math.min(idx, currentProduct.slides.length - 1));
+      track.scrollTo({ left: currentSlideIdx * track.clientWidth, behavior: "smooth" });
+      updateThumbActive();
+    }
+
+    function stepSlide(delta) {
+      if (!currentProduct) return;
+      goToSlide(currentSlideIdx + delta);
+    }
+
+    function toggleOfficialPrice() {
+      document.getElementById("officialPriceBox").classList.toggle("show");
+    }
+
+    function addCurrentToBag(asGift) {
+      if (!currentProduct) return;
+      addToBag(currentProduct.id, asGift);
+      openBag();
+    }
+
+    function addToBag(id, asGift) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      const existing = bag.find(i => i.id === id && i.isGift === asGift);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        bag.push({ id: p.id, name: p.name, brand: p.brand, price: p.price, thumb: p.slides[0]?.src || '', qty: 1, isGift: !!asGift, discountPct: 0, customPrice: null });
+      }
+      renderBag();
+    }
+
+    function getLineFinal(item) {
+      if (item.isGift) return 0;
+      if (item.customPrice !== null && item.customPrice !== undefined && item.customPrice !== "") {
+        return Math.max(0, Number(item.customPrice));
+      }
+      return Math.max(0, item.price * item.qty * (1 - (item.discountPct || 0) / 100));
+    }
+
+    function getLineDiscPct(item) {
+      const orig = item.price * item.qty;
+      if (item.isGift || orig <= 0) return 100;
+      const fin = getLineFinal(item);
+      return Math.max(0, Math.round((1 - fin / orig) * 100));
+    }
+
+    function calcBag() {
+      let originalTotal = 0, paidCount = 0, giftCount = 0, giftValue = 0, subTotal = 0;
+      bag.forEach(item => {
+        const lineOrig = item.price * item.qty;
+        originalTotal += lineOrig;
+        if (item.isGift) {
+          giftCount += item.qty;
+          giftValue += lineOrig;
+        } else {
+          paidCount += item.qty;
+          subTotal += getLineFinal(item);
+        }
+      });
+      const afterOrderDisc = subTotal * (1 - orderDiscountPct / 100);
+      const finalTotal = Math.max(0, afterOrderDisc - (tradeInCredit || 0));
+      const saved = Math.max(0, originalTotal - afterOrderDisc);
+      const savedPct = originalTotal > 0 ? Math.round((saved / originalTotal) * 100) : 0;
+      return { originalTotal, paidCount, giftCount, giftValue, afterOrderDisc, finalTotal, saved, savedPct };
+    }
+
+    function renderBag() {
+      const totalQty = bag.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("bagCount").textContent = totalQty;
+      document.getElementById("bagPanel").classList.toggle("vip-mode", vipMode);
+      const vBtn = document.getElementById("vipToggleBtn");
+      if (vBtn) {
+        vBtn.classList.toggle("active", vipMode);
+      }
+
+      const box = document.getElementById("bagItems");
+      if (!bag.length) {
+        box.innerHTML = `<div style="text-align:center;padding:50px 20px;color:var(--text-3);">購物袋暫時係空嘅，揀件產品或限時 Set 開始幫客砌方案！</div>`;
+      } else {
+        const paidItems = bag.map((item, idx) => ({ item, idx })).filter(x => !x.item.isGift);
+        const giftItems = bag.map((item, idx) => ({ item, idx })).filter(x => x.item.isGift);
+
+        const renderRow = ({ item, idx }) => {
+          const lineOrig = item.price * item.qty;
+          const lineFinal = getLineFinal(item);
+          const effPct = getLineDiscPct(item);
+          return `
+            <div class="bag-item ${item.isGift ? 'is-gift' : ''}">
+              <div class="bag-item-top">
+                <img src="${item.thumb}" class="bag-thumb" />
+                <div class="bag-item-info">
+                  <div class="bag-item-name">${item.isGift ? '🎁 ' : ''}${item.name}</div>
+                  <div class="bag-item-price">
+                    ${item.isGift
+                      ? `<span style="color:var(--green);font-weight:800;">VIP 免費贈送</span> <s style="color:var(--text-3);font-size:12px;">值 ${fmt(lineOrig)}</s>`
+                      : `<strong>${fmt(lineFinal)}</strong> ${effPct > 0 ? `<s style="color:var(--text-3);font-size:12px;margin-left:4px;">${fmt(lineOrig)}</s><span class="disc-badge">-${effPct}%</span>` : ''}`
+                    }
+                  </div>
+                </div>
+                <div class="qty-ctrl">
+                  <button onclick="changeQty(${idx}, -1)">−</button>
+                  <span>${item.qty}</span>
+                  <button onclick="changeQty(${idx}, 1)">＋</button>
+                </div>
+              </div>
+              <div class="vip-controls">
+                <button class="mini-chip ${item.isGift ? 'gift-active' : ''}" onclick="toggleGift(${idx})">🎁 ${item.isGift ? '已設為贈品' : '改為贈品'}</button>
+                ${!item.isGift ? `
+                  <input class="vip-input" style="width:74px;" type="number" min="0" max="100" value="${item.discountPct || ''}" placeholder="折%" onchange="setItemDisc(${idx}, Number(this.value)||0)" />
+                  <input class="vip-input" style="width:104px;" type="number" min="0" value="${item.customPrice !== null ? item.customPrice : ''}" placeholder="自訂實價$" onchange="setCustomPrice(${idx}, this.value)" />
+                ` : ''}
+              </div>
+            </div>
+          `;
+        };
+
+        box.innerHTML = `
+          ${paidItems.length ? `<div class="bag-sec-label"><span>🛍️ 已選購產品（${paidItems.reduce((s,x)=>s+x.item.qty,0)} 件）</span><span>VIP 尊享方案</span></div>` + paidItems.map(renderRow).join("") : ''}
+          ${giftItems.length ? `<div class="bag-sec-label" style="margin-top:14px;color:var(--green);"><span>🎁 專屬免費贈品（${giftItems.reduce((s,x)=>s+x.item.qty,0)} 件）</span><span>MOP 0</span></div>` + giftItems.map(renderRow).join("") : ''}
+        `;
+      }
+
+      const c = calcBag();
+      document.getElementById("bagSummary").innerHTML = `
+        ${c.saved > 0 ? `<div class="save-pill">✨ 方案即時慳咗 ${fmt(c.saved)}（${c.savedPct}% OFF）</div>` : ''}
+        <div class="summary-row"><span>買 ${c.paidCount} 件 ＋ 送 ${c.giftCount} 件（贈品值 ${fmt(c.giftValue)}）</span><span>原價 ${fmt(c.originalTotal)}</span></div>
+        ${vipMode ? `
+          <div class="summary-row" style="align-items:center;margin-top:6px;">
+            <span>全單額外折 (%)</span>
+            <input class="vip-input" style="width:74px;" type="number" min="0" max="90" value="${orderDiscountPct || ''}" placeholder="0%" onchange="orderDiscountPct=Number(this.value)||0;renderBag()" />
+          </div>
+          <div class="tradein-box">
+            <div class="tradein-head">
+              <span>⚡ Open Wallet 補差價抵扣（例：已買 Peeling）</span>
+              ${tradeInCredit > 0 ? `<button class="mini-chip" onclick="setTradeIn(0)">清除</button>` : ''}
+            </div>
+            <div class="tradein-chips">
+              <button class="mini-chip ${tradeInCredit===1580 ? 'gift-active' : ''}" onclick="setTradeIn(1580, '扣返已購 Peeling')">扣 Peeling $1,580</button>
+              <button class="mini-chip ${tradeInCredit===1000 ? 'gift-active' : ''}" onclick="setTradeIn(1000, '扣返已付金額')">-$1,000</button>
+              <input class="vip-input" style="width:96px;" type="number" min="0" value="${tradeInCredit || ''}" placeholder="自訂扣$" onchange="setTradeIn(Number(this.value)||0, '扣返已購金額')" />
+            </div>
+          </div>
+        ` : ''}
+        ${tradeInCredit > 0 ? `<div class="summary-row" style="color:var(--gold);font-weight:700;"><span>${tradeInLabel}</span><span>− ${fmt(tradeInCredit)}</span></div>` : ''}
+        <div class="summary-total">
+          <span>${tradeInCredit > 0 ? '🔥 今日只需補差價' : 'VIP 今日實付'}</span>
+          <span>${fmt(c.finalTotal)}</span>
+        </div>
+      `;
+    }
+
+    function changeQty(idx, d) {
+      bag[idx].qty += d;
+      if (bag[idx].qty <= 0) bag.splice(idx, 1);
+      renderBag();
+    }
+    function toggleGift(idx) { bag[idx].isGift = !bag[idx].isGift; renderBag(); }
+    function setItemDisc(idx, pct) {
+      bag[idx].customPrice = null;
+      bag[idx].discountPct = Math.max(0, Math.min(100, pct));
+      renderBag();
+    }
+    function setCustomPrice(idx, val) {
+      bag[idx].customPrice = val === "" ? null : Math.max(0, Number(val) || 0);
+      bag[idx].discountPct = 0;
+      renderBag();
+    }
+    function setTradeIn(amt, label) {
+      tradeInCredit = Math.max(0, amt || 0);
+      if (label) tradeInLabel = label;
+      renderBag();
+    }
+
+    function toggleVipMode() {
+      vipMode = !vipMode;
+      renderBag();
+      showToast(vipMode ? "VIP 顧問調整已開啟" : "已返回純淨貴賓畫面");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toastPill");
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
+    function resetForNextClient() {
+      bag = [];
+      vipMode = false;
+      orderDiscountPct = 0;
+      tradeInCredit = 0;
+      tradeInLabel = "同日專櫃升級抵扣";
+      renderBag();
+      closeBag();
+      showCatalog();
+      showToast("✨ 已重置，準備接待下一位貴賓");
+    }
+
+    function openBrandScale() {
+      document.getElementById("brandModal").classList.add("open");
+    }
+
+    const GUIDE_MAP = {
+      "ds-max-alpha": { type: "pdf", src: "./assets/guides/儀器用法_Dualsonic_Maximum_Alpha.pdf", title: "DUALSONIC Maximum Alpha 儀器用法卡" },
+      "ds-pro-alpha": { type: "pdf", src: "./assets/guides/儀器用法_Dualsonic_Professional.pdf", title: "DUALSONIC Professional 儀器用法卡" },
+      "ds-max-white": { type: "pdf", src: "./assets/guides/儀器用法_Dualsonic_Maximum.pdf", title: "DUALSONIC Maximum 儀器用法卡" },
+      "avinichi-peel": { type: "img", src: "./assets/guides/用法卡_简体_avinichi_Noni_Polishing_Peel.png", title: "AVINICHI Noni Polishing Peel 產品用法卡" },
+      "avinichi-morning": { type: "img", src: "./assets/guides/用法卡_简体_avinichi_Noni_Morning_Glow.png", title: "AVINICHI Noni Morning Glow 產品用法卡" },
+      "avinichi-night": { type: "img", src: "./assets/guides/用法卡_简体_avinichi_Noni_Night_Repair_Cream.png", title: "AVINICHI Noni Night Repair Cream 產品用法卡" },
+      "avinichi-filler": { type: "img", src: "./assets/guides/用法卡_简体_avinichi_Wrinkle_Surface_Smoothing_Filler.png", title: "AVINICHI Wrinkle Filler 產品用法卡" },
+      "elesq-lc-cream": { type: "img", src: "./assets/guides/用法卡_简体_dualsonic_ELESQ_Lifting_Control_Cream.png", title: "ELESQ Lifting Control Cream 產品用法卡" }
+    };
+
+    function openUsageGuide() {
+      if (!currentProduct) return;
+      const g = GUIDE_MAP[currentProduct.id] || {
+        type: "pdf",
+        src: "./assets/guides/儀器用法_Dualsonic_Maximum_Alpha.pdf",
+        title: `${currentProduct.name} · 產品用法卡`
+      };
+      document.getElementById("guideTitle").textContent = g.title;
+      const frame = document.getElementById("guideFrame");
+      if (g.type === "pdf") {
+        frame.innerHTML = `<iframe src="${g.src}#toolbar=0&navpanes=0" title="${g.title}"></iframe>`;
+      } else {
+        frame.innerHTML = `<img src="${g.src}" alt="${g.title}" />`;
+      }
+      document.getElementById("guideModal").classList.add("open");
+    }
+
+    // Hidden Admin Studio: Long-press APEX Logo for 2.5 seconds
+    (function initHiddenAdmin() {
+      const el = document.getElementById("brandLockup");
+      if (!el) return;
+      let timer = null;
+      const start = () => {
+        timer = setTimeout(() => { openAdmin(); showToast("👑 已進入管理後台"); }, 2500);
+      };
+      const cancel = () => { clearTimeout(timer); };
+      el.addEventListener("pointerdown", start);
+      el.addEventListener("pointerup", cancel);
+      el.addEventListener("pointerleave", cancel);
+      el.addEventListener("pointercancel", cancel);
+    })();
+
+    function openBag() { document.getElementById("bagDrawer").classList.add("open"); renderBag(); }
+    function closeBag() { document.getElementById("bagDrawer").classList.remove("open"); }
+
+    function openClientQuote() {
+      const c = calcBag();
+      const paid = bag.filter(i => !i.isGift);
+      const gifts = bag.filter(i => i.isGift);
+      document.getElementById("quoteContent").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+          <div>
+            <div class="detail-brand">APEX MACAU · VIP PRIVATE OFFER</div>
+            <h2 style="margin:4px 0 0;font-size:24px;">尊貴貴賓專屬禮遇方案</h2>
+          </div>
+          <button class="btn" onclick="closeModal('quoteModal')">返回修改</button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;">
+          <div style="background:var(--bg);padding:14px 16px;border-radius:16px;border:1px solid var(--border);">
+            <div style="font-size:12px;color:var(--text-3);font-weight:700;">🛍️ 已選購產品</div>
+            <div style="font-size:22px;font-weight:800;margin-top:4px;">${c.paidCount} 件</div>
+          </div>
+          <div style="background:var(--green-soft);padding:14px 16px;border-radius:16px;border:1px solid rgba(21,128,61,0.22);">
+            <div style="font-size:12px;color:var(--green);font-weight:700;">🎁 專享免費贈送</div>
+            <div style="font-size:22px;font-weight:800;color:var(--green);margin-top:4px;">${c.giftCount} 件 <span style="font-size:13px;">(值 ${fmt(c.giftValue)})</span></div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:18px;">
+          ${paid.map(i => {
+            const orig = i.price * i.qty;
+            const fin = getLineFinal(i);
+            const pct = getLineDiscPct(i);
+            return `
+              <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);">
+                <img src="${i.thumb}" style="width:52px;height:52px;border-radius:10px;object-fit:cover;border:1px solid var(--border);" />
+                <div style="flex:1;">
+                  <div style="font-size:14px;font-weight:700;">${i.name} × ${i.qty}</div>
+                  <div style="font-size:12px;color:var(--text-3);">${pct > 0 ? `原價 <s>${fmt(orig)}</s> · 已享 ${pct}% 優惠` : '專櫃正價'}</div>
+                </div>
+                <strong style="font-size:16px;">${fmt(fin)}</strong>
+              </div>
+            `;
+          }).join("")}
+          ${gifts.map(i => `
+            <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);color:var(--green);">
+              <img src="${i.thumb}" style="width:52px;height:52px;border-radius:10px;object-fit:cover;border:1px solid rgba(21,128,61,0.25);" />
+              <div style="flex:1;">
+                <div style="font-size:14px;font-weight:700;">🎁 ${i.name} × ${i.qty}</div>
+                <div style="font-size:12px;opacity:0.85;">原價 <s>${fmt(i.price * i.qty)}</s></div>
+              </div>
+              <strong style="font-size:15px;">VIP 免費贈送</strong>
+            </div>
+          `).join("")}
+        </div>
+
+        <div style="background:var(--dark);color:#FFF;padding:20px 24px;border-radius:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;">
+          <div>
+            <div style="font-size:13px;opacity:0.75;">組合總值 <s>${fmt(c.originalTotal)}</s> → 優惠價 ${fmt(c.afterOrderDisc)}</div>
+            ${tradeInCredit > 0 ? `<div style="font-size:14px;color:#86EFAC;font-weight:700;margin-top:4px;">✓ 已扣減：${tradeInLabel}（− ${fmt(tradeInCredit)}）</div>` : ''}
+            <div style="font-size:14px;color:#F2D09B;font-weight:700;margin-top:4px;">今日即時節省 ${fmt(c.saved)}（${c.savedPct}% OFF）</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:12px;opacity:0.75;">${tradeInCredit > 0 ? '今日只需補差價' : 'VIP 今日實付'}</div>
+            <div style="font-size:32px;font-weight:800;letter-spacing:-0.02em;">${fmt(c.finalTotal)}</div>
+          </div>
+        </div>
+      `;
+      document.getElementById("quoteModal").classList.add("open");
+    }
+
+    function openAdmin() { document.getElementById("adminModal").classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    async function saveNewProduct() {
+      const brand = document.getElementById("admBrand").value;
+      const name = document.getElementById("admName").value.trim();
+      const price = Number(document.getElementById("admPrice").value) || 0;
+      const desc = document.getElementById("admDesc").value.trim() || "澳門專櫃精選產品";
+      const files = Array.from(document.getElementById("admImages").files || []);
+      if (!name || !price) { alert("請填產品名同價錢"); return; }
+
+      const slides = [];
+      for (let i = 0; i < files.length; i++) {
+        const dataUrl = await new Promise(res => {
+          const r = new FileReader();
+          r.onload = () => res(r.result);
+          r.readAsDataURL(files[i]);
+        });
+        slides.push({ type: "image", src: dataUrl, label: `0${i+1} 自訂圖片` });
+      }
+      if (!slides.length) slides.push({ type: "image", src: "./assets/ds-maximum-alpha.webp", label: "01 產品主圖" });
+
+      products.unshift({
+        id: "custom-" + Date.now(),
+        brand, tag: "Sam 新上架", name, price,
+        officialUsd: Math.round(price / 7.5),
+        desc, highlights: [desc], slides
+      });
+      localStorage.setItem("apex_macau_v2_products", JSON.stringify(products));
+      closeModal("adminModal");
+      renderCatalog();
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem("apex_macau_v2_products");
+      products = DEFAULT_PRODUCTS;
+      closeModal("adminModal");
+      renderCatalog();
+    }
+
+    renderBrandBar();
+    renderCatalog();
+  </script>
+</body>
+</html>
