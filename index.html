@@ -4125,7 +4125,9 @@
       ["潔","洁"],["溫","温"],["細","细"],["齡","龄"],["週","周"],["鐘","钟"],["時","时"],["間","间"],
       ["門","门"],["開","开"],["電","电"],["話","话"],["銀","银"],["幣","币"],["兌","兑"],["換","换"],
       ["擊","击"],["觸","触"],["輕","轻"],["螢","荧"],["幕","幕"],["圖","图"],["片","片"],["動","动"],
-      ["態","态"],["極","极"],["級","级"],["尊","尊"],["貴","贵"],["榮","荣"],["耀","耀"],["鑽","钻"]
+      ["態","态"],["極","极"],["級","级"],["尊","尊"],["貴","贵"],["榮","荣"],["耀","耀"],["鑽","钻"],
+      ["輪","轮"],["頜","颌"],["蛻","蜕"],["變","变"],["線","线"],["種","种"],["與","与"],["業","业"],
+      ["處","处"],["歲","岁"],["臉","脸"],["雙","双"],["蘋","苹"],["親","亲"],["見","见"],["證","证"]
     ];
     const TC_SC_MAP = Object.fromEntries(TC_SC_CHARS);
     function tr(str) {
@@ -4198,7 +4200,8 @@
       if (document.getElementById("bagDrawer")?.classList.contains("open")) {
         renderBag();
       }
-      syncCommercialChapter(_activeAdChapter, true);
+      syncCommercialChapter(_activeTvChapter, true, "tv");
+      syncCommercialChapter(_activeIdleChapter, true, "idle");
       showToast(currentLang === "sc" ? "已切换为简体中文（含实测图与用法卡）" : "已切換為繁體中文（含實測圖與用法卡）");
     }
 
@@ -4301,55 +4304,76 @@
         ]
       }
     ];
-    let _activeAdChapter = 0;
+    let _activeTvChapter = 0;
+    let _activeIdleChapter = 0;
+    let _idleFadeTimer = null;
 
-    function syncCommercialChapter(idx, force) {
-      if (!force && idx === _activeAdChapter) return;
-      _activeAdChapter = idx;
+    function syncCommercialChapter(idx, force, targetScope) {
       const ch = AD_CHAPTERS[idx] || AD_CHAPTERS[0];
+      const updateTv = !targetScope || targetScope === "tv";
+      const updateIdle = !targetScope || targetScope === "idle";
 
-      // Update Mounted 16:9 Home TV Banner
-      const tvK = document.getElementById("tvKicker");
-      const tvH = document.getElementById("tvHeadline");
-      const tvS = document.getElementById("tvSub");
-      if (tvK) tvK.innerHTML = `<span class="arc-live-dot"></span>${tr(ch.kicker)}`;
-      if (tvH) tvH.textContent = tr(ch.tvHeadline);
-      if (tvS) tvS.textContent = tr(ch.tvSub);
-      document.querySelectorAll("#tvChapterBars .tv-chapter-bar").forEach((b, i) => b.classList.toggle("active", i === idx));
+      // Update Mounted 16:9 Home TV Banner (isolated state!)
+      if (updateTv && (force || idx !== _activeTvChapter)) {
+        _activeTvChapter = idx;
+        const tvK = document.getElementById("tvKicker");
+        const tvH = document.getElementById("tvHeadline");
+        const tvS = document.getElementById("tvSub");
+        if (tvK) tvK.innerHTML = `<span class="arc-live-dot"></span>${tr(ch.kicker)}`;
+        if (tvH) tvH.textContent = tr(ch.tvHeadline);
+        if (tvS) tvS.textContent = tr(ch.tvSub);
+        document.querySelectorAll("#tvChapterBars .tv-chapter-bar").forEach((b, i) => b.classList.toggle("active", i === idx));
+      }
 
-      // Update Fullscreen Standby Showcase
-      const box = document.getElementById("idleChapterBox");
-      const iK = document.getElementById("idleChapterKicker");
-      const iT = document.getElementById("idleChapterTitle");
-      const iP = document.getElementById("idleChapterPoints");
-      if (box && !force) {
-        box.classList.add("fading");
-        setTimeout(() => {
+      // Update Fullscreen Standby Showcase (isolated state + cancelled timer!)
+      if (updateIdle && (force || idx !== _activeIdleChapter)) {
+        _activeIdleChapter = idx;
+        const box = document.getElementById("idleChapterBox");
+        const iK = document.getElementById("idleChapterKicker");
+        const iT = document.getElementById("idleChapterTitle");
+        const iP = document.getElementById("idleChapterPoints");
+        if (_idleFadeTimer) {
+          clearTimeout(_idleFadeTimer);
+          _idleFadeTimer = null;
+        }
+        if (box && !force) {
+          box.classList.add("fading");
+          _idleFadeTimer = setTimeout(() => {
+            if (iK) iK.innerHTML = `<span class="arc-live-dot"></span><span>${tr(ch.kicker)}</span>`;
+            if (iT) iT.innerHTML = tr(ch.idleTitle);
+            if (iP) iP.innerHTML = ch.points.map(pt => `<li><span class="star">✦</span><span>${tr(pt)}</span></li>`).join("");
+            box.classList.remove("fading");
+            _idleFadeTimer = null;
+          }, 180);
+        } else {
+          if (box) box.classList.remove("fading");
           if (iK) iK.innerHTML = `<span class="arc-live-dot"></span><span>${tr(ch.kicker)}</span>`;
           if (iT) iT.innerHTML = tr(ch.idleTitle);
           if (iP) iP.innerHTML = ch.points.map(pt => `<li><span class="star">✦</span><span>${tr(pt)}</span></li>`).join("");
-          box.classList.remove("fading");
-        }, 180);
-      } else {
-        if (iK) iK.innerHTML = `<span class="arc-live-dot"></span><span>${tr(ch.kicker)}</span>`;
-        if (iT) iT.innerHTML = tr(ch.idleTitle);
-        if (iP) iP.innerHTML = ch.points.map(pt => `<li><span class="star">✦</span><span>${tr(pt)}</span></li>`).join("");
+        }
+        document.querySelectorAll("#idleChapterBars .tv-chapter-bar").forEach((b, i) => b.classList.toggle("active", i === idx));
+        document.querySelectorAll("#idleProgressLabels span").forEach((s, i) => s.classList.toggle("active", i === idx));
       }
-      document.querySelectorAll("#idleChapterBars .tv-chapter-bar").forEach((b, i) => b.classList.toggle("active", i === idx));
-      document.querySelectorAll("#idleProgressLabels span").forEach((s, i) => s.classList.toggle("active", i === idx));
     }
 
     (function bindAdVideoSync() {
-      ["heroTvVideo", "idleHeroVideo"].forEach(vidId => {
-        const v = document.getElementById(vidId);
-        if (!v) return;
-        v.addEventListener("timeupdate", () => {
-          if (v.paused) return;
-          const t = v.currentTime || 0;
-          const chIdx = t < 4.6 ? 0 : (t < 9.2 ? 1 : (t < 13.8 ? 2 : 3));
-          syncCommercialChapter(chIdx, false);
+      const calcChapter = (t) => (t < 4.6 ? 0 : (t < 9.2 ? 1 : (t < 13.8 ? 2 : 3)));
+      const tvVid = document.getElementById("heroTvVideo");
+      const idleVid = document.getElementById("idleHeroVideo");
+      if (tvVid) {
+        tvVid.addEventListener("timeupdate", () => {
+          if (tvVid.paused) return;
+          if (document.getElementById("idleShowcase")?.classList.contains("active")) return;
+          syncCommercialChapter(calcChapter(tvVid.currentTime || 0), false, "tv");
         });
-      });
+      }
+      if (idleVid) {
+        idleVid.addEventListener("timeupdate", () => {
+          if (idleVid.paused) return;
+          if (!document.getElementById("idleShowcase")?.classList.contains("active")) return;
+          syncCommercialChapter(calcChapter(idleVid.currentTime || 0), false, "idle");
+        });
+      }
     })();
 
     let products = JSON.parse(localStorage.getItem("shopper_v13_products") || "null") || DEFAULT_PRODUCTS;
@@ -5790,10 +5814,13 @@
         }
       }
       pauseAllArcVideos();
+      const tv = document.getElementById("heroTvVideo");
+      if (tv && !tv.paused) { try { tv.pause(); } catch (e) {} }
       const dv = document.getElementById("detailHeroVideo");
       if (dv && !dv.paused) { try { dv.pause(); } catch (e) {} }
       el.classList.add("active");
       el.setAttribute("aria-hidden", "false");
+      syncCommercialChapter(0, true, "idle");
       const iv = document.getElementById("idleHeroVideo");
       if (iv) {
         iv.currentTime = 0;
@@ -5808,6 +5835,7 @@
       el.setAttribute("aria-hidden", "true");
       const iv = document.getElementById("idleHeroVideo");
       if (iv && !iv.paused) { try { iv.pause(); } catch (e) {} }
+      syncHeroTvVisibility();
       resetIdleTimer(true);
       scheduleArcCenterVideo();
     }
