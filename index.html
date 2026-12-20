@@ -433,7 +433,11 @@
     .carousel-slide {
       flex: 0 0 100%;
       width: 100%;
-      scroll-snap-align: center;
+      min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
+      box-sizing: border-box;
+      scroll-snap-align: start;
       position: relative;
       aspect-ratio: 4 / 3;
       display: flex;
@@ -2913,6 +2917,38 @@
       .priv-chip-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
+    /* v12 · iPadOS-Style Left-Edge Swipe-Back Gesture Pill */
+    .edge-back-pill {
+      position: fixed;
+      left: 0;
+      top: 50%;
+      z-index: 220;
+      transform: translate3d(-110%, -50%, 0);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 18px 11px 14px;
+      border-radius: 0 999px 999px 0;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid var(--gold-border);
+      border-left: none;
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 800;
+      box-shadow: 0 12px 32px rgba(24, 24, 27, 0.16);
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .edge-back-pill.ready {
+      background: var(--dark);
+      color: #E6C994;
+      border-color: var(--dark);
+    }
+
   </style>
 </head>
 <body>
@@ -3327,6 +3363,12 @@
     </div>
   </div>
 
+  <!-- Left-Edge Swipe-Back Floating Indicator (平板左邊緣向右掃返回上一頁) -->
+  <div class="edge-back-pill" id="edgeBackPill" aria-hidden="true">
+    <span style="font-size:18px;line-height:1;">‹</span>
+    <span id="edgeBackText">返回上一頁</span>
+  </div>
+
   <script>
     const BRANDS = ["全部澳門精選", "DUALSONIC", "AVINICHI", "NAPARA", "ELESQ", "DO-ENA", "LIONESSE", "CELESTOLITE", "精選套裝"];
 
@@ -3340,7 +3382,15 @@
         highlights: ["雙層 HIFU 專利技術：同時照顧真皮層與 SMAS 筋膜層", "7 合 1 全能模式：提拉、收毛孔、淡紋、導入精華", "免換機頭設計：屋企 10 分鐘做到美容院級療程"],
         slides: [
           { type: "image", src: "./assets/clean/ds-maximum-alpha.png", label: "01 產品主圖" },
-          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/01.jpg", label: "02 iPad Demo · 01" }
+          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/01.jpg", label: "02 韓國雙星代言" },
+          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/02.jpg", label: "03 7 合 1 全能科技" },
+          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/03.jpg", label: "04 6 大智能模式" },
+          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/04.jpg", label: "05 無限發數免換頭" },
+          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/05.jpg", label: "06 深層皮膚結構" },
+          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/06.jpg", label: "07 HIFU 聚焦原理" },
+          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/07.jpg", label: "08 韓歐美專利雙層" },
+          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/08.jpg", label: "09 國際安全認證" },
+          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/09.jpg", label: "10 專櫃禮遇與支付" }
         ]
       },
       {
@@ -3721,7 +3771,25 @@
         slides: [{ type: "image", src: "./assets/clean/lio-opal-mask.png", label: "01 產品主圖" }]
       },
 
-      // === CELESTOLITE 皇牌 ===
+      // === CELESTOLITE 皇牌（含大支 Filler 法令紋前後對比） ===
+      {
+        id: "cel-beta-filler", brand: "CELESTOLITE", tag: "法令紋王牌大支裝",
+        name: "CELESTOLITE Cosmic Enhancing Beta Filler 全臉撫紋精華 (大 Filler)", price: 15890, officialUsd: 2150,
+        desc: "大容量全臉加強版即時撫紋精華，專攻深刻法令紋、木偶紋、額頭紋與眼袋，現場實測前後對比極度震撼。",
+        highlights: ["大支裝全臉＋眼袋通用：法令紋即時視覺撫平首選", "專櫃現場 60 秒半臉實測對比，重要場合急救神器"],
+        slides: [
+          { type: "image", src: "./assets/clean/cel-age-revive.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/07_celestolite.jpg", label: "02 全臉加強撫紋" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/08_celestolite.jpg", label: "03 核心抗皺成分" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/09_celestolite.jpg", label: "04 三重緊緻作用" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/10_celestolite.jpg", label: "05 法令紋重點部位" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/11_celestolite.jpg", label: "06 專櫃用法 5 步" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/12_celestolite.jpg", label: "07 法令紋前後對比 A" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/13_celestolite.jpg", label: "08 法令紋前後對比 B" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/14_compare.jpg", label: "09 大小兩支點樣揀" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/15_promo.jpg", label: "10 專櫃買大送小禮遇" }
+        ]
+      },
       {
         id: "cel-night", brand: "CELESTOLITE", tag: "星曜晚霜",
         name: "CELESTOLITE Estrella Night Cream 晚霜", price: 2405, officialUsd: 325,
@@ -3765,7 +3833,28 @@
         slides: [{ type: "image", src: "./assets/clean/cel-jade.png", label: "01 產品主圖" }]
       },
 
-      // === 精選套裝（純白獨立去背拼砌） ===
+      // === 精選套裝（純白真貨零重疊拼砌 · 親民高轉化禮盒優先 · 不放 Lionesse） ===
+      {
+        id: "set-doena-trio", brand: "精選套裝", tag: "親民入門首選",
+        name: "DO-ENA 高濃膠原煥活全套禮盒（爽膚水＋安瓶＋面霜）", price: 1480, officialUsd: 232,
+        desc: "韓國 Dualsonic 旗下膠原煥活三步曲：膠原爽膚水＋高濃膠原安瓶＋膠原修護面霜，輕鬆入手全套韓系水光保養。",
+        highlights: ["超高性價比全套 3 件禮盒（單買原價 MOP 1,610）", "送禮自用皆宜，配搭美容儀導入吸收效果倍增"],
+        slides: [{ type: "image", src: "./assets/clean/set-doena-trio.png", label: "01 純白專櫃全套禮盒" }]
+      },
+      {
+        id: "set-elesq-aqua", brand: "精選套裝", tag: "人氣全套禮盒",
+        name: "ELESQ 水衡保濕修護全套禮盒（爽膚水＋眼精華＋保濕面霜）", price: 2798, officialUsd: 403,
+        desc: "韓國 ELESQ 皇牌水衡保濕全套 3 件：水衡爽膚水＋水感眼部精華＋深層保濕面霜，一站式鎖水亮澤。",
+        highlights: ["全套 3 件專櫃禮遇價 MOP 2,798，親民易入手", "美容儀後黃金吸收期必備全套修護"],
+        slides: [{ type: "image", src: "./assets/clean/set-elesq-aqua.png", label: "01 純白專櫃全套禮盒" }]
+      },
+      {
+        id: "set-elesq-lifting", brand: "精選套裝", tag: "緊緻全套禮盒",
+        name: "ELESQ 緊緻提拉抗老全套禮盒（緊緻爽膚水＋眼霜＋緊緻面霜）", price: 2798, officialUsd: 403,
+        desc: "韓國 ELESQ 黑金緊緻抗老全套 3 件：緊緻爽膚水＋抗皺眼霜＋緊緻拉提面霜，全面鞏固輪廓彈性。",
+        highlights: ["全套 3 件黑金尊享價 MOP 2,798，熟齡緊緻首選", "日夜鎖緊膠原，延長超聲波拉提效果"],
+        slides: [{ type: "image", src: "./assets/clean/set-elesq-lifting.png", label: "01 純白專櫃全套禮盒" }]
+      },
       {
         id: "set-avinichi-trio", brand: "精選套裝", tag: "限時禮遇套裝",
         name: "AVINICHI 煥采修護全效套裝（去角質＋日霜＋晚霜）", price: 4940, officialUsd: 660,
@@ -3774,25 +3863,18 @@
         slides: [{ type: "image", src: "./assets/clean/set-avinichi.png", label: "01 純白專櫃套裝圖" }]
       },
       {
+        id: "set-alto-doena", brand: "精選套裝", tag: "輕奢美容儀套裝",
+        name: "DUALSONIC Alto ＋ DO-ENA 膠原全效套裝", price: 7973, officialUsd: 1120,
+        desc: "Alto 7 頻射頻儀配搭 DO-ENA 膠原爽膚水、安瓶與面霜，輕鬆開啟居家拉提。",
+        highlights: ["高性價比美容儀＋全套護膚組合，新手最易入手"],
+        slides: [{ type: "image", src: "./assets/clean/set-alto-doena.png", label: "01 純白專櫃套裝圖" }]
+      },
+      {
         id: "macau-vip-set", brand: "精選套裝", tag: "VIP 皇牌組合",
         name: "DUALSONIC 旗艦拉提＋ELESQ 尊享套裝", price: 13388, officialUsd: 1980,
         desc: "DUALSONIC Maximum Alpha 配搭 ELESQ 爽膚水＋皇牌保濕面霜，買機送護膚一步到位。",
         highlights: ["一機＋全套修護，解決客人「買完機唔知搽咩」嘅顧慮", "可於禮遇袋任改實價或設為贈品清晰展示"],
         slides: [{ type: "image", src: "./assets/clean/set-maxalpha-elesq.png", label: "01 純白專櫃套裝圖" }]
-      },
-      {
-        id: "set-alto-doena", brand: "精選套裝", tag: "輕奢入門套裝",
-        name: "DUALSONIC Alto ＋ DO-ENA 膠原全效套裝", price: 7973, officialUsd: 1120,
-        desc: "Alto 7 頻射頻儀配搭 DO-ENA 膠原爽膚水、安瓶與面霜，輕鬆開啟居家拉提。",
-        highlights: ["高性價比美容儀組合，新手最易入手"],
-        slides: [{ type: "image", src: "./assets/clean/set-alto-doena.png", label: "01 純白專櫃套裝圖" }]
-      },
-      {
-        id: "set-lionesse-wp", brand: "精選套裝", tag: "白珍珠全效套裝",
-        name: "LIONESSE 白珍珠亮白全效套裝（4 件裝）", price: 10050, officialUsd: 1350,
-        desc: "白珍珠潔面＋維 C 精華＋日霜＋晚霜全套 4 件，由潔面到深層亮白一次到位。",
-        highlights: ["送禮自用極具氣派，套裝優惠一目了然"],
-        slides: [{ type: "image", src: "./assets/clean/set-lionesse.png", label: "01 純白專櫃套裝圖" }]
       }
     ];
 
@@ -3877,6 +3959,10 @@
     }
 
     const DEMO_SC_RULES = [
+      ["/devices/max-alpha/0", "/devices_sc/max-alpha/ma-0"],
+      ["/devices/pro-alpha/0", "/devices_sc/pro-alpha/pa-0"],
+      ["/devices/pro/0", "/devices_sc/pro/pro-0"],
+      ["/devices/alto/0", "/devices_sc/alto/alto-0"],
       ["/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/", "/简体/01 Avinichi/简 Avinichi 01 Polishing Peel 去角质/"],
       ["/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/", "/简体/01 Avinichi/简 Avinichi 02 Morning Glow 日霜/"],
       ["/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/", "/简体/01 Avinichi/简 Avinichi 03 Night Repair Cream 晚霜/"],
@@ -3892,7 +3978,11 @@
       ["/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/", "/简体/03 Dualsonic/简 Dualsonic 06 Lifting 面霜/"]
     ];
     function resolveDemoSrc(src) {
-      if (!src || currentLang !== "sc") return src;
+      if (!src || typeof src !== "string") return src;
+      if (currentLang === "tc" && src.includes("/assets/guides/用法卡_简体_")) {
+        return src.replace("/assets/guides/用法卡_简体_", "/assets/guides/tc/用法卡_");
+      }
+      if (currentLang !== "sc") return src;
       for (const [tcSeg, scSeg] of DEMO_SC_RULES) {
         if (src.includes(tcSeg)) return src.replace(tcSeg, scSeg);
       }
@@ -4037,7 +4127,7 @@
       });
     })();
 
-    let products = JSON.parse(localStorage.getItem("shopper_v11_products") || "null") || DEFAULT_PRODUCTS;
+    let products = JSON.parse(localStorage.getItem("shopper_v12_products") || "null") || DEFAULT_PRODUCTS;
     let activeBrand = "全部澳門精選";
     let currentProduct = null;
     let currentSlideIdx = 0;
@@ -4101,10 +4191,19 @@
 
     function getFilteredProducts() {
       if (activeStoryCat === "promo") {
-        // Featured Promotion Sets + Hero Flagships so the showcase opens with Maximum Alpha + VIP Sets!
-        const heroIds = ["ds-max-alpha", "avinichi-filler", "set-avinichi-trio", "macau-vip-set", "set-alto-doena", "set-lionesse-wp"];
+        // Affordable high-conversion sets first (ELESQ $2,798, DO-ENA $1,480, AVINICHI) + Flagship Heroes · ZERO Lionesse!
+        const heroIds = [
+          "set-elesq-aqua",
+          "set-elesq-lifting",
+          "set-doena-trio",
+          "set-avinichi-trio",
+          "set-alto-doena",
+          "ds-max-alpha",
+          "avinichi-filler",
+          "macau-vip-set"
+        ];
         const heroItems = heroIds.map(id => products.find(p => p.id === id)).filter(Boolean);
-        const restSets = products.filter(p => p.brand === "精選套裝" && !heroIds.includes(p.id));
+        const restSets = products.filter(p => p.brand === "精選套裝" && p.brand !== "LIONESSE" && !heroIds.includes(p.id));
         return [...heroItems, ...restSets];
       }
       return products.filter(p => p.brand === activeStoryCat);
@@ -4624,10 +4723,12 @@
       });
     }
 
-    function goToSlide(idx) {
+    function goToSlide(idx, instant = false) {
       const track = document.getElementById("carouselTrack");
       currentSlideIdx = Math.max(0, Math.min(idx, currentProduct.slides.length - 1));
-      track.scrollTo({ left: currentSlideIdx * track.clientWidth, behavior: "smooth" });
+      const slideEl = track.children[currentSlideIdx];
+      const targetLeft = slideEl ? slideEl.offsetLeft : currentSlideIdx * track.clientWidth;
+      track.scrollTo({ left: targetLeft, behavior: instant ? "instant" : "smooth" });
       updateThumbActive();
     }
 
@@ -5266,6 +5367,7 @@
       "lio-amber-cream": { type: "img", src: "./assets/guides/用法卡_简体_lionesse_Amber_Dark_Circle_Eye_Cream.png", title: "LIONESSE 琥珀眼霜用法卡" },
       "lio-opal-serum": { type: "img", src: "./assets/guides/用法卡_简体_lionesse_Opal_Sheer_Collagen_Serum.png", title: "LIONESSE 膠原精華用法卡" },
       "lio-opal-mask": { type: "img", src: "./assets/guides/用法卡_简体_lionesse_Opal_Sheer_Melting_Mask.png", title: "LIONESSE 溶融面膜用法卡" },
+      "cel-beta-filler": { type: "img", src: "./assets/guides/用法卡_简体_celestolite_Estrella_Age_Revive_Treatment.png", title: "CELESTOLITE 大 Filler 用法卡" },
       "cel-night": { type: "img", src: "./assets/guides/用法卡_简体_celestolite_Estrella_Night_Cream.png", title: "CELESTOLITE 晚霜用法卡" },
       "cel-vc": { type: "img", src: "./assets/guides/用法卡_简体_celestolite_Estrella_Renewing_Vitamin_C_Serum.png", title: "CELESTOLITE 維C精華用法卡" },
       "cel-nova": { type: "img", src: "./assets/guides/用法卡_简体_celestolite_Nova_Bright_Glow_C_Serum.png", title: "CELESTOLITE Nova 精華用法卡" },
@@ -5429,13 +5531,13 @@
         officialUsd: Math.round(price / 7.5),
         desc, highlights: [desc], slides
       });
-      localStorage.setItem("shopper_v11_products", JSON.stringify(products));
+      localStorage.setItem("shopper_v12_products", JSON.stringify(products));
       closeModal("adminModal");
       renderCatalog();
     }
 
     function resetDemoData() {
-      localStorage.removeItem("shopper_v11_products");
+      localStorage.removeItem("shopper_v12_products");
       products = DEFAULT_PRODUCTS;
       closeModal("adminModal");
       renderCatalog();
@@ -5500,6 +5602,129 @@
         }, { passive: true });
       });
       resetIdleTimer(true);
+    })();
+
+    // Enrich single-slide skincare products automatically with their visual Usage Card as Slide 02 (TC/SC auto-switched!)
+    (function enrichSingleSlideProducts() {
+      products.forEach(p => {
+        if (p.slides && p.slides.length === 1 && p.brand !== "精選套裝") {
+          const g = GUIDE_MAP[p.id];
+          if (g && g.type === "img" && g.src && !g.src.includes("/clean/")) {
+            p.slides.push({ type: "image", src: g.src, label: "02 專櫃用法與成分卡" });
+          }
+        }
+      });
+    })();
+
+    // v12 · Left-Edge Swipe-Back Gesture (撳實平板左邊緣向右掃 → 返回上一頁)
+    function canNavigateBack() {
+      if (document.getElementById("idleShowcase")?.classList.contains("active")) return true;
+      if (document.querySelector(".modal-backdrop.open")) return true;
+      if (document.getElementById("bagDrawer")?.classList.contains("open")) return true;
+      if (document.getElementById("detailView")?.classList.contains("active")) return true;
+      if (activeStoryCat !== "promo") return true;
+      return false;
+    }
+
+    function getBackTargetLabel() {
+      if (document.querySelector(".modal-backdrop.open")) return tr("關閉視窗");
+      if (document.getElementById("bagDrawer")?.classList.contains("open")) return tr("返回選購");
+      if (document.getElementById("detailView")?.classList.contains("active")) return tr("返回陳列館");
+      if (activeStoryCat !== "promo") return tr("返回精選首頁");
+      return tr("返回上一頁");
+    }
+
+    function navigateBackOneStep() {
+      if (document.getElementById("idleShowcase")?.classList.contains("active")) {
+        exitStandbyShowcase();
+        return true;
+      }
+      const openModals = Array.from(document.querySelectorAll(".modal-backdrop.open"));
+      if (openModals.length) {
+        openModals[openModals.length - 1].classList.remove("open");
+        return true;
+      }
+      if (document.getElementById("bagDrawer")?.classList.contains("open")) {
+        closeBag();
+        return true;
+      }
+      if (document.getElementById("detailView")?.classList.contains("active")) {
+        showCatalog();
+        return true;
+      }
+      if (activeStoryCat !== "promo") {
+        selectStoryCat("promo");
+        return true;
+      }
+      return false;
+    }
+
+    (function initLeftEdgeSwipeBack() {
+      const pill = document.getElementById("edgeBackPill");
+      const labelEl = document.getElementById("edgeBackText");
+      if (!pill) return;
+      let tracking = false;
+      let startX = 0;
+      let startY = 0;
+      let lastDx = 0;
+      const EDGE_ZONE_PX = 46;
+      const TRIGGER_PX = 68;
+
+      const onStart = (x, y) => {
+        if (x > EDGE_ZONE_PX || !canNavigateBack()) {
+          tracking = false;
+          return;
+        }
+        tracking = true;
+        startX = x;
+        startY = y;
+        lastDx = 0;
+        if (labelEl) labelEl.textContent = getBackTargetLabel();
+      };
+
+      const onMove = (x, y) => {
+        if (!tracking) return;
+        const dx = x - startX;
+        const dy = Math.abs(y - startY);
+        if (dx < -8 || (dy > 48 && dy > dx * 0.9)) {
+          resetPill();
+          return;
+        }
+        if (dx <= 4) return;
+        lastDx = dx;
+        const pull = Math.min(28, (dx / TRIGGER_PX) * 18);
+        const alpha = Math.min(1, dx / 36);
+        pill.style.opacity = alpha.toFixed(2);
+        pill.style.transform = `translate3d(${(pull - 12).toFixed(1)}px, -50%, 0)`;
+        pill.classList.toggle("ready", dx >= TRIGGER_PX);
+      };
+
+      const resetPill = () => {
+        tracking = false;
+        lastDx = 0;
+        pill.style.opacity = "0";
+        pill.style.transform = "translate3d(-110%, -50%, 0)";
+        pill.classList.remove("ready");
+      };
+
+      const onEnd = () => {
+        if (!tracking) return;
+        const shouldBack = lastDx >= TRIGGER_PX;
+        resetPill();
+        if (shouldBack) navigateBackOneStep();
+      };
+
+      if (window.PointerEvent) {
+        window.addEventListener("pointerdown", e => onStart(e.clientX, e.clientY), { passive: true });
+        window.addEventListener("pointermove", e => onMove(e.clientX, e.clientY), { passive: true });
+        window.addEventListener("pointerup", onEnd, { passive: true });
+        window.addEventListener("pointercancel", resetPill, { passive: true });
+      } else {
+        window.addEventListener("touchstart", e => { if (e.touches?.[0]) onStart(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+        window.addEventListener("touchmove", e => { if (e.touches?.[0]) onMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+        window.addEventListener("touchend", onEnd, { passive: true });
+        window.addEventListener("touchcancel", resetPill, { passive: true });
+      }
     })();
 
       document.documentElement.lang = currentLang === "sc" ? "zh-Hans" : "zh-Hant";
