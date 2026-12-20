@@ -1811,7 +1811,7 @@
     }
 
     @media (max-width: 720px) {
-      .story-cat-wrap { padding: 10px 14px 8px; }
+      .story-cat-wrap { padding: 10px 14px 8px; top: 62px; }
       .story-cat-list { justify-content: flex-start; gap: 14px; }
       .story-ring { width: 56px; height: 56px; }
       .arc-viewport { height: 290px; }
@@ -1823,6 +1823,576 @@
       .arc-nav-arrow.next { right: 8px; }
     }
 
+    /* ==========================================================================
+       v10 · LANDSCAPE TABLET FLAGSHIP UPGRADE (sam-taste + emil-design-eng)
+       ========================================================================== */
+    :root {
+      --spring-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --glass-border-highlight: rgba(255, 255, 255, 0.92);
+      --champagne-glow: rgba(196, 160, 102, 0.24);
+    }
+
+    /* 1. Enlarged Top SHOPPER Logo (~2x Visual Presence, Sleek Header) */
+    .topbar {
+      padding: 6px 28px;
+      min-height: 68px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(24px) saturate(165%);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      box-shadow: inset 0 -1px 0 rgba(24, 24, 27, 0.06), 0 8px 28px rgba(24, 24, 27, 0.04);
+    }
+    .brand-lockup {
+      gap: 16px;
+      position: relative;
+    }
+    .brand-logo-v10 {
+      height: 52px;
+      width: auto;
+      margin: 0;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      display: block;
+      transition: transform 0.22s var(--spring-ease);
+      will-change: transform;
+    }
+    .brand-lockup:active .brand-logo-v10 { transform: scale(0.97); }
+    .brand-divider {
+      height: 26px;
+      background: linear-gradient(180deg, transparent, var(--gold-border), transparent);
+    }
+    .brand-sub {
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .btn-standby-quiet {
+      border-color: var(--border);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--text-2);
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: none;
+    }
+    .story-cat-wrap {
+      top: 68px;
+      padding: 8px 24px 7px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+    }
+    .story-ring {
+      width: 56px;
+      height: 56px;
+    }
+    .brand-bar-wrap {
+      padding: 8px 28px 0 !important;
+    }
+    .brand-pill {
+      padding: 7px 16px;
+      font-size: 13px;
+    }
+    .promo-marquee-wrap {
+      padding: 6px 0;
+    }
+
+    /* Touch-Safe Tactile States (emil-design-eng) */
+    .btn, .brand-pill, .quick-add, .partner-btn, .view-mode-btn, .arc-nav-arrow {
+      transition: transform 0.18s var(--spring-ease), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.22s ease, color 0.18s ease;
+    }
+    .btn:active, .brand-pill:active, .quick-add:active, .partner-btn:active, .arc-nav-arrow:active {
+      transform: scale(0.97) !important;
+    }
+    @media (hover: none) {
+      .btn:hover, .product-card:hover, .promo-card:hover, .partner-btn:hover, .fab-cart:hover {
+        transform: none;
+        box-shadow: var(--shadow-sm);
+      }
+      .product-card:hover .card-img-wrap img { transform: none; }
+    }
+
+    /* 2. 60fps Spring-Inertia Curved Arc Stage + Seamless Studio Video */
+    .arc-stage-card {
+      background: radial-gradient(ellipse 68% 58% at 50% 38%, #FFFFFF 0%, #FFFFFF 55%, #F8F6F1 100%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 20px 56px rgba(24, 24, 27, 0.065),
+        0 0 0 1px rgba(24, 24, 27, 0.065),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      padding: 10px 0 16px;
+      margin-bottom: 20px;
+    }
+    .arc-stage-card::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 218px;
+      width: 340px;
+      height: 32px;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at center, rgba(154, 123, 79, 0.1) 0%, rgba(24, 24, 27, 0.035) 42%, transparent 72%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .arc-viewport {
+      height: 256px;
+      perspective: 1100px;
+      transform-style: preserve-3d;
+    }
+    .arc-item {
+      /* Driven by rAF spring physics for silky 60fps Redmi Tablet performance */
+      transition: none !important;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .arc-product-wrap {
+      width: 216px;
+      height: 218px;
+    }
+    .arc-product-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      transition: opacity 0.42s ease;
+    }
+    .arc-hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.48s var(--spring-ease);
+      border-radius: 16px;
+      background: transparent;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 95%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 95%, transparent 100%);
+    }
+    .arc-price-tag {
+      top: 0px;
+      right: -24px;
+    }
+    .arc-dock { margin-top: 2px; }
+    .arc-dock-name { font-size: 22px; margin-bottom: 4px; }
+    .arc-dock-desc { margin-bottom: 12px; font-size: 13px; }
+    .arc-counter-bar { margin-top: 10px; }
+    .arc-item.video-active .arc-hero-video {
+      opacity: 1;
+    }
+    .arc-item.video-active .arc-product-img {
+      opacity: 0;
+    }
+    .arc-live-badge {
+      position: absolute;
+      top: 16px;
+      left: 20px;
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(154, 123, 79, 0.28);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      box-shadow: 0 6px 18px rgba(24, 24, 27, 0.06);
+      opacity: 0;
+      transform: translateY(-4px);
+      pointer-events: none;
+      transition: opacity 0.35s var(--spring-ease), transform 0.35s var(--spring-ease);
+    }
+    .arc-live-badge.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .arc-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 3px rgba(154, 123, 79, 0.22);
+      animation: livePulse 2s ease-in-out infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.84); }
+    }
+
+    /* 3. Liquid Frosted Glass Transitions (Scale 0.96 -> 1, Specular Rim) */
+    .detail-view {
+      animation: liquidGlassIn 0.32s var(--spring-ease);
+    }
+    @keyframes liquidGlassIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .gallery-card,
+    .info-card,
+    .drawer-foot,
+    .modal-box,
+    .modal {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 20px 54px rgba(24, 24, 27, 0.09),
+        0 0 0 1px rgba(24, 24, 27, 0.065),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    }
+    .modal {
+      border-radius: 28px;
+      padding: 28px;
+      background: rgba(255, 255, 255, 0.94);
+    }
+    .modal-backdrop {
+      background: rgba(24, 24, 27, 0.42);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+    }
+    .modal-backdrop.open .modal-box,
+    .modal-backdrop.open .modal {
+      animation: modalGlassPop 0.28s var(--spring-ease);
+    }
+    @keyframes modalGlassPop {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .drawer-backdrop {
+      z-index: 66;
+      background: rgba(246, 245, 240, 0.88);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+    }
+    .drawer {
+      background: transparent;
+      animation: modalGlassPop 0.28s var(--spring-ease);
+    }
+
+    /* 4. Landscape Tablet (1280x820) Two-Column Detail View ("左視覺・右講解") */
+    @media (min-width: 960px) {
+      .container {
+        padding: 18px 28px 46px;
+      }
+      .back-bar {
+        margin-bottom: 14px;
+      }
+      .detail-layout {
+        grid-template-columns: minmax(0, 1.18fr) minmax(390px, 0.92fr);
+        gap: 22px;
+        align-items: stretch;
+      }
+      .gallery-card {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .carousel-stage {
+        background: #FFFFFF;
+        border: 1px solid rgba(24, 24, 27, 0.05);
+      }
+      .carousel-slide {
+        aspect-ratio: auto;
+        height: clamp(360px, 53vh, 470px);
+        background: #FFFFFF;
+      }
+      .carousel-slide img {
+        background: #FFFFFF;
+      }
+      .info-card {
+        padding: 24px 26px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .detail-title {
+        font-size: 26px;
+      }
+      .detail-price-row {
+        padding: 14px 0;
+        margin: 12px 0 14px;
+      }
+      .highlights-list {
+        margin-bottom: 18px;
+        gap: 8px;
+      }
+    }
+    .detail-video-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+    }
+    .detail-video-wrap img,
+    .detail-video-wrap video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #FFFFFF;
+    }
+    .detail-video-wrap video {
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .detail-video-wrap.playing video {
+      opacity: 1;
+    }
+    .detail-video-toggle {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 6;
+      appearance: none;
+      border: 1px solid var(--gold-border);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 18px rgba(24, 24, 27, 0.08);
+    }
+
+    /* 5. Parabolic Fly-to-Cart Orb + Tactile FAB Bounce */
+    .fly-cart-orb {
+      position: fixed;
+      z-index: 200;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.95);
+      border: 2px solid var(--gold);
+      box-shadow: 0 14px 32px rgba(154, 123, 79, 0.34), 0 0 0 6px rgba(154, 123, 79, 0.12);
+      overflow: hidden;
+      pointer-events: none;
+      will-change: transform, opacity;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .fly-cart-orb img {
+      width: 84%;
+      height: 84%;
+      object-fit: contain;
+    }
+    @keyframes fabPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.13); box-shadow: 0 16px 38px rgba(154, 123, 79, 0.28); }
+      75% { transform: scale(0.96); }
+      100% { transform: scale(1); }
+    }
+    .fab-cart.pop-bounce {
+      animation: fabPop 0.42s var(--spring-ease);
+    }
+
+    /* 6. Checkout Luminous Rolling Discount Odometer */
+    .odometer-num {
+      font-variant-numeric: tabular-nums;
+      display: inline-block;
+    }
+    .total-luminous-pill {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s var(--spring-ease), border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .total-luminous-pill.luminous-flash {
+      border-color: var(--gold) !important;
+      background: rgba(154, 123, 79, 0.09) !important;
+      box-shadow: 0 6px 20px rgba(154, 123, 79, 0.16);
+    }
+    .total-luminous-pill.luminous-flash::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 50%;
+      background: linear-gradient(90deg, transparent, rgba(255, 248, 232, 0.65), rgba(196, 160, 102, 0.26), transparent);
+      animation: luminousSweepOnce 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      pointer-events: none;
+    }
+    @keyframes luminousSweepOnce {
+      0% { transform: translateX(-130%) skewX(-22deg); }
+      100% { transform: translateX(250%) skewX(-22deg); }
+    }
+
+    /* 7. 30s Boutique Counter Standby Showcase (純白專櫃待機櫥窗) */
+    .idle-showcase {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: radial-gradient(circle at 50% 46%, #FFFFFF 0%, #FFFFFF 64%, #F7F4EE 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 34px 48px 36px;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.02);
+      transition: opacity 0.48s var(--spring-ease), transform 0.56s var(--spring-ease);
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .idle-showcase.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+    .idle-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .idle-logo {
+      height: 68px;
+      width: auto;
+      margin: 0 0 6px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+    .idle-sub {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .idle-stage {
+      flex: 1;
+      width: 100%;
+      max-width: 1080px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(340px, 0.95fr);
+      gap: 40px;
+      align-items: center;
+      min-height: 0;
+      padding: 10px 0;
+    }
+    .idle-media-box {
+      position: relative;
+      height: min(56vh, 450px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .idle-media-box video,
+    .idle-media-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      border-radius: 20px;
+      -webkit-mask-image: radial-gradient(ellipse 95% 94% at 50% 52%, #000 74%, transparent 100%);
+      mask-image: radial-gradient(ellipse 95% 94% at 50% 52%, #000 74%, transparent 100%);
+    }
+    .detail-video-wrap video {
+      -webkit-mask-image: radial-gradient(ellipse 96% 94% at 50% 52%, #000 76%, transparent 100%);
+      mask-image: radial-gradient(ellipse 96% 94% at 50% 52%, #000 76%, transparent 100%);
+    }
+    .idle-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .idle-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .idle-title {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.16;
+      margin: 0;
+      color: var(--text);
+    }
+    .idle-desc {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-2);
+      margin: 0;
+      max-width: 440px;
+    }
+    .idle-price {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      margin-top: 4px;
+    }
+    .idle-price span {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-right: 6px;
+    }
+    .idle-wake-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--gold-border);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      box-shadow: 0 14px 36px rgba(154, 123, 79, 0.16);
+      animation: wakeBreathe 2.8s ease-in-out infinite;
+    }
+    @keyframes wakeBreathe {
+      0%, 100% { transform: translateY(0); box-shadow: 0 12px 30px rgba(154, 123, 79, 0.14); }
+      50% { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(154, 123, 79, 0.24); }
+    }
+    @media (max-width: 820px) {
+      .brand-logo-v10 { height: 40px; margin: 0; }
+      .topbar { min-height: 60px; }
+      .idle-stage { grid-template-columns: 1fr; gap: 18px; text-align: center; }
+      .idle-copy { align-items: center; }
+      .idle-title { font-size: 26px; }
+      .idle-media-box { height: 34vh; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .promo-marquee-track, .idle-wake-pill, .arc-live-dot { animation: none !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -1830,12 +2400,13 @@
   <!-- Top Bar (Long-press Logo 2.5s for Hidden Admin Studio) -->
   <header class="topbar">
     <div class="brand-lockup" id="brandLockup" onclick="showCatalog()" title="SHOPPER">
-      <img src="./assets/logos/shopper-logo.png" alt="SHOPPER" style="height:40px;width:auto;object-fit:contain;mix-blend-mode:multiply;display:block;" />
+      <img src="./assets/logos/shopper-logo-tight.png" alt="SHOPPER" class="brand-logo-v10" />
       <div class="brand-divider"></div>
       <div class="brand-sub">MACAU BOUTIQUE</div>
     </div>
 
     <div class="top-actions">
+      <button class="btn btn-standby-quiet" onclick="enterStandbyShowcase(true)" title="即時進入專櫃純白待機櫥窗">📺 待機</button>
       <button class="btn" onclick="openBrandScale()">🏛️ 品牌實力</button>
       <button class="btn" onclick="resetForNextClient()" title="清空上一位客人紀錄">✨ 新客重置</button>
       <button class="btn btn-dark" onclick="openBag()">
@@ -1885,6 +2456,10 @@
 
       <!-- Curved Arc Showcase Stage (Shopify 2027 Style) -->
       <div class="arc-stage-card" id="arcStageCard">
+        <div class="arc-live-badge" id="arcLiveBadge">
+          <span class="arc-live-dot"></span>
+          <span>STUDIO MACRO · 實機動態</span>
+        </div>
         <svg class="arc-rail-svg" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
           <path d="M -40 16 Q 600 112 1240 16" fill="none" stroke="rgba(24,24,27,0.16)" stroke-width="1.5" />
           <path d="M -40 18 Q 600 114 1240 18" fill="none" stroke="rgba(154,123,79,0.22)" stroke-width="1" stroke-dasharray="3 6" />
@@ -1984,7 +2559,8 @@
           <ul class="highlights-list" id="dHighlights"></ul>
 
           <div class="detail-cta">
-            <button class="btn btn-dark" onclick="addCurrentToBag(false)">＋ 加入尊享禮遇袋</button>
+            <button class="btn btn-dark" onclick="addCurrentToBag(false, this)">＋ 加入尊享禮遇袋</button>
+            <button class="btn btn-soft" style="flex:0 0 auto;padding:15px 18px;" onclick="openBag()">🛍️ 立即結算</button>
           </div>
         </div>
       </div>
@@ -2048,7 +2624,7 @@
         <img src="./assets/store-dualsonic.jpg" alt="Macau Boutique" style="width:100%;max-height:360px;object-fit:cover;display:block;" />
       </div>
       <p style="font-size:14px;color:var(--text-2);line-height:1.7;margin:0;">
-        立足香港及澳門核心地標直營專櫃，專注引進韓國及歐美院線級美容儀器與高端護膚系列，專注引進韓國及歐美院線級美容儀器與高端護膚系列。每件產品均提供專櫃一對一專業指導及完善售後保障。
+        立足香港及澳門核心地標直營專櫃，專注引進韓國及歐美院線級美容儀器與高端護膚系列。每件產品均提供專櫃一對一專業指導及完善售後保障。
       </p>
     </div>
   </div>
@@ -2118,6 +2694,28 @@
     </div>
   </div>
 
+  <!-- 30s Boutique Counter Standby Showcase (純白棚拍待機櫥窗) -->
+  <div class="idle-showcase" id="idleShowcase" onclick="exitStandbyShowcase()" aria-hidden="true">
+    <div class="idle-head">
+      <img src="./assets/logos/shopper-logo-tight.png" alt="SHOPPER" class="idle-logo" />
+      <div class="idle-sub">MACAU FLAGSHIP BOUTIQUE · PARISIAN &amp; LONDONER</div>
+    </div>
+    <div class="idle-stage">
+      <div class="idle-media-box">
+        <video id="idleHeroVideo" muted loop playsinline preload="metadata" poster="./assets/clean/ds-maximum-alpha.png">
+          <source src="./assets/video/dualsonic-maximum-loop.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="idle-copy">
+        <div class="idle-kicker"><span class="arc-live-dot"></span>MACAU SIGNATURE DEVICE</div>
+        <h1 class="idle-title">DUALSONIC<br/>Maximum Alpha</h1>
+        <p class="idle-desc">韓國專利雙層超聲波 HIFU ＋ 射頻 ＋ 微電流 7 合 1 旗艦拉提儀，專櫃即時體驗 10 分鐘輪廓提拉。</p>
+        <div class="idle-price"><span>MOP</span>11,290</div>
+      </div>
+    </div>
+    <div class="idle-wake-pill">✨ 輕觸螢幕探索專櫃精選</div>
+  </div>
+
   <script>
     const BRANDS = ["全部澳門精選", "DUALSONIC", "AVINICHI", "NAPARA", "ELESQ", "DO-ENA", "LIONESSE", "CELESTOLITE", "精選套裝"];
 
@@ -2126,6 +2724,7 @@
       {
         id: "ds-max-alpha", brand: "DUALSONIC", tag: "澳門皇牌主打",
         name: "DUALSONIC Maximum Alpha", price: 11290, officialUsd: 1890,
+        heroVideo: "./assets/video/dualsonic-maximum-loop.mp4",
         desc: "韓國專利雙層超聲波 HIFU＋RF 射頻＋微電流 7 合 1 旗艦美容儀，一機直達筋膜層提拉緊緻。",
         highlights: ["雙層 HIFU 專利技術：同時照顧真皮層與 SMAS 筋膜層", "7 合 1 全能模式：提拉、收毛孔、淡紋、導入精華", "免換機頭設計：屋企 10 分鐘做到美容院級療程"],
         slides: [
@@ -2692,53 +3291,156 @@
       if (gridBtn) gridBtn.classList.toggle("active", mode === "grid");
     }
 
+    let arcVisualPos = 0;
+    let arcSpringVel = 0;
+    let arcRafId = null;
+    let arcLastFrameTime = 0;
+    let arcVideoTimer = null;
+    let arcLastMoveX = 0;
+    let arcLastMoveT = 0;
+    let arcDragVelocity = 0;
+
+    function pauseAllArcVideos() {
+      clearTimeout(arcVideoTimer);
+      const badge = document.getElementById("arcLiveBadge");
+      if (badge) badge.classList.remove("show");
+      document.querySelectorAll(".arc-item").forEach(el => {
+        el.classList.remove("video-active");
+        const v = el.querySelector("video.arc-hero-video");
+        if (v && !v.paused) {
+          try { v.pause(); } catch (e) {}
+        }
+      });
+    }
+
+    function scheduleArcCenterVideo() {
+      clearTimeout(arcVideoTimer);
+      const catalogVisible = document.getElementById("catalogView")?.style.display !== "none";
+      const idleActive = document.getElementById("idleShowcase")?.classList.contains("active");
+      const bagOpen = document.getElementById("bagDrawer")?.classList.contains("open");
+      if (!catalogVisible || catalogMode !== "arc" || arcDragging || idleActive || bagOpen) return;
+
+      const p = arcFilteredList[arcIndex];
+      if (!p || !p.heroVideo) return;
+
+      arcVideoTimer = setTimeout(() => {
+        if (arcDragging || catalogMode !== "arc") return;
+        const item = document.querySelector(`.arc-item[data-idx="${arcIndex}"]`);
+        if (!item) return;
+        const v = item.querySelector("video.arc-hero-video");
+        if (!v) return;
+        const onCanPlay = () => {
+          item.classList.add("video-active");
+          const badge = document.getElementById("arcLiveBadge");
+          if (badge) badge.classList.add("show");
+        };
+        if (v.readyState >= 2) {
+          onCanPlay();
+        } else {
+          v.addEventListener("canplay", onCanPlay, { once: true });
+        }
+        v.play().catch(() => {});
+      }, 260);
+    }
+
     function renderArcStage() {
       const vp = document.getElementById("arcViewport");
       if (!vp) return;
+      pauseAllArcVideos();
+      if (arcRafId) { cancelAnimationFrame(arcRafId); arcRafId = null; }
       if (!arcFilteredList.length) {
         vp.innerHTML = `<div style="height:100%;display:flex;align-items:center;justify-content:center;color:var(--text-3);font-size:14px;">此分類暫無產品</div>`;
         return;
       }
       if (arcIndex >= arcFilteredList.length) arcIndex = 0;
       if (arcIndex < 0) arcIndex = 0;
+      arcVisualPos = arcIndex;
+      arcSpringVel = 0;
 
       vp.innerHTML = arcFilteredList.map((p, idx) => `
         <div class="arc-item" data-idx="${idx}" onclick="onArcItemClick(${idx})">
           <div class="arc-hanger-line"></div>
           <div class="arc-product-wrap">
             <img class="arc-product-img" src="${p.slides[0]?.src || './assets/clean/ds-maximum-alpha.png'}" alt="${p.name}" draggable="false" />
+            ${p.heroVideo ? `<video class="arc-hero-video" muted loop playsinline preload="metadata" poster="${p.slides[0]?.src || ''}"><source src="${p.heroVideo}" type="video/mp4" /></video>` : ''}
             <div class="arc-price-tag">MOP ${p.price.toLocaleString()}</div>
           </div>
         </div>
       `).join("");
 
-      updateArcPositions(0);
+      renderArcAtPosition(arcVisualPos);
       updateArcDock();
+      scheduleArcCenterVideo();
     }
 
-    function updateArcPositions(dragPx) {
+    function renderArcAtPosition(pos) {
       const vp = document.getElementById("arcViewport");
       if (!vp) return;
       const isMobile = window.innerWidth <= 720;
-      const spacing = isMobile ? 195 : 275;
-      const dragSteps = dragPx / spacing;
+      const spacing = isMobile ? 195 : 278;
       const items = vp.querySelectorAll(".arc-item");
       items.forEach(el => {
         const idx = Number(el.dataset.idx);
-        const offset = (idx - arcIndex) + dragSteps;
+        const offset = idx - pos;
         const absOff = Math.abs(offset);
+        if (absOff > 3.2) {
+          el.style.opacity = "0";
+          el.style.pointerEvents = "none";
+          return;
+        }
         const x = offset * spacing;
-        const y = -Math.pow(offset, 2) * (isMobile ? 22 : 28);
-        const rot = offset * -5.2;
-        const scale = absOff < 0.5 ? (1.08 - absOff * 0.24) : Math.max(0.66, 0.96 - (absOff - 0.5) * 0.16);
-        const opacity = absOff > 2.35 ? 0 : Math.max(0.28, 1 - absOff * 0.3);
-        const z = 25 - Math.round(absOff * 6);
-        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        const y = -Math.pow(offset, 2) * (isMobile ? 22 : 27);
+        const rotZ = offset * -4.8;
+        const rotY = Math.max(-24, Math.min(24, offset * -11));
+        const scale = absOff < 0.55 ? (1.1 - absOff * 0.24) : Math.max(0.66, 0.968 - (absOff - 0.55) * 0.16);
+        const opacity = absOff > 2.4 ? 0 : Math.max(0.28, 1 - absOff * 0.3);
+        const z = 28 - Math.round(absOff * 6);
+        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotateY(${rotY.toFixed(1)}deg) rotate(${rotZ.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
         el.style.opacity = opacity.toFixed(3);
         el.style.zIndex = String(Math.max(1, z));
-        el.style.pointerEvents = absOff > 2.1 ? "none" : "auto";
+        el.style.pointerEvents = absOff > 2.15 ? "none" : "auto";
         el.classList.toggle("is-center", absOff < 0.35);
       });
+    }
+
+    function updateArcPositions(dragPx) {
+      const isMobile = window.innerWidth <= 720;
+      const spacing = isMobile ? 195 : 278;
+      let rawPos = arcIndex - (dragPx / spacing);
+      const maxIdx = Math.max(0, arcFilteredList.length - 1);
+      if (rawPos < 0) rawPos = rawPos * 0.28;
+      else if (rawPos > maxIdx) rawPos = maxIdx + (rawPos - maxIdx) * 0.28;
+      arcVisualPos = rawPos;
+      renderArcAtPosition(arcVisualPos);
+    }
+
+    function animateArcSpring() {
+      if (arcRafId) cancelAnimationFrame(arcRafId);
+      arcLastFrameTime = performance.now();
+      const stiffness = 210;
+      const damping = 26;
+
+      const step = (now) => {
+        if (arcDragging) { arcRafId = null; return; }
+        const dt = Math.min(0.032, Math.max(0.004, (now - arcLastFrameTime) / 1000));
+        arcLastFrameTime = now;
+        const displacement = arcVisualPos - arcIndex;
+        const accel = -stiffness * displacement - damping * arcSpringVel;
+        arcSpringVel += accel * dt;
+        arcVisualPos += arcSpringVel * dt;
+        renderArcAtPosition(arcVisualPos);
+
+        if (Math.abs(arcIndex - arcVisualPos) < 0.0015 && Math.abs(arcSpringVel) < 0.004) {
+          arcVisualPos = arcIndex;
+          arcSpringVel = 0;
+          renderArcAtPosition(arcVisualPos);
+          arcRafId = null;
+          scheduleArcCenterVideo();
+          return;
+        }
+        arcRafId = requestAnimationFrame(step);
+      };
+      arcRafId = requestAnimationFrame(step);
     }
 
     function updateArcDock() {
@@ -2753,12 +3455,15 @@
       const counterEl = document.getElementById("arcCounterText");
 
       if (brandEl) brandEl.textContent = p.brand + (p.tag ? ` · ${p.tag}` : "");
-      if (demosEl) demosEl.textContent = `📷 ${p.slides.length} 張實測圖 / Demo`;
+      if (demosEl) demosEl.textContent = p.heroVideo ? `🎬 實機微距片 ＋ ${p.slides.length} 張實測圖` : `📷 ${p.slides.length} 張實測圖 / Demo`;
       if (nameEl) nameEl.textContent = p.name;
       if (descEl) descEl.textContent = p.desc;
       if (addBtn) {
         addBtn.textContent = `＋ 加入成交單 · MOP ${p.price.toLocaleString()}`;
-        addBtn.onclick = () => addToBag(p.id, false);
+        addBtn.onclick = () => {
+          const centerImg = document.querySelector(`.arc-item[data-idx="${arcIndex}"] .arc-product-wrap`) || addBtn;
+          addToBag(p.id, false, centerImg);
+        };
       }
       if (detailBtn) {
         detailBtn.onclick = () => openDetail(p.id);
@@ -2774,9 +3479,10 @@
       if (!arcFilteredList.length) return;
       const next = Math.max(0, Math.min(arcFilteredList.length - 1, arcIndex + delta));
       if (next !== arcIndex) {
+        pauseAllArcVideos();
         arcIndex = next;
-        updateArcPositions(0);
         updateArcDock();
+        animateArcSpring();
       }
     }
 
@@ -2786,9 +3492,10 @@
         const p = arcFilteredList[idx];
         if (p) openDetail(p.id);
       } else {
+        pauseAllArcVideos();
         arcIndex = idx;
-        updateArcPositions(0);
         updateArcDock();
+        animateArcSpring();
       }
     }
 
@@ -2796,14 +3503,25 @@
       const vp = document.getElementById("arcViewport");
       if (!vp) return;
       vp.addEventListener("pointerdown", e => {
+        if (arcRafId) { cancelAnimationFrame(arcRafId); arcRafId = null; }
+        pauseAllArcVideos();
         arcDragging = true;
         arcDragStartX = e.clientX;
+        arcLastMoveX = e.clientX;
+        arcLastMoveT = performance.now();
+        arcDragVelocity = 0;
         arcDragOffset = 0;
         vp.classList.add("dragging");
-        vp.setPointerCapture(e.pointerId);
+        try { vp.setPointerCapture(e.pointerId); } catch (err) {}
       });
       vp.addEventListener("pointermove", e => {
         if (!arcDragging) return;
+        const now = performance.now();
+        const dt = Math.max(4, now - arcLastMoveT);
+        const instVel = (e.clientX - arcLastMoveX) / dt; // px per ms
+        arcDragVelocity = arcDragVelocity * 0.45 + instVel * 0.55;
+        arcLastMoveX = e.clientX;
+        arcLastMoveT = now;
         arcDragOffset = e.clientX - arcDragStartX;
         updateArcPositions(arcDragOffset);
       });
@@ -2811,18 +3529,26 @@
         if (!arcDragging) return;
         arcDragging = false;
         vp.classList.remove("dragging");
-        if (arcDragOffset < -52 && arcIndex < arcFilteredList.length - 1) {
-          arcIndex++;
-        } else if (arcDragOffset > 52 && arcIndex > 0) {
-          arcIndex--;
-        }
-        updateArcPositions(0);
+        const isMobile = window.innerWidth <= 720;
+        const spacing = isMobile ? 195 : 278;
+        const projectedPx = arcDragOffset + arcDragVelocity * 185;
+        let stepShift = 0;
+        if (projectedPx < -spacing * 0.95) stepShift = 2;
+        else if (projectedPx < -46) stepShift = 1;
+        else if (projectedPx > spacing * 0.95) stepShift = -2;
+        else if (projectedPx > 46) stepShift = -1;
+
+        const maxIdx = Math.max(0, arcFilteredList.length - 1);
+        arcIndex = Math.max(0, Math.min(maxIdx, arcIndex + stepShift));
+        arcSpringVel = -(arcDragVelocity * 1000) / spacing;
+        arcSpringVel = Math.max(-14, Math.min(14, arcSpringVel));
         updateArcDock();
+        animateArcSpring();
         setTimeout(() => { arcDragOffset = 0; }, 60);
       };
       vp.addEventListener("pointerup", endDrag);
       vp.addEventListener("pointercancel", endDrag);
-      window.addEventListener("resize", () => updateArcPositions(0));
+      window.addEventListener("resize", () => renderArcAtPosition(arcVisualPos));
     })();
 
     function renderBrandBar() {
@@ -2865,7 +3591,7 @@
             <p class="card-desc">${p.desc}</p>
             <div class="card-footer">
               <div class="card-price"><span>MOP</span>${p.price.toLocaleString()}</div>
-              <button class="quick-add" onclick="event.stopPropagation(); addToBag('${p.id}', false)">＋ 加入袋</button>
+              <button class="quick-add" onclick="event.stopPropagation(); addToBag('${p.id}', false, this)">＋ 加入袋</button>
             </div>
           </div>
         </div>
@@ -2873,19 +3599,46 @@
     }
 
     function showCatalog() {
+      const dv = document.getElementById("detailHeroVideo");
+      if (dv && !dv.paused) { try { dv.pause(); } catch (e) {} }
       document.getElementById("catalogView").style.display = "block";
       document.getElementById("detailView").classList.remove("active");
       document.getElementById("brandBarWrap").style.display = "block";
       const sc = document.getElementById("storyCatWrap");
       if (sc) sc.style.display = "block";
+      const pm = document.getElementById("promoMarqueeWrap");
+      if (pm) pm.style.display = "block";
+      scheduleArcCenterVideo();
+    }
+
+    function toggleDetailHeroVideo() {
+      const wrap = document.getElementById("detailVideoWrap");
+      const v = document.getElementById("detailHeroVideo");
+      const btn = document.getElementById("detailVideoToggleBtn");
+      if (!wrap || !v) return;
+      if (wrap.classList.contains("playing")) {
+        wrap.classList.remove("playing");
+        try { v.pause(); } catch (e) {}
+        if (btn) btn.innerHTML = `▶ 播放實機微距`;
+      } else {
+        wrap.classList.add("playing");
+        v.play().catch(() => {});
+        if (btn) btn.innerHTML = `<span class="arc-live-dot"></span> 實機動態中`;
+      }
     }
 
     function openDetail(id) {
       currentProduct = products.find(p => p.id === id);
       if (!currentProduct) return;
       currentSlideIdx = 0;
+      pauseAllArcVideos();
 
       document.getElementById("catalogView").style.display = "none";
+      document.getElementById("brandBarWrap").style.display = "none";
+      const scHide = document.getElementById("storyCatWrap");
+      if (scHide) scHide.style.display = "none";
+      const pmHide = document.getElementById("promoMarqueeWrap");
+      if (pmHide) pmHide.style.display = "none";
       document.getElementById("detailView").classList.add("active");
       document.getElementById("dBrand").textContent = currentProduct.brand;
       document.getElementById("dName").textContent = currentProduct.name;
@@ -2921,6 +3674,25 @@
             </div>
           `;
         }
+        if (idx === 0 && currentProduct.heroVideo) {
+          return `
+            <div class="carousel-slide">
+              <div class="detail-video-wrap" id="detailVideoWrap">
+                <img src="${s.src}" alt="${s.label}" />
+                <video id="detailHeroVideo" muted loop playsinline preload="metadata" poster="${s.src}">
+                  <source src="${currentProduct.heroVideo}" type="video/mp4" />
+                </video>
+                <button class="detail-video-toggle" id="detailVideoToggleBtn" onclick="event.stopPropagation(); toggleDetailHeroVideo()">
+                  <span class="arc-live-dot"></span> 實機動態中
+                </button>
+              </div>
+              <div class="slide-caption-bar">
+                <span class="slide-pill">${s.label} · 實機微距</span>
+                ${idx < currentProduct.slides.length - 1 ? '<span class="swipe-hint">← 向左掃睇下一張</span>' : '<span class="swipe-hint">已睇晒全部圖片 ✓</span>'}
+              </div>
+            </div>
+          `;
+        }
         return `
           <div class="carousel-slide">
             <img src="${s.src}" alt="${s.label}" />
@@ -2940,6 +3712,17 @@
         </div>
       `).join("");
 
+      if (currentProduct.heroVideo) {
+        const dv = document.getElementById("detailHeroVideo");
+        const dw = document.getElementById("detailVideoWrap");
+        if (dv && dw) {
+          const activate = () => dw.classList.add("playing");
+          if (dv.readyState >= 2) activate();
+          else dv.addEventListener("canplay", activate, { once: true });
+          dv.play().catch(() => {});
+        }
+      }
+
       track.scrollLeft = 0;
       track.onscroll = () => {
         const w = track.clientWidth || 1;
@@ -2947,6 +3730,14 @@
         if (idx !== currentSlideIdx) {
           currentSlideIdx = idx;
           updateThumbActive();
+          const dv = document.getElementById("detailHeroVideo");
+          if (dv) {
+            if (idx === 0 && document.getElementById("detailVideoWrap")?.classList.contains("playing")) {
+              dv.play().catch(() => {});
+            } else {
+              try { dv.pause(); } catch (e) {}
+            }
+          }
         }
       };
 
@@ -2975,13 +3766,63 @@
       document.getElementById("officialPriceBox").classList.toggle("show");
     }
 
-    function addCurrentToBag(asGift) {
-      if (!currentProduct) return;
-      addToBag(currentProduct.id, asGift);
-      openBag();
+    function flyToCart(thumbSrc, sourceEl) {
+      const fab = document.getElementById("fabCartBtn");
+      if (!fab) return;
+      const fabRect = fab.getBoundingClientRect();
+      let sx = window.innerWidth * 0.5;
+      let sy = window.innerHeight * 0.42;
+      if (sourceEl && typeof sourceEl.getBoundingClientRect === "function") {
+        const r = sourceEl.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) {
+          sx = r.left + r.width / 2;
+          sy = r.top + r.height / 2;
+        }
+      }
+      const ex = fabRect.left + fabRect.width / 2;
+      const ey = fabRect.top + fabRect.height / 2;
+      const cx = (sx + ex) / 2;
+      const cy = Math.min(sy, ey) - 118;
+
+      const orb = document.createElement("div");
+      orb.className = "fly-cart-orb";
+      orb.innerHTML = `<img src="${thumbSrc || './assets/clean/ds-maximum-alpha.png'}" alt="" />`;
+      orb.style.left = "0px";
+      orb.style.top = "0px";
+      document.body.appendChild(orb);
+
+      const dur = 460;
+      const start = performance.now();
+      const tick = (now) => {
+        const t = Math.min(1, (now - start) / dur);
+        const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        const inv = 1 - ease;
+        const x = inv * inv * sx + 2 * inv * ease * cx + ease * ease * ex;
+        const y = inv * inv * sy + 2 * inv * ease * cy + ease * ease * ey;
+        const scale = 1 - 0.62 * ease;
+        const alpha = t > 0.84 ? Math.max(0, 1 - (t - 0.84) / 0.16) : 1;
+        orb.style.transform = `translate3d(${(x - 30).toFixed(1)}px, ${(y - 30).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+        orb.style.opacity = alpha.toFixed(3);
+        if (t < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          orb.remove();
+          fab.classList.remove("pop-bounce");
+          void fab.offsetWidth;
+          fab.classList.add("pop-bounce");
+        }
+      };
+      requestAnimationFrame(tick);
     }
 
-    function addToBag(id, asGift) {
+    function addCurrentToBag(asGift, sourceEl) {
+      if (!currentProduct) return;
+      const visualSource = document.querySelector("#detailView .carousel-stage") || sourceEl;
+      addToBag(currentProduct.id, asGift, visualSource);
+      showToast(`✨ 已加入「${currentProduct.name}」· 可繼續選配或撳右下角結算`);
+    }
+
+    function addToBag(id, asGift, sourceEl) {
       const p = products.find(x => x.id === id);
       if (!p) return;
       const existing = bag.find(i => i.id === id && i.isGift === asGift);
@@ -2990,6 +3831,7 @@
       } else {
         bag.push({ id: p.id, name: p.name, brand: p.brand, price: p.price, thumb: p.slides[0]?.src || '', qty: 1, isGift: !!asGift, discountPct: 0, customPrice: null });
       }
+      if (sourceEl) flyToCart(p.slides[0]?.src, sourceEl);
       renderBag();
     }
 
@@ -3235,13 +4077,57 @@
         ${tradeInCredit > 0 ? `<div class="summary-row" style="color:var(--gold);font-weight:700;"><span>${tradeInLabel}</span><span>− ${fmt(tradeInCredit)}</span></div>` : ''}
         <div class="summary-total" style="align-items:center;">
           <span>${tradeInCredit > 0 ? '🔥 今日只需補差價' : 'VIP 今日實付總數'}</span>
-          <button class="price-edit-btn" style="font-size:20px;padding:4px 12px;" onclick="promptEditOrderTotal()" title="點擊直接改全單總價">${fmt(c.finalTotal)} ✎</button>
+          <button class="price-edit-btn total-luminous-pill" id="checkoutTotalPill" style="font-size:21px;padding:6px 14px;" onclick="promptEditOrderTotal()" title="點擊直接改全單總價"><span class="odometer-num" id="checkoutTotalMop">${fmt(c.finalTotal)}</span> ✎</button>
         </div>
         <div class="rmb-box">
           <span class="rmb-label">🇨🇳 人民幣參考折算（匯率 ${MOP_TO_RMB}）</span>
-          <span class="rmb-val">約合人民幣 ${fmtRmb(c.finalTotal)}</span>
+          <span class="rmb-val">約合人民幣 <span class="odometer-num" id="checkoutTotalRmb">${fmtRmb(c.finalTotal)}</span></span>
         </div>
       `;
+      animateCheckoutTotals(Math.round(c.finalTotal));
+    }
+
+    let _prevCheckoutMop = null;
+    let _odometerRaf = null;
+    function animateCheckoutTotals(targetMop) {
+      const mopEl = document.getElementById("checkoutTotalMop");
+      const rmbEl = document.getElementById("checkoutTotalRmb");
+      const pillEl = document.getElementById("checkoutTotalPill");
+      const bagOpen = document.getElementById("bagDrawer")?.classList.contains("open");
+
+      if (!bagOpen || _prevCheckoutMop === null || _prevCheckoutMop === targetMop || !mopEl) {
+        _prevCheckoutMop = targetMop;
+        return;
+      }
+      const fromMop = _prevCheckoutMop;
+      const isDrop = targetMop < fromMop;
+      _prevCheckoutMop = targetMop;
+
+      if (isDrop && pillEl) {
+        pillEl.classList.remove("luminous-flash");
+        void pillEl.offsetWidth;
+        pillEl.classList.add("luminous-flash");
+        setTimeout(() => pillEl.classList.remove("luminous-flash"), 740);
+      }
+
+      if (_odometerRaf) cancelAnimationFrame(_odometerRaf);
+      const dur = 320;
+      const start = performance.now();
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / dur);
+        const ease = 1 - Math.pow(1 - t, 3);
+        const curMop = Math.round(fromMop + (targetMop - fromMop) * ease);
+        if (mopEl) mopEl.textContent = fmt(curMop);
+        if (rmbEl) rmbEl.textContent = fmtRmb(curMop);
+        if (t < 1) {
+          _odometerRaf = requestAnimationFrame(step);
+        } else {
+          if (mopEl) mopEl.textContent = fmt(targetMop);
+          if (rmbEl) rmbEl.textContent = fmtRmb(targetMop);
+          _odometerRaf = null;
+        }
+      };
+      _odometerRaf = requestAnimationFrame(step);
     }
 
     function changeQty(idx, d) {
@@ -3374,8 +4260,17 @@
       el.addEventListener("pointercancel", cancel);
     })();
 
-    function openBag() { document.getElementById("bagDrawer").classList.add("open"); renderBag(); }
-    function closeBag() { document.getElementById("bagDrawer").classList.remove("open"); }
+    function openBag() {
+      pauseAllArcVideos();
+      _prevCheckoutMop = null;
+      document.getElementById("bagDrawer").classList.add("open");
+      renderBag();
+    }
+    function closeBag() {
+      document.getElementById("bagDrawer").classList.remove("open");
+      _prevCheckoutMop = null;
+      scheduleArcCenterVideo();
+    }
 
     function openClientQuote() {
       const c = calcBag();
@@ -3484,6 +4379,67 @@
       closeModal("adminModal");
       renderCatalog();
     }
+
+    // 30s Boutique Counter Standby Showcase (純白專櫃待機櫥窗)
+    const IDLE_STANDBY_MS = 30000;
+    let _idleTimer = null;
+    let _lastActivityTs = 0;
+
+    function enterStandbyShowcase(manual) {
+      const el = document.getElementById("idleShowcase");
+      if (!el || el.classList.contains("active")) return;
+      if (document.getElementById("adminModal")?.classList.contains("open")) return;
+      // GPT Devil's Advocate safeguard: auto-standby ONLY triggers on Catalog home, never interrupting live demo/checkout!
+      if (!manual) {
+        const detailActive = document.getElementById("detailView")?.classList.contains("active");
+        const bagOpen = document.getElementById("bagDrawer")?.classList.contains("open");
+        const anyModalOpen = !!document.querySelector(".modal-backdrop.open");
+        if (detailActive || bagOpen || anyModalOpen) {
+          resetIdleTimer(true);
+          return;
+        }
+      }
+      pauseAllArcVideos();
+      const dv = document.getElementById("detailHeroVideo");
+      if (dv && !dv.paused) { try { dv.pause(); } catch (e) {} }
+      el.classList.add("active");
+      el.setAttribute("aria-hidden", "false");
+      const iv = document.getElementById("idleHeroVideo");
+      if (iv) {
+        iv.currentTime = 0;
+        iv.play().catch(() => {});
+      }
+    }
+
+    function exitStandbyShowcase() {
+      const el = document.getElementById("idleShowcase");
+      if (!el) return;
+      el.classList.remove("active");
+      el.setAttribute("aria-hidden", "true");
+      const iv = document.getElementById("idleHeroVideo");
+      if (iv && !iv.paused) { try { iv.pause(); } catch (e) {} }
+      resetIdleTimer(true);
+      scheduleArcCenterVideo();
+    }
+
+    function resetIdleTimer(force) {
+      const now = Date.now();
+      if (!force && now - _lastActivityTs < 400) return;
+      _lastActivityTs = now;
+      clearTimeout(_idleTimer);
+      _idleTimer = setTimeout(() => enterStandbyShowcase(false), IDLE_STANDBY_MS);
+    }
+
+    (function initIdleStandby() {
+      ["pointerdown", "pointermove", "touchstart", "wheel", "keydown"].forEach(evt => {
+        window.addEventListener(evt, () => {
+          if (!document.getElementById("idleShowcase")?.classList.contains("active")) {
+            resetIdleTimer(false);
+          }
+        }, { passive: true });
+      });
+      resetIdleTimer(true);
+    })();
 
     renderBrandBar();
     renderCatalog();
