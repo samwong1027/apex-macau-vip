@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>APEX MACAU · VIP Showcase</title>
+  <title>SHOPPER · 澳門專櫃選購台</title>
   <meta name="theme-color" content="#F7F6F2" />
   <style>
     :root {
@@ -1198,14 +1198,64 @@
       .boutique-grid { grid-template-columns: 1fr; }
       .topbar, .brand-bar-wrap, .container { padding-left: 16px; padding-right: 16px; }
     }
+  
+    .price-edit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(154, 123, 79, 0.08);
+      border: 1px dashed rgba(154, 123, 79, 0.45);
+      color: var(--text);
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .price-edit-btn:active { transform: scale(0.97); }
+    .pct-edit-btn {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(21, 128, 61, 0.10);
+      border: 1px dashed rgba(21, 128, 61, 0.45);
+      color: var(--green);
+      padding: 2px 7px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      margin-left: 6px;
+    }
+    .total-edit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px dashed rgba(242, 208, 155, 0.65);
+      color: #FFFFFF;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 24px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .card-img-wrap {
+      background: #FFFFFF !important;
+    }
+    .card-img-wrap img {
+      object-fit: contain !important;
+      padding: 10px;
+      background: #FFFFFF;
+    }
+
   </style>
 </head>
 <body>
 
   <!-- Top Bar (Long-press Logo 2.5s for Hidden Admin Studio) -->
   <header class="topbar">
-    <div class="brand-lockup" id="brandLockup" onclick="showCatalog()" title="APEX MACAU">
-      <img src="./assets/apex-logo.png" alt="APEX" class="brand-logo" onerror="this.style.display='none'" />
+    <div class="brand-lockup" id="brandLockup" onclick="showCatalog()" title="SHOPPER">
+      <div style="font-size:20px;font-weight:800;letter-spacing:0.16em;color:var(--text);">SHOPPER</div>
       <div class="brand-divider"></div>
       <div class="brand-sub">MACAU BOUTIQUE</div>
     </div>
@@ -1251,7 +1301,7 @@
       <!-- Limited-Time Promotion Sets (100% Customer-Facing Luxury Copy) -->
       <div class="promo-strip" id="promoStrip">
         <div class="promo-card">
-          <img src="./assets/set-avinichi.png" class="promo-thumb" alt="煥采修護全效套裝" />
+          <img src="./assets/clean/set-avinichi.png" class="promo-thumb" alt="煥采修護全效套裝" />
           <div class="promo-info">
             <span class="promo-date">✨ 限時專櫃禮遇 · 至 12/31</span>
             <h3 class="promo-title">煥采修護全效套裝（日霜＋晚霜＋去角質）</h3>
@@ -1264,7 +1314,7 @@
         </div>
 
         <div class="promo-card">
-          <img src="./assets/set-maxalpha-elesq.png" class="promo-thumb" alt="DUALSONIC 旗艦拉提套裝" />
+          <img src="./assets/clean/set-maxalpha-elesq.png" class="promo-thumb" alt="DUALSONIC 旗艦拉提套裝" />
           <div class="promo-info">
             <span class="promo-date">💎 澳門限定 · 旗艦儀器尊享</span>
             <h3 class="promo-title">DUALSONIC 旗艦拉提＋ELESQ 尊享禮遇</h3>
@@ -1334,7 +1384,7 @@
           <h3 class="drawer-title">🛍️ 尊享禮遇成交清單</h3>
           <button class="vip-crest" id="vipToggleBtn" onclick="toggleVipMode()" title="VIP 顧問專屬模式"><span class="dot"></span>VIP</button>
         </div>
-        <button class="btn btn-soft" onclick="resetForNewClient()" style="padding:8px 16px;font-size:13px;">✨ 新客重置</button>
+        <button class="btn btn-soft" onclick="resetForNextClient()" style="padding:8px 16px;font-size:13px;">✨ 新客重置</button>
       </div>
       <div class="drawer-main">
         <div class="drawer-body" id="bagItems"></div>
@@ -1378,10 +1428,10 @@
         <div class="boutique-stat"><strong>100% 原廠</strong><span>官方授權正貨及售後保養</span></div>
       </div>
       <div style="border-radius:18px;overflow:hidden;border:1px solid var(--border);margin-bottom:14px;">
-        <img src="./assets/store-dualsonic.jpg" alt="APEX Boutique" style="width:100%;max-height:360px;object-fit:cover;display:block;" />
+        <img src="./assets/store-dualsonic.jpg" alt="Macau Boutique" style="width:100%;max-height:360px;object-fit:cover;display:block;" />
       </div>
       <p style="font-size:14px;color:var(--text-2);line-height:1.7;margin:0;">
-        APEX RETAIL LIMITED 立足香港及澳門，於香港多個核心地標及澳門巴黎人、倫敦人設有直營專櫃，專注引進韓國及歐美院線級美容儀器與高端護膚系列。每件產品均提供專櫃一對一專業指導及完善售後保障。
+        立足香港及澳門核心地標直營專櫃，專注引進韓國及歐美院線級美容儀器與高端護膚系列，專注引進韓國及歐美院線級美容儀器與高端護膚系列。每件產品均提供專櫃一對一專業指導及完善售後保障。
       </p>
     </div>
   </div>
@@ -1443,271 +1493,372 @@
   </div>
 
   <script>
-    const BRANDS = ["全部澳門精選", "DUALSONIC", "AVINICHI", "NAPARA", "ELESQ", "DO-ENA", "LIONESSE", "澳門精選套裝"];
+    const BRANDS = ["全部澳門精選", "DUALSONIC", "AVINICHI", "NAPARA", "ELESQ", "DO-ENA", "LIONESSE", "CELESTOLITE", "精選套裝"];
 
     const DEFAULT_PRODUCTS = [
+      // === DUALSONIC 儀器 & 凝膠 ===
       {
-        id: "ds-max-alpha",
-        brand: "DUALSONIC",
-        tag: "澳門皇牌主打",
-        name: "DUALSONIC Maximum Alpha",
-        price: 11290,
-        officialUsd: 1890,
+        id: "ds-max-alpha", brand: "DUALSONIC", tag: "澳門皇牌主打",
+        name: "DUALSONIC Maximum Alpha", price: 11290, officialUsd: 1890,
         desc: "韓國專利雙層超聲波 HIFU＋RF 射頻＋微電流 7 合 1 旗艦美容儀，一機直達筋膜層提拉緊緻。",
-        highlights: [
-          "雙層 HIFU 專利技術：同時照顧真皮層與 SMAS 筋膜層，輪廓線即時向上提",
-          "7 合 1 全能模式：提拉、收毛孔、淡紋、導入精華一部搞掂",
-          "免換機頭設計：無耗材壓力，屋企 10 分鐘做到美容院級療程"
-        ],
+        highlights: ["雙層 HIFU 專利技術：同時照顧真皮層與 SMAS 筋膜層", "7 合 1 全能模式：提拉、收毛孔、淡紋、導入精華", "免換機頭設計：屋企 10 分鐘做到美容院級療程"],
         slides: [
-          { type: "image", src: "./assets/ds-maximum-alpha.webp", label: "01 產品主圖" },
+          { type: "image", src: "./assets/clean/ds-maximum-alpha.png", label: "01 產品主圖" },
           { type: "image", src: "./assets/ipad-demo/devices/max-alpha/01.jpg", label: "02 iPad Demo · 01" },
           { type: "image", src: "./assets/ipad-demo/devices/max-alpha/02.jpg", label: "03 iPad Demo · 02" },
-          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/03.jpg", label: "04 iPad Demo · 03" },
-          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/04.jpg", label: "05 iPad Demo · 04" },
-          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/05.jpg", label: "06 iPad Demo · 05" },
-          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/06.jpg", label: "07 iPad Demo · 06" },
-          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/07.jpg", label: "08 iPad Demo · 07" },
-          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/08.jpg", label: "09 iPad Demo · 08" },
-          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/09.jpg", label: "10 iPad Demo · 09" }
+          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/03.jpg", label: "04 iPad Demo · 03" }
         ]
       },
       {
-        id: "ds-pro-alpha",
-        brand: "DUALSONIC",
-        tag: "院線頂級 HIFU",
-        name: "DUALSONIC Professional Alpha",
-        price: 35000,
-        officialUsd: 4500,
+        id: "ds-pro-alpha", brand: "DUALSONIC", tag: "院線頂級 HIFU",
+        name: "DUALSONIC Professional Alpha", price: 35000, officialUsd: 4500,
         desc: "高能量院線級雙層 HIFU，配備面頭＋眼頭，專攻深層鬆弛、雙下巴同眼周細紋。",
-        highlights: [
-          "雙重深度精準聚焦：3.0mm＋4.5mm 同步輸出，緊緻度大幅提升",
-          "專屬眼周機頭：針對眼袋、眼尾下垂與魚尾紋精準拉提",
-          "每兩星期做一次，懶人最愛高效抗老神器"
-        ],
+        highlights: ["雙重深度精準聚焦：3.0mm＋4.5mm 同步輸出", "專屬眼周機頭：針對眼袋、眼尾下垂與魚尾紋", "每兩星期做一次，高效抗老神器"],
         slides: [
-          { type: "image", src: "./assets/ds-professional-alpha.webp", label: "01 產品主圖" },
+          { type: "image", src: "./assets/clean/ds-professional-alpha.png", label: "01 產品主圖" },
           { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/01.jpg", label: "02 iPad Demo · 01" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/02.jpg", label: "03 iPad Demo · 02" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/03.jpg", label: "04 iPad Demo · 03" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/04.jpg", label: "05 iPad Demo · 04" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/05.jpg", label: "06 iPad Demo · 05" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/06.jpg", label: "07 iPad Demo · 06" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/07.jpg", label: "08 iPad Demo · 07" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/08.jpg", label: "09 iPad Demo · 08" }
+          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/02.jpg", label: "03 iPad Demo · 02" }
         ]
       },
       {
-        id: "ds-pro",
-        brand: "DUALSONIC",
-        tag: "經典專業 HIFU",
-        name: "DUALSONIC Professional",
-        price: 18700,
-        officialUsd: 2450,
+        id: "ds-pro", brand: "DUALSONIC", tag: "經典專業 HIFU",
+        name: "DUALSONIC Professional", price: 18700, officialUsd: 2450,
         desc: "經典院線級雙層 HIFU 美容儀，深層提拉蘋果肌、收緊下顎線與眼周輪廓。",
-        highlights: [
-          "雙層超聲波直達 3.0mm 與 4.5mm 筋膜層",
-          "配備面部與眼部專屬探頭，長效維持緊緻輪廓",
-          "澳門專櫃高性價比專業 HIFU 之選"
-        ],
+        highlights: ["雙層超聲波直達 3.0mm 與 4.5mm 筋膜層", "配備面部與眼部專屬探頭", "高性價比專業 HIFU 之選"],
         slides: [
-          { type: "image", src: "./assets/ds-professional.webp", label: "01 產品主圖" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/01.jpg", label: "02 iPad Demo · 01" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/02.jpg", label: "03 iPad Demo · 02" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/03.jpg", label: "04 iPad Demo · 03" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/04.jpg", label: "05 iPad Demo · 04" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/05.jpg", label: "06 iPad Demo · 05" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/06.jpg", label: "07 iPad Demo · 06" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/07.jpg", label: "08 iPad Demo · 07" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/08.jpg", label: "09 iPad Demo · 08" }
+          { type: "image", src: "./assets/clean/ds-professional.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro/01.jpg", label: "02 iPad Demo · 01" }
         ]
       },
       {
-        id: "ds-alto",
-        brand: "DUALSONIC",
-        tag: "輕奢入門機",
-        name: "DUALSONIC Alto 7 頻射頻儀",
-        price: 6363,
-        officialUsd: 980,
+        id: "ds-max-white", brand: "DUALSONIC", tag: "人氣美容儀",
+        name: "DUALSONIC Maximum (White)", price: 10500, officialUsd: 1450,
+        desc: "經典白色 Maximum 多功能拉提儀，日常提拉緊緻與精華導入一部搞掂。",
+        highlights: ["集 HIFU、射頻與微電流於一身", "機身輕巧易上手，適合日常居家護理"],
+        slides: [{ type: "image", src: "./assets/clean/ds-maximum-white.png", label: "01 產品主圖" }]
+      },
+      {
+        id: "ds-alto", brand: "DUALSONIC", tag: "輕奢入門機",
+        name: "DUALSONIC Alto 7 頻射頻儀", price: 6363, officialUsd: 980,
         desc: "7 重不同頻率射頻均勻加熱真皮層，喚醒膠原蛋白自生，改善暗沉與鬆弛。",
-        highlights: [
-          "溫熱舒適體驗：零痛感，敏感肌同初次接觸美容儀客人最易接受",
-          "配合 DO-ENA 或專用凝膠，滑動 5 分鐘即見水光飽滿感",
-          "澳門人氣套裝首選，極易配搭護膚品做 VIP 組合"
-        ],
+        highlights: ["溫熱舒適零痛感，初次接觸美容儀最易接受", "配搭 DO-ENA 或專用凝膠，5 分鐘即見水光飽滿"],
         slides: [
-          { type: "image", src: "./assets/ds-alto.webp", label: "01 產品主圖" },
-          { type: "image", src: "./assets/ipad-demo/devices/alto/01.jpg", label: "02 iPad Demo · 01" },
-          { type: "image", src: "./assets/ipad-demo/devices/alto/02.jpg", label: "03 iPad Demo · 02" },
-          { type: "image", src: "./assets/ipad-demo/devices/alto/03.jpg", label: "04 iPad Demo · 03" },
-          { type: "image", src: "./assets/ipad-demo/devices/alto/04.jpg", label: "05 iPad Demo · 04" },
-          { type: "image", src: "./assets/ipad-demo/devices/alto/05.jpg", label: "06 iPad Demo · 05" },
-          { type: "image", src: "./assets/ipad-demo/devices/alto/06.jpg", label: "07 iPad Demo · 06" },
-          { type: "image", src: "./assets/ipad-demo/devices/alto/07.jpg", label: "08 iPad Demo · 07" }
+          { type: "image", src: "./assets/clean/ds-alto.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/ipad-demo/devices/alto/01.jpg", label: "02 iPad Demo · 01" }
         ]
       },
       {
-        id: "avinichi-peel",
-        brand: "AVINICHI",
-        tag: "Open Wallet 王牌",
-        name: "AVINICHI Noni Polishing Peel 去角質",
-        price: 1580,
-        officialUsd: 210,
+        id: "ds-fitup", brand: "DUALSONIC", tag: "塑形儀器",
+        name: "DUALSONIC Fit Up Belt (Peach)", price: 2260, officialUsd: 300,
+        desc: "EMS 微電流塑形腰帶，居家輕鬆鍛鍊核心與舒緩疲勞。",
+        highlights: ["無線輕便設計，屋企睇電視都用得", "多段強度自由調節"],
+        slides: [{ type: "image", src: "./assets/clean/fitup-belt.png", label: "01 產品主圖" }]
+      },
+      {
+        id: "ds-firming-gel", brand: "DUALSONIC", tag: "儀器必備凝膠",
+        name: "DUALSONIC Firming Collagen Gel 緊緻膠原凝膠", price: 280, officialUsd: 40,
+        desc: "專為 Dualsonic 美容儀設計嘅高傳導緊緻膠原凝膠，提升導入效果並保護肌膚。",
+        highlights: ["儀器專用傳導媒介，一枝約用 5 個月", "溫和補水不黏膩"],
+        slides: [{ type: "image", src: "./assets/clean/ds-firming-gel.png", label: "01 產品主圖" }]
+      },
+
+      // === AVINICHI 全線 ===
+      {
+        id: "avinichi-peel", brand: "AVINICHI", tag: "Open Wallet 王牌",
+        name: "AVINICHI Noni Polishing Peel 去角質", price: 1580, officialUsd: 210,
         desc: "諾麗果溫和去角質，專櫃 30 秒現場實測即見柔滑亮澤，打開後續精華吸收通道。",
-        highlights: [
-          "一星期一次，溫和帶走老廢角質與多餘油脂",
-          "現場手背 Demo 觸感差異最明顯，極易破冰體驗",
-          "配搭同系列日霜與晚霜，完整建構居家修護程序"
-        ],
+        highlights: ["一星期一次，溫和帶走老廢角質與多餘油脂", "手背 Demo 觸感差異最明顯，破冰首選"],
         slides: [
-          { type: "image", src: "./assets/avinichi-noni-peel.webp", label: "01 產品主圖" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/01.jpg", label: "02 iPad Demo · 01" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/02.jpg", label: "03 iPad Demo · 02" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/03.jpg", label: "04 iPad Demo · 03" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/04.jpg", label: "05 iPad Demo · 04" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/05.jpg", label: "06 iPad Demo · 05" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/06.jpg", label: "07 iPad Demo · 06" }
+          { type: "image", src: "./assets/clean/avinichi-noni-peel.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/01.jpg", label: "02 iPad Demo · 01" }
         ]
       },
       {
-        id: "avinichi-filler",
-        brand: "AVINICHI",
-        tag: "澳門爆單王",
-        name: "AVINICHI 即時撫紋精華 (Filler)",
-        price: 7880,
-        officialUsd: 1050,
+        id: "avinichi-toner", brand: "AVINICHI", tag: "收毛孔爽膚水",
+        name: "AVINICHI Noni Pore Purifying Toner 爽膚水", price: 980, officialUsd: 130,
+        desc: "諾麗果淨膚收毛孔爽膚水，二次清潔兼即時補水，為日夜修護打底。",
+        highlights: ["去角質後必配：即時鎮靜兼收細毛孔", "清爽水潤質地，四季適用"],
+        slides: [{ type: "image", src: "./assets/clean/avinichi-toner.png", label: "01 產品主圖" }]
+      },
+      {
+        id: "avinichi-morning", brand: "AVINICHI", tag: "日間亮澤日霜",
+        name: "AVINICHI Noni Morning Glow 日霜", price: 1680, officialUsd: 225,
+        desc: "諾麗果日間煥采日霜，輕盈保濕兼提亮膚色，上妝更貼服持久。",
+        highlights: ["日間長效鎖水防暗沉", "質地絲滑唔笠，配搭晚霜效果倍增"],
+        slides: [{ type: "image", src: "./assets/clean/avinichi-morning.png", label: "01 產品主圖" }]
+      },
+      {
+        id: "avinichi-night", brand: "AVINICHI", tag: "夜間深層晚霜",
+        name: "AVINICHI Noni Night Repair Cream 晚霜", price: 1680, officialUsd: 225,
+        desc: "諾麗果夜間深層修護晚霜，把握睡眠黃金期密集滋養，第二朝起身水嫩飽滿。",
+        highlights: ["深層修護乾燥細紋，強化肌膚屏障", "配搭日霜＋去角質組成皇牌三步曲"],
+        slides: [{ type: "image", src: "./assets/clean/avinichi-night.png", label: "01 產品主圖" }]
+      },
+      {
+        id: "avinichi-filler", brand: "AVINICHI", tag: "澳門爆單王",
+        name: "AVINICHI 即時撫紋精華 (Filler)", price: 7880, officialUsd: 1050,
         desc: "專櫃現場 60 秒即見撫平眼袋、淚溝同表情紋，客人照鏡即刻 WOW 嘅成交利器。",
-        highlights: [
-          "60 秒即時視覺效果：落舖半邊面 Demo 效果最震撼",
-          "無須注射：居家安全撫紋，特別適合見客、影相、重要場合前使用",
-          "配搭早晚霜長效鎖水，回購率極高"
-        ],
+        highlights: ["60 秒即時視覺效果：半邊面 Demo 最震撼", "無須注射：重要場合前居家安全撫紋"],
         slides: [
-          { type: "image", src: "./assets/avinichi-filler.webp", label: "01 產品主圖" },
-          { type: "image", src: "./assets/set-avinichi.png", label: "02 AVINICHI 澳門熱賣套裝" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/繁 00 皮膚結構/01.jpg", label: "03 皮膚結構解說圖" }
+          { type: "image", src: "./assets/clean/avinichi-filler.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/clean/set-avinichi.png", label: "02 熱賣套裝參考" }
         ]
       },
+
+      // === NAPARA 全線 ===
       {
-        id: "napara-peel",
-        brand: "NAPARA",
-        tag: "微磨砂去角質",
-        name: "NAPARA Micro-Resurfacing Facial Peel",
-        price: 1580,
-        officialUsd: 210,
+        id: "napara-peel", brand: "NAPARA", tag: "微磨砂去角質",
+        name: "NAPARA Micro-Resurfacing Facial Peel 去角質", price: 1580, officialUsd: 210,
         desc: "微磨砂去角質 60ml，蘊含神經酰胺 NP 與核桃殼粉，溫和煥亮暗沉膚色。",
-        highlights: [
-          "潔淨乾爽皮膚打圈按摩，即刻呈現細緻透亮感",
-          "搭配 Napara 日霜、晚霜與維 C 精華效果更完整",
-          "澳門專櫃高回購護膚入門單品"
-        ],
+        highlights: ["潔淨乾爽皮膚打圈按摩，即刻呈現細緻透亮感", "高回購護膚入門單品"],
         slides: [
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/01.jpg", label: "01 iPad Demo · 01" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/02.jpg", label: "02 iPad Demo · 02" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/03.jpg", label: "03 iPad Demo · 03" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/04.jpg", label: "04 iPad Demo · 04" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/05.jpg", label: "05 iPad Demo · 05" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/06.jpg", label: "06 iPad Demo · 06" }
+          { type: "image", src: "./assets/guides/用法卡_简体_napara_Micro_Resurfacing_Facial_Peel.png", label: "01 產品與用法" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/01.jpg", label: "02 iPad Demo · 01" }
         ]
       },
       {
-        id: "elesq-ab-cream",
-        brand: "ELESQ",
-        tag: "皇牌修護",
-        name: "ELESQ Aqua Balancing Cream 保濕面霜",
-        price: 1476,
-        officialUsd: 210,
-        desc: "專為配搭 DUALSONIC 儀器後黃金修護期而設，深層補水鎖緊膠原（同系列 Toner MOP 622 / Eye Serum MOP 738）。",
-        highlights: [
-          "儀器後黃金吸收期必配：即時舒緩兼倍大拉提光澤感",
-          "質地輕盈絲滑，澳門潮濕天氣一樣清爽唔笠",
-          "常見於 Maximum Alpha 高單價 VIP 組合"
-        ],
+        id: "napara-am", brand: "NAPARA", tag: "抗氧日霜",
+        name: "NAPARA Antioxidant AM Infusion 抗氧日霜", price: 1380, officialUsd: 185,
+        desc: "日間抗氧保濕精華日霜，抵禦環境壓力與暗沉，全日保持水潤光澤。",
+        highlights: ["輕盈易吸收，日間長效抗氧", "配搭 Napara 去角質與晚霜效果更完整"],
+        slides: [{ type: "image", src: "./assets/guides/用法卡_简体_napara_Antioxidant_AM_Infusion.png", label: "01 產品與用法" }]
+      },
+      {
+        id: "napara-night", brand: "NAPARA", tag: "維C修護晚霜",
+        name: "NAPARA Vitamin C Night Cream 維C晚霜", price: 1680, officialUsd: 225,
+        desc: "高活性維他命 C 夜間修護晚霜，針對暗沉疲倦肌密集提亮滋潤。",
+        highlights: ["夜間均勻膚色、淡化疲態", "滋潤不厚重，一覺醒來透亮有神"],
+        slides: [{ type: "image", src: "./assets/guides/用法卡_简体_napara_Vitamin_C_Night_Cream.png", label: "01 產品與用法" }]
+      },
+      {
+        id: "napara-vc", brand: "NAPARA", tag: "亮白精華",
+        name: "NAPARA Active Glow Vitamin C Serum 維C精華", price: 2680, officialUsd: 350,
+        desc: "高濃度活性維 C 亮白精華，直擊暗啞蠟黃，打造透亮水光肌。",
+        highlights: ["快速滲透肌底，提亮均勻膚色", "配搭日夜霜使用效果更顯著"],
+        slides: [{ type: "image", src: "./assets/guides/用法卡_简体_napara_Active_Glow_Vitamin_C_Serum.png", label: "01 產品與用法" }]
+      },
+
+      // === ELESQ 全線（面霜＋眼霜＋眼精華＋爽膚水） ===
+      {
+        id: "elesq-ab-cream", brand: "ELESQ", tag: "保濕面霜",
+        name: "ELESQ Aqua Balancing Cream 保濕面霜", price: 1476, officialUsd: 210,
+        desc: "專為配搭 DUALSONIC 儀器後黃金修護期而設，深層補水鎖緊膠原。",
+        highlights: ["儀器後黃金吸收期必配：即時舒緩兼倍大光澤感", "質地輕盈絲滑，清爽唔笠"],
         slides: [
-          { type: "image", src: "./assets/elesq-ab-cream.webp", label: "01 面霜主圖" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/01.jpg", label: "02 iPad Demo · 01" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/02.jpg", label: "03 iPad Demo · 02" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/03.jpg", label: "04 iPad Demo · 03" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/04.jpg", label: "05 iPad Demo · 04" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/05.jpg", label: "06 iPad Demo · 05" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/06.jpg", label: "07 iPad Demo · 06" }
+          { type: "image", src: "./assets/clean/elesq-ab-cream.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/01.jpg", label: "02 iPad Demo · 01" }
         ]
       },
       {
-        id: "doena-ampoule",
-        brand: "DO-ENA",
-        tag: "高濃安瓶",
-        name: "DO-ENA Lifting Collagen Ampoule 膠原安瓶",
-        price: 550,
-        officialUsd: 80,
-        desc: "高濃度活性膠原安瓶直達肌底，為乾燥缺水肌迅速注入光澤彈性（同系列 Toner MOP 430 / Cream MOP 630）。",
-        highlights: [
-          "快速提亮暗沉膚色，Demo 手背即時睇到水潤度差異",
-          "配搭 Alto 美容儀導入，吸收率加倍",
-          "極適合做高性價比加購或 VIP 專屬贈品"
-        ],
-        slides: [
-          { type: "image", src: "./assets/doena-ampoule.webp", label: "01 安瓶主圖" },
-          { type: "image", src: "./assets/doena-cream.webp", label: "02 修護面霜" },
-          { type: "image", src: "./assets/set-alto-doena.png", label: "03 澳門精選套裝" }
-        ]
+        id: "elesq-ab-eye", brand: "ELESQ", tag: "保濕眼精華",
+        name: "ELESQ Aqua Balancing Eye Serum 保濕眼精華", price: 738, officialUsd: 105,
+        desc: "水感保濕眼部精華，針對乾燥乾紋與浮腫，輕盈好吸收唔起油脂粒。",
+        highlights: ["專為眼周幼嫩肌膚設計，補水淡乾紋", "配搭儀器眼部模式效果更出眾"],
+        slides: [{ type: "image", src: "./assets/clean/elesq-ab-eye.png", label: "01 產品主圖" }]
       },
       {
-        id: "lionesse-wp",
-        brand: "LIONESSE",
-        tag: "白珍珠亮白",
-        name: "LIONESSE White Pearl 白珍珠日霜",
-        price: 2350,
-        officialUsd: 320,
-        desc: "奢華白珍珠亮白修護，重現通透陶瓷肌（同系列晚霜 MOP 2,350 / 維 C 精華 MOP 3,000 / 潔面 MOP 2,350）。",
-        highlights: [
-          "專櫃人氣白珍珠亮白系列，送禮自用極具高級感",
-          "配搭去角質現場實測，即時提亮兼細滑",
-          "澳門旅客高回購經典系列"
-        ],
-        slides: [
-          { type: "image", src: "./assets/set-lionesse.png", label: "01 澳門套裝實拍" },
-          { type: "image", src: "./assets/lio-wp-day.webp", label: "02 白珍珠日霜" },
-          { type: "image", src: "./assets/lio-wp-vc.webp", label: "03 維 C 亮白精華" }
-        ]
+        id: "elesq-ab-toner", brand: "ELESQ", tag: "保濕爽膚水",
+        name: "ELESQ Aqua Balancing Toner 保濕爽膚水", price: 622, officialUsd: 88,
+        desc: "水油平衡保濕爽膚水，洗完面第一步迅速補水軟化角質。",
+        highlights: ["即時解渴保濕，提升後續面霜吸收", "敏弱乾燥肌皆適用"],
+        slides: [{ type: "image", src: "./assets/clean/elesq-ab-toner.png", label: "01 產品主圖" }]
       },
       {
-        id: "macau-vip-set",
-        brand: "澳門精選套裝",
-        tag: "VIP 皇牌組合",
-        name: "澳門專櫃 VIP 皇牌逆齡套裝",
-        price: 12766,
-        officialUsd: 1890,
-        desc: "DUALSONIC Maximum Alpha（MOP 11,290）配搭 ELESQ 皇牌修護面霜（MOP 1,476），買機送護膚一步到位。",
-        highlights: [
-          "專為澳門專櫃設計嘅高成交組合，原價與優惠價對比震撼",
-          "一機＋全套修護，解決客人「買完機唔知搽咩」嘅顧慮",
-          "可直接於尊享禮遇清單自由拆開「選購＋贈送」清晰展示"
-        ],
-        slides: [
-          { type: "image", src: "./assets/set-maxalpha-elesq.png", label: "01 套裝實拍圖" },
-          { type: "image", src: "./assets/promo-poster.png", label: "02 澳門專櫃優惠海報" },
-          { type: "image", src: "./assets/set-alto-doena.png", label: "03 入門套裝參考" }
-        ]
+        id: "elesq-lc-cream", brand: "ELESQ", tag: "緊緻面霜",
+        name: "ELESQ Lifting Control Cream 緊緻面霜", price: 1476, officialUsd: 210,
+        desc: "抗老緊緻拉提面霜，重點改善輪廓鬆弛與彈性流失，鎖緊 HIFU 提拉效果。",
+        highlights: ["專攻緊緻彈性，延長儀器拉提效果", "豐潤細滑，熟齡肌最愛"],
+        slides: [{ type: "image", src: "./assets/clean/elesq-lc-cream.png", label: "01 產品主圖" }]
+      },
+      {
+        id: "elesq-lc-eye", brand: "ELESQ", tag: "緊緻眼霜",
+        name: "ELESQ Lifting Control Eye Cream 緊緻眼霜", price: 738, officialUsd: 105,
+        desc: "緊緻抗皺眼霜，針對眼尾細紋與下垂，重塑緊實明眸。",
+        highlights: ["密集滋潤眼周，撫平乾紋細紋", "早晚輕點按壓，緊緻提亮"],
+        slides: [{ type: "image", src: "./assets/clean/elesq-lc-eye.png", label: "01 產品主圖" }]
+      },
+      {
+        id: "elesq-lc-toner", brand: "ELESQ", tag: "緊緻爽膚水",
+        name: "ELESQ Lifting Control Toner 緊緻爽膚水", price: 622, officialUsd: 88,
+        desc: "緊緻彈潤爽膚水，潔面後即時喚醒肌膚彈性，為抗老護理打好基礎。",
+        highlights: ["保濕同時注入緊緻能量", "配搭 Lifting Control 面霜眼霜組成全套"],
+        slides: [{ type: "image", src: "./assets/clean/elesq-lc-toner.png", label: "01 產品主圖" }]
+      },
+
+      // === DO-ENA 全線 ===
+      {
+        id: "doena-ampoule", brand: "DO-ENA", tag: "高濃膠原安瓶",
+        name: "DO-ENA Lifting Collagen Ampoule 膠原安瓶", price: 550, officialUsd: 80,
+        desc: "高濃度活性膠原安瓶直達肌底，為乾燥缺水肌迅速注入光澤彈性。",
+        highlights: ["快速提亮暗沉膚色，手背 Demo 即見水潤差異", "配搭 Alto 美容儀導入吸收加倍"],
+        slides: [{ type: "image", src: "./assets/clean/doena-ampoule.png", label: "01 產品主圖" }]
+      },
+      {
+        id: "doena-toner", brand: "DO-ENA", tag: "膠原爽膚水",
+        name: "DO-ENA Lifting Collagen Toner 膠原爽膚水", price: 430, officialUsd: 62,
+        desc: "膠原蛋白爽膚水，溫和補水緊緻，高性價比日常打底之選。",
+        highlights: ["清爽保濕，提升肌膚水潤彈性", "極適合配搭安瓶與面霜做入門套裝"],
+        slides: [{ type: "image", src: "./assets/clean/doena-toner.png", label: "01 產品主圖" }]
+      },
+      {
+        id: "doena-cream", brand: "DO-ENA", tag: "膠原面霜",
+        name: "DO-ENA Lifting Collagen Cream 膠原面霜", price: 630, officialUsd: 90,
+        desc: "膠原緊緻修護面霜，長效鎖水彈潤，完成日常抗初老最後一步。",
+        highlights: ["鎖住安瓶養分，令肌膚持久飽滿", "高性價比加購或 VIP 贈品首選"],
+        slides: [{ type: "image", src: "./assets/clean/doena-cream.png", label: "01 產品主圖" }]
+      },
+
+      // === LIONESSE 全線 ===
+      {
+        id: "lio-wp-day", brand: "LIONESSE", tag: "白珍珠日霜",
+        name: "LIONESSE White Pearl Day Moisturizer 白珍珠日霜", price: 2350, officialUsd: 320,
+        desc: "奢華白珍珠亮白保濕日霜，日間提亮防暗沉，重現通透陶瓷肌。",
+        highlights: ["專櫃人氣白珍珠亮白系列，送禮自用極具高級感", "絲滑易推，全日水潤透亮"],
+        slides: [{ type: "image", src: "./assets/clean/lio-wp-day.png", label: "01 產品主圖" }]
+      },
+      {
+        id: "lio-wp-night", brand: "LIONESSE", tag: "白珍珠晚霜",
+        name: "LIONESSE White Pearl Night Cream 白珍珠晚霜", price: 2350, officialUsd: 320,
+        desc: "白珍珠夜間密集修護晚霜，睡眠中深層滋養亮白，改善疲態。",
+        highlights: ["與白珍珠日霜日夜接力，均勻提亮膚色", "豐潤不油膩"],
+        slides: [{ type: "image", src: "./assets/clean/lio-wp-night.png", label: "01 產品主圖" }]
+      },
+      {
+        id: "lio-wp-vc", brand: "LIONESSE", tag: "白珍珠維C精華",
+        name: "LIONESSE White Pearl Vitamin C Serum 維C精華", price: 3000, officialUsd: 400,
+        desc: "高濃度維他命 C 亮白精華，重點提亮暗沉與色斑，倍大日夜霜效果。",
+        highlights: ["光澤感即時提升", "白珍珠系列核心精華"],
+        slides: [{ type: "image", src: "./assets/clean/lio-wp-vc.png", label: "01 產品主圖" }]
+      },
+      {
+        id: "lio-wp-cleanser", brand: "LIONESSE", tag: "白珍珠潔面",
+        name: "LIONESSE White Pearl Facial Cleanser 潔面乳", price: 2350, officialUsd: 315,
+        desc: "溫和潔淨同時保濕亮膚，洗完面清爽不緊繃。",
+        highlights: ["溫和帶走污垢油脂，保留天然水潤屏障"],
+        slides: [{ type: "image", src: "./assets/clean/lio-wp-cleanser.png", label: "01 產品主圖" }]
+      },
+      {
+        id: "lio-amber-serum", brand: "LIONESSE", tag: "琥珀眼精華",
+        name: "LIONESSE Amber Eye Serum 琥珀眼精華", price: 3100, officialUsd: 415,
+        desc: "奢華琥珀眼部精華，集中修護眼周細紋與疲倦暗沉。",
+        highlights: ["輕盈精華質地，直達眼周肌底", "配搭琥珀眼霜雙重抗老"],
+        slides: [{ type: "image", src: "./assets/clean/lio-amber-serum.png", label: "01 產品主圖" }]
+      },
+      {
+        id: "lio-amber-cream", brand: "LIONESSE", tag: "琥珀眼霜",
+        name: "LIONESSE Amber Dark Circle Eye Cream 琥珀眼霜", price: 3100, officialUsd: 415,
+        desc: "針對黑眼圈、眼袋與細紋嘅高效奢華眼霜，令雙眼重現神采。",
+        highlights: ["密集淡化黑眼圈與乾紋", "澳門旅客高回購眼部皇牌"],
+        slides: [{ type: "image", src: "./assets/clean/lio-amber-cream.png", label: "01 產品主圖" }]
+      },
+      {
+        id: "lio-opal-serum", brand: "LIONESSE", tag: "頂級膠原精華",
+        name: "LIONESSE Opal Sheer Collagen Serum 膠原精華", price: 7820, officialUsd: 1050,
+        desc: "蛋白石高濃膠原緊緻精華，為熟齡肌注入極致彈力與光澤。",
+        highlights: ["高端抗老系列核心精華", "配搭 Opal 溶融面膜效果驚艷"],
+        slides: [{ type: "image", src: "./assets/clean/lio-opal-serum.png", label: "01 產品主圖" }]
+      },
+      {
+        id: "lio-opal-mask", brand: "LIONESSE", tag: "頂級溶融面膜",
+        name: "LIONESSE Opal Sheer Melting Mask 溶融面膜", price: 9385, officialUsd: 1250,
+        desc: "奢華蛋白石溶融修護面膜，即時深層滋養緊緻，院線級居家享受。",
+        highlights: ["敷完即時見到飽滿透亮感", "VIP 高單價禮遇首選"],
+        slides: [{ type: "image", src: "./assets/clean/lio-opal-mask.png", label: "01 產品主圖" }]
+      },
+
+      // === CELESTOLITE 皇牌 ===
+      {
+        id: "cel-night", brand: "CELESTOLITE", tag: "星曜晚霜",
+        name: "CELESTOLITE Estrella Night Cream 晚霜", price: 2405, officialUsd: 325,
+        desc: "隕石星曜修護晚霜，夜間密集修護緊緻，重塑細緻嫩滑膚質。",
+        highlights: ["溫和滋養，改善乾燥粗糙", "高回購奢華晚霜"],
+        slides: [{ type: "image", src: "./assets/clean/cel-night.png", label: "01 產品主圖" }]
+      },
+      {
+        id: "cel-vc", brand: "CELESTOLITE", tag: "煥采維C精華",
+        name: "CELESTOLITE Estrella Renewing Vitamin C Serum", price: 2430, officialUsd: 330,
+        desc: "星曜煥采維他命 C 精華，提亮暗沉均勻膚色，激發肌膚光采。",
+        highlights: ["高活性亮白成分", "早晚皆可使用"],
+        slides: [{ type: "image", src: "./assets/clean/cel-renewing-vc.png", label: "01 產品主圖" }]
+      },
+      {
+        id: "cel-nova", brand: "CELESTOLITE", tag: "亮白精華",
+        name: "CELESTOLITE Nova Bright Glow-C Serum", price: 3120, officialUsd: 420,
+        desc: "進階亮白精華，針對頑固暗啞與不均膚色，打造鑽石光感肌。",
+        highlights: ["專攻光澤度與通透感"],
+        slides: [{ type: "image", src: "./assets/clean/cel-nova.png", label: "01 產品主圖" }]
+      },
+      {
+        id: "cel-luna-touch", brand: "CELESTOLITE", tag: "月光修護",
+        name: "CELESTOLITE Luna Luminous Touch", price: 6410, officialUsd: 860,
+        desc: "月光煥采重點修護精華，撫紋提亮一步到位。",
+        highlights: ["高階抗老亮膚單品"],
+        slides: [{ type: "image", src: "./assets/clean/cel-luna-touch.png", label: "01 產品主圖" }]
+      },
+      {
+        id: "cel-luna-lava", brand: "CELESTOLITE", tag: "溫熱面膜",
+        name: "CELESTOLITE Luna Lava Mask 火山溫熱面膜", price: 6560, officialUsd: 880,
+        desc: "獨特溫熱發熱面膜，深層淨化毛孔同時促進微循環，敷完即見紅潤透亮。",
+        highlights: ["現場手背溫熱體驗極具記憶點"],
+        slides: [{ type: "image", src: "./assets/clean/cel-luna-lava.png", label: "01 產品主圖" }]
+      },
+      {
+        id: "cel-jade", brand: "CELESTOLITE", tag: "翡翠微珠霜",
+        name: "CELESTOLITE Jade Spectra Bead Cream", price: 7000, officialUsd: 940,
+        desc: "翡翠微珠抗老面霜，塗抹瞬間釋放鮮活修護能量。",
+        highlights: ["微珠鎖鮮科技，緊緻潤澤"],
+        slides: [{ type: "image", src: "./assets/clean/cel-jade.png", label: "01 產品主圖" }]
+      },
+
+      // === 精選套裝（純白獨立去背拼砌） ===
+      {
+        id: "set-avinichi-trio", brand: "精選套裝", tag: "限時禮遇套裝",
+        name: "AVINICHI 煥采修護全效套裝（去角質＋日霜＋晚霜）", price: 4940, officialUsd: 660,
+        desc: "全方位日夜修護三步曲：Noni Polishing Peel ＋ Morning Glow 日霜 ＋ Night Repair 晚霜。",
+        highlights: ["三件純白專櫃皇牌一次齊備", "同日選購單品即可於禮遇袋直接抵扣升級"],
+        slides: [{ type: "image", src: "./assets/clean/set-avinichi.png", label: "01 純白專櫃套裝圖" }]
+      },
+      {
+        id: "macau-vip-set", brand: "精選套裝", tag: "VIP 皇牌組合",
+        name: "DUALSONIC 旗艦拉提＋ELESQ 尊享套裝", price: 13388, officialUsd: 1980,
+        desc: "DUALSONIC Maximum Alpha 配搭 ELESQ 爽膚水＋皇牌保濕面霜，買機送護膚一步到位。",
+        highlights: ["一機＋全套修護，解決客人「買完機唔知搽咩」嘅顧慮", "可於禮遇袋任改實價或設為贈品清晰展示"],
+        slides: [{ type: "image", src: "./assets/clean/set-maxalpha-elesq.png", label: "01 純白專櫃套裝圖" }]
+      },
+      {
+        id: "set-alto-doena", brand: "精選套裝", tag: "輕奢入門套裝",
+        name: "DUALSONIC Alto ＋ DO-ENA 膠原全效套裝", price: 7973, officialUsd: 1120,
+        desc: "Alto 7 頻射頻儀配搭 DO-ENA 膠原爽膚水、安瓶與面霜，輕鬆開啟居家拉提。",
+        highlights: ["高性價比美容儀組合，新手最易入手"],
+        slides: [{ type: "image", src: "./assets/clean/set-alto-doena.png", label: "01 純白專櫃套裝圖" }]
+      },
+      {
+        id: "set-lionesse-wp", brand: "精選套裝", tag: "白珍珠全效套裝",
+        name: "LIONESSE 白珍珠亮白全效套裝（4 件裝）", price: 10050, officialUsd: 1350,
+        desc: "白珍珠潔面＋維 C 精華＋日霜＋晚霜全套 4 件，由潔面到深層亮白一次到位。",
+        highlights: ["送禮自用極具氣派，套裝優惠一目了然"],
+        slides: [{ type: "image", src: "./assets/clean/set-lionesse.png", label: "01 純白專櫃套裝圖" }]
       }
     ];
 
-    let products = JSON.parse(localStorage.getItem("apex_macau_v5_products") || "null") || DEFAULT_PRODUCTS;
+    let products = JSON.parse(localStorage.getItem("shopper_v6_products") || "null") || DEFAULT_PRODUCTS;
     let activeBrand = "全部澳門精選";
     let currentProduct = null;
     let currentSlideIdx = 0;
     let bag = [];
     let vipMode = false;
     let orderDiscountPct = 0;
+    let customOrderTotal = null;
     let tradeInCredit = 0;
     let tradeInLabel = "已購 Peeling 抵扣";
 
     function applyUpsellPeelingPromo() {
       bag = [
-        { id: "promo-peeling-set", name: "限時升級修護套裝（Peeling＋日霜＋晚霜）", brand: "澳門限時 PROMO", price: 4940, thumb: "./assets/set-avinichi.png", qty: 1, isGift: false, discountPct: 0, customPrice: 3000 },
+        { id: "promo-peeling-set", name: "限時升級修護套裝（Peeling＋日霜＋晚霜）", brand: "澳門限時 PROMO", price: 4940, thumb: "./assets/clean/set-avinichi.png", qty: 1, isGift: false, discountPct: 0, customPrice: 3000 },
         { id: "doena-ampoule", name: "DO-ENA 膠原安瓶", brand: "DO-ENA", price: 550, thumb: "./assets/doena-ampoule.webp", qty: 1, isGift: true, discountPct: 0, customPrice: null }
       ];
       orderDiscountPct = 0;
+      customOrderTotal = null;
       tradeInCredit = 1580;
       tradeInLabel = "扣返已購 Peeling";
       vipMode = false;
@@ -1720,6 +1871,7 @@
         { id: "elesq-ab-cream", name: "ELESQ Aqua Balancing Cream 保濕面霜", brand: "ELESQ", price: 1476, thumb: "./assets/elesq-ab-cream.webp", qty: 1, isGift: true, discountPct: 0, customPrice: null }
       ];
       orderDiscountPct = 0;
+      customOrderTotal = null;
       tradeInCredit = 0;
       vipMode = false;
       openBag();
@@ -1913,11 +2065,72 @@
           subTotal += getLineFinal(item);
         }
       });
-      const afterOrderDisc = subTotal * (1 - orderDiscountPct / 100);
+      let afterOrderDisc = subTotal * (1 - orderDiscountPct / 100);
+      if (customOrderTotal !== null && customOrderTotal !== undefined && customOrderTotal !== "") {
+        afterOrderDisc = Math.max(0, Number(customOrderTotal));
+      }
       const finalTotal = Math.max(0, afterOrderDisc - (tradeInCredit || 0));
       const saved = Math.max(0, originalTotal - afterOrderDisc);
       const savedPct = originalTotal > 0 ? Math.round((saved / originalTotal) * 100) : 0;
-      return { originalTotal, paidCount, giftCount, giftValue, afterOrderDisc, finalTotal, saved, savedPct };
+      return { originalTotal, paidCount, giftCount, giftValue, subTotal, afterOrderDisc, finalTotal, saved, savedPct };
+    }
+
+    function promptEditItemPrice(idx) {
+      const item = bag[idx];
+      if (!item || item.isGift) return;
+      const cur = Math.round(getLineFinal(item));
+      const val = prompt(`修改「${item.name}」實收價錢 (MOP)\n留空則恢復原價 MOP ${item.price * item.qty}`, cur);
+      if (val === null) return;
+      if (val.trim() === "") {
+        item.customPrice = null;
+        item.discountPct = 0;
+      } else {
+        const num = Number(val.replace(/[^\d.]/g, ""));
+        if (!isNaN(num) && num >= 0) {
+          item.customPrice = num;
+          item.discountPct = 0;
+        }
+      }
+      customOrderTotal = null;
+      renderBag();
+    }
+
+    function promptEditItemPct(idx) {
+      const item = bag[idx];
+      if (!item || item.isGift) return;
+      const cur = getLineDiscPct(item);
+      const val = prompt(`修改「${item.name}」折扣 Percentage (% OFF)\n例如輸入 20 即減 20%（8折），輸入 0 恢復正價`, cur || "");
+      if (val === null) return;
+      const num = Math.max(0, Math.min(100, Number(val.replace(/[^\d.]/g, "")) || 0));
+      item.customPrice = null;
+      item.discountPct = num;
+      customOrderTotal = null;
+      renderBag();
+    }
+
+    function promptEditOrderTotal() {
+      const c = calcBag();
+      const val = prompt(`直接修改全單優惠總價 (MOP)\n（原價總值 ${fmt(c.originalTotal)}，留空恢復自動計算）`, Math.round(c.afterOrderDisc));
+      if (val === null) return;
+      if (val.trim() === "") {
+        customOrderTotal = null;
+      } else {
+        const num = Number(val.replace(/[^\d.]/g, ""));
+        if (!isNaN(num) && num >= 0) {
+          customOrderTotal = num;
+          orderDiscountPct = 0;
+      customOrderTotal = null;
+        }
+      }
+      renderBag();
+    }
+
+    function promptEditOrderPct() {
+      const val = prompt(`輸入全單額外折扣 Percentage (% OFF)\n例如輸入 15 即全單減 15%，輸入 0 取消`, orderDiscountPct || "");
+      if (val === null) return;
+      orderDiscountPct = Math.max(0, Math.min(95, Number(val.replace(/[^\d.]/g, "")) || 0));
+      customOrderTotal = null;
+      renderBag();
     }
 
     function renderBag() {
@@ -1925,13 +2138,11 @@
       document.getElementById("bagCount").textContent = totalQty;
       document.getElementById("bagPanel").classList.toggle("vip-mode", vipMode);
       const vBtn = document.getElementById("vipToggleBtn");
-      if (vBtn) {
-        vBtn.classList.toggle("active", vipMode);
-      }
+      if (vBtn) vBtn.classList.toggle("active", vipMode);
 
       const box = document.getElementById("bagItems");
       if (!bag.length) {
-        box.innerHTML = `<div style="text-align:center;padding:50px 20px;color:var(--text-3);">購物袋暫時係空嘅，揀件產品或限時 Set 開始幫客砌方案！</div>`;
+        box.innerHTML = `<div style="text-align:center;padding:50px 20px;color:var(--text-3);">購物袋暫時係空嘅，揀件產品或限時套裝開始幫客砌方案！</div>`;
       } else {
         const paidItems = bag.map((item, idx) => ({ item, idx })).filter(x => !x.item.isGift);
         const giftItems = bag.map((item, idx) => ({ item, idx })).filter(x => x.item.isGift);
@@ -1943,13 +2154,15 @@
           return `
             <div class="bag-item ${item.isGift ? 'is-gift' : ''}">
               <div class="bag-item-top">
-                <img src="${item.thumb}" class="bag-thumb" />
+                <img src="${item.thumb}" class="bag-thumb" style="object-fit:contain;background:#FFF;" />
                 <div class="bag-item-info">
                   <div class="bag-item-name">${item.isGift ? '🎁 ' : ''}${item.name}</div>
-                  <div class="bag-item-price">
+                  <div class="bag-item-price" style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-top:4px;">
                     ${item.isGift
                       ? `<span style="color:var(--green);font-weight:800;">VIP 免費贈送</span> <s style="color:var(--text-3);font-size:12px;">值 ${fmt(lineOrig)}</s>`
-                      : `<strong>${fmt(lineFinal)}</strong> ${effPct > 0 ? `<s style="color:var(--text-3);font-size:12px;margin-left:4px;">${fmt(lineOrig)}</s><span class="disc-badge">-${effPct}%</span>` : ''}`
+                      : `<button class="price-edit-btn" onclick="promptEditItemPrice(${idx})" title="點擊直接改價">${fmt(lineFinal)} ✎</button>
+                         <button class="pct-edit-btn" onclick="promptEditItemPct(${idx})" title="點擊改折扣%">${effPct > 0 ? `-${effPct}%` : '改折%'}</button>
+                         ${effPct > 0 ? `<s style="color:var(--text-3);font-size:12px;margin-left:2px;">${fmt(lineOrig)}</s>` : ''}`
                     }
                   </div>
                 </div>
@@ -1959,48 +2172,37 @@
                   <button onclick="changeQty(${idx}, 1)">＋</button>
                 </div>
               </div>
-              <div class="vip-controls">
+              <div style="display:flex;align-items:center;gap:8px;margin-top:8px;">
                 <button class="mini-chip ${item.isGift ? 'gift-active' : ''}" onclick="toggleGift(${idx})">🎁 ${item.isGift ? '已設為贈品' : '改為贈品'}</button>
-                ${!item.isGift ? `
-                  <input class="vip-input" style="width:74px;" type="number" min="0" max="100" value="${item.discountPct || ''}" placeholder="折%" onchange="setItemDisc(${idx}, Number(this.value)||0)" />
-                  <input class="vip-input" style="width:104px;" type="number" min="0" value="${item.customPrice !== null ? item.customPrice : ''}" placeholder="自訂實價$" onchange="setCustomPrice(${idx}, this.value)" />
-                ` : ''}
               </div>
             </div>
           `;
         };
 
         box.innerHTML = `
-          ${paidItems.length ? `<div class="bag-sec-label"><span>🛍️ 已選購產品（${paidItems.reduce((s,x)=>s+x.item.qty,0)} 件）</span><span>VIP 尊享方案</span></div>` + paidItems.map(renderRow).join("") : ''}
+          ${paidItems.length ? `<div class="bag-sec-label"><span>🛍️ 已選購產品（${paidItems.reduce((s,x)=>s+x.item.qty,0)} 件）</span><span style="font-size:11px;color:var(--gold);">💡 撳價錢／折%即改</span></div>` + paidItems.map(renderRow).join("") : ''}
           ${giftItems.length ? `<div class="bag-sec-label" style="margin-top:14px;color:var(--green);"><span>🎁 專屬免費贈品（${giftItems.reduce((s,x)=>s+x.item.qty,0)} 件）</span><span>MOP 0</span></div>` + giftItems.map(renderRow).join("") : ''}
         `;
       }
 
       const c = calcBag();
       document.getElementById("bagSummary").innerHTML = `
-        ${c.saved > 0 ? `<div class="save-pill">✨ 方案即時慳咗 ${fmt(c.saved)}（${c.savedPct}% OFF）</div>` : ''}
+        ${c.saved > 0
+          ? `<div class="save-pill" style="font-size:14px;padding:10px 14px;">✨ 本次方案合共為您節省 ${fmt(c.saved)}（${c.savedPct}% OFF）</div>`
+          : `<div style="font-size:12px;color:var(--text-3);margin-bottom:6px;">💡 點擊任何單品價錢、折% 或下方總價即可即時改價</div>`
+        }
         <div class="summary-row"><span>買 ${c.paidCount} 件 ＋ 送 ${c.giftCount} 件（贈品值 ${fmt(c.giftValue)}）</span><span>原價 ${fmt(c.originalTotal)}</span></div>
-        ${vipMode ? `
-          <div class="summary-row" style="align-items:center;margin-top:6px;">
-            <span>全單額外折 (%)</span>
-            <input class="vip-input" style="width:74px;" type="number" min="0" max="90" value="${orderDiscountPct || ''}" placeholder="0%" onchange="orderDiscountPct=Number(this.value)||0;renderBag()" />
+        <div class="summary-row" style="align-items:center;margin-top:6px;">
+          <span>全單折扣 / 抵扣</span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button class="pct-edit-btn" onclick="promptEditOrderPct()">${orderDiscountPct > 0 ? `全單 -${orderDiscountPct}%` : '全單改折%'}</button>
+            <button class="mini-chip ${tradeInCredit===1580 ? 'gift-active' : ''}" onclick="setTradeIn(tradeInCredit===1580?0:1580, '扣返已購 Peeling')">扣 Peeling $1,580</button>
           </div>
-          <div class="tradein-box">
-            <div class="tradein-head">
-              <span>⚡ Open Wallet 補差價抵扣（例：已買 Peeling）</span>
-              ${tradeInCredit > 0 ? `<button class="mini-chip" onclick="setTradeIn(0)">清除</button>` : ''}
-            </div>
-            <div class="tradein-chips">
-              <button class="mini-chip ${tradeInCredit===1580 ? 'gift-active' : ''}" onclick="setTradeIn(1580, '扣返已購 Peeling')">扣 Peeling $1,580</button>
-              <button class="mini-chip ${tradeInCredit===1000 ? 'gift-active' : ''}" onclick="setTradeIn(1000, '扣返已付金額')">-$1,000</button>
-              <input class="vip-input" style="width:96px;" type="number" min="0" value="${tradeInCredit || ''}" placeholder="自訂扣$" onchange="setTradeIn(Number(this.value)||0, '扣返已購金額')" />
-            </div>
-          </div>
-        ` : ''}
+        </div>
         ${tradeInCredit > 0 ? `<div class="summary-row" style="color:var(--gold);font-weight:700;"><span>${tradeInLabel}</span><span>− ${fmt(tradeInCredit)}</span></div>` : ''}
-        <div class="summary-total">
+        <div class="summary-total" style="align-items:center;">
           <span>${tradeInCredit > 0 ? '🔥 今日只需補差價' : 'VIP 今日實付'}</span>
-          <span>${fmt(c.finalTotal)}</span>
+          <button class="price-edit-btn" style="font-size:20px;padding:4px 12px;" onclick="promptEditOrderTotal()" title="點擊直接改全單總價">${fmt(c.finalTotal)} ✎</button>
         </div>
       `;
     }
@@ -2008,17 +2210,20 @@
     function changeQty(idx, d) {
       bag[idx].qty += d;
       if (bag[idx].qty <= 0) bag.splice(idx, 1);
+      customOrderTotal = null;
       renderBag();
     }
-    function toggleGift(idx) { bag[idx].isGift = !bag[idx].isGift; renderBag(); }
+    function toggleGift(idx) { bag[idx].isGift = !bag[idx].isGift; customOrderTotal = null; renderBag(); }
     function setItemDisc(idx, pct) {
       bag[idx].customPrice = null;
       bag[idx].discountPct = Math.max(0, Math.min(100, pct));
+      customOrderTotal = null;
       renderBag();
     }
     function setCustomPrice(idx, val) {
       bag[idx].customPrice = val === "" ? null : Math.max(0, Number(val) || 0);
       bag[idx].discountPct = 0;
+      customOrderTotal = null;
       renderBag();
     }
     function setTradeIn(amt, label) {
@@ -2046,6 +2251,7 @@
       bag = [];
       vipMode = false;
       orderDiscountPct = 0;
+      customOrderTotal = null;
       tradeInCredit = 0;
       tradeInLabel = "同日專櫃升級抵扣";
       renderBag();
@@ -2061,12 +2267,41 @@
     const GUIDE_MAP = {
       "ds-max-alpha": { type: "pdf", src: "./assets/guides/儀器用法_Dualsonic_Maximum_Alpha.pdf", title: "DUALSONIC Maximum Alpha 儀器用法卡" },
       "ds-pro-alpha": { type: "pdf", src: "./assets/guides/儀器用法_Dualsonic_Professional.pdf", title: "DUALSONIC Professional 儀器用法卡" },
+      "ds-pro": { type: "pdf", src: "./assets/guides/儀器用法_Dualsonic_Professional.pdf", title: "DUALSONIC Professional 儀器用法卡" },
       "ds-max-white": { type: "pdf", src: "./assets/guides/儀器用法_Dualsonic_Maximum.pdf", title: "DUALSONIC Maximum 儀器用法卡" },
-      "avinichi-peel": { type: "img", src: "./assets/guides/用法卡_简体_avinichi_Noni_Polishing_Peel.png", title: "AVINICHI Noni Polishing Peel 產品用法卡" },
-      "avinichi-morning": { type: "img", src: "./assets/guides/用法卡_简体_avinichi_Noni_Morning_Glow.png", title: "AVINICHI Noni Morning Glow 產品用法卡" },
-      "avinichi-night": { type: "img", src: "./assets/guides/用法卡_简体_avinichi_Noni_Night_Repair_Cream.png", title: "AVINICHI Noni Night Repair Cream 產品用法卡" },
-      "avinichi-filler": { type: "img", src: "./assets/guides/用法卡_简体_avinichi_Wrinkle_Surface_Smoothing_Filler.png", title: "AVINICHI Wrinkle Filler 產品用法卡" },
-      "elesq-lc-cream": { type: "img", src: "./assets/guides/用法卡_简体_dualsonic_ELESQ_Lifting_Control_Cream.png", title: "ELESQ Lifting Control Cream 產品用法卡" }
+      "ds-firming-gel": { type: "img", src: "./assets/guides/用法卡_简体_dualsonic_Firming_Collagen_Gel.png", title: "Firming Collagen Gel 用法卡" },
+      "avinichi-peel": { type: "img", src: "./assets/guides/用法卡_简体_avinichi_Noni_Polishing_Peel.png", title: "AVINICHI Noni Polishing Peel 用法卡" },
+      "avinichi-toner": { type: "img", src: "./assets/guides/用法卡_简体_avinichi_Noni_Pore_Purifying_Toner.png", title: "AVINICHI Noni Toner 用法卡" },
+      "avinichi-morning": { type: "img", src: "./assets/guides/用法卡_简体_avinichi_Noni_Morning_Glow.png", title: "AVINICHI Noni Morning Glow 日霜用法卡" },
+      "avinichi-night": { type: "img", src: "./assets/guides/用法卡_简体_avinichi_Noni_Night_Repair_Cream.png", title: "AVINICHI Noni Night Repair 晚霜用法卡" },
+      "avinichi-filler": { type: "img", src: "./assets/guides/用法卡_简体_avinichi_Wrinkle_Surface_Smoothing_Filler.png", title: "AVINICHI Wrinkle Filler 用法卡" },
+      "napara-peel": { type: "img", src: "./assets/guides/用法卡_简体_napara_Micro_Resurfacing_Facial_Peel.png", title: "NAPARA Facial Peel 用法卡" },
+      "napara-am": { type: "img", src: "./assets/guides/用法卡_简体_napara_Antioxidant_AM_Infusion.png", title: "NAPARA AM Infusion 日霜用法卡" },
+      "napara-night": { type: "img", src: "./assets/guides/用法卡_简体_napara_Vitamin_C_Night_Cream.png", title: "NAPARA Night Cream 晚霜用法卡" },
+      "napara-vc": { type: "img", src: "./assets/guides/用法卡_简体_napara_Active_Glow_Vitamin_C_Serum.png", title: "NAPARA VC Serum 用法卡" },
+      "elesq-ab-cream": { type: "img", src: "./assets/guides/用法卡_简体_dualsonic_ELESQ_Aqua_Balancing_Cream.png", title: "ELESQ Aqua Balancing Cream 用法卡" },
+      "elesq-ab-eye": { type: "img", src: "./assets/guides/用法卡_简体_dualsonic_ELESQ_Aqua_Balancing_Eye_Serum.png", title: "ELESQ Aqua Balancing Eye Serum 用法卡" },
+      "elesq-ab-toner": { type: "img", src: "./assets/guides/用法卡_简体_dualsonic_ELESQ_Aqua_Balancing_Toner.png", title: "ELESQ Aqua Balancing Toner 用法卡" },
+      "elesq-lc-cream": { type: "img", src: "./assets/guides/用法卡_简体_dualsonic_ELESQ_Lifting_Control_Cream.png", title: "ELESQ Lifting Control Cream 用法卡" },
+      "elesq-lc-eye": { type: "img", src: "./assets/guides/用法卡_简体_dualsonic_ELESQ_Lifting_Control_Eye_Cream.png", title: "ELESQ Lifting Control Eye Cream 用法卡" },
+      "elesq-lc-toner": { type: "img", src: "./assets/guides/用法卡_简体_dualsonic_ELESQ_Lifting_Control_Toner.png", title: "ELESQ Lifting Control Toner 用法卡" },
+      "doena-ampoule": { type: "img", src: "./assets/guides/用法卡_简体_dualsonic_Do_ena_Lifting_Collagen_Ampoule.png", title: "DO-ENA Collagen Ampoule 用法卡" },
+      "doena-toner": { type: "img", src: "./assets/guides/用法卡_简体_dualsonic_Do_ena_Lifting_Collagen_Toner.png", title: "DO-ENA Collagen Toner 用法卡" },
+      "doena-cream": { type: "img", src: "./assets/guides/用法卡_简体_dualsonic_Do_ena_Lifting_Collagen_Cream.png", title: "DO-ENA Collagen Cream 用法卡" },
+      "lio-wp-day": { type: "img", src: "./assets/guides/用法卡_简体_lionesse_White_Pearl_Day_Moisturizer.png", title: "LIONESSE 白珍珠日霜用法卡" },
+      "lio-wp-night": { type: "img", src: "./assets/guides/用法卡_简体_lionesse_White_Pearl_Night_Cream.png", title: "LIONESSE 白珍珠晚霜用法卡" },
+      "lio-wp-vc": { type: "img", src: "./assets/guides/用法卡_简体_lionesse_White_Pearl_Vitamin_C_Serum.png", title: "LIONESSE 維C精華用法卡" },
+      "lio-wp-cleanser": { type: "img", src: "./assets/guides/用法卡_简体_lionesse_White_Pearl_Facial_Cleanser.png", title: "LIONESSE 潔面乳用法卡" },
+      "lio-amber-serum": { type: "img", src: "./assets/guides/用法卡_简体_lionesse_Amber_Eye_Serum.png", title: "LIONESSE 琥珀眼精華用法卡" },
+      "lio-amber-cream": { type: "img", src: "./assets/guides/用法卡_简体_lionesse_Amber_Dark_Circle_Eye_Cream.png", title: "LIONESSE 琥珀眼霜用法卡" },
+      "lio-opal-serum": { type: "img", src: "./assets/guides/用法卡_简体_lionesse_Opal_Sheer_Collagen_Serum.png", title: "LIONESSE 膠原精華用法卡" },
+      "lio-opal-mask": { type: "img", src: "./assets/guides/用法卡_简体_lionesse_Opal_Sheer_Melting_Mask.png", title: "LIONESSE 溶融面膜用法卡" },
+      "cel-night": { type: "img", src: "./assets/guides/用法卡_简体_celestolite_Estrella_Night_Cream.png", title: "CELESTOLITE 晚霜用法卡" },
+      "cel-vc": { type: "img", src: "./assets/guides/用法卡_简体_celestolite_Estrella_Renewing_Vitamin_C_Serum.png", title: "CELESTOLITE 維C精華用法卡" },
+      "cel-nova": { type: "img", src: "./assets/guides/用法卡_简体_celestolite_Nova_Bright_Glow_C_Serum.png", title: "CELESTOLITE Nova 精華用法卡" },
+      "cel-luna-touch": { type: "img", src: "./assets/guides/用法卡_简体_celestolite_Luna_Luminous_Touch.png", title: "CELESTOLITE Luna Touch 用法卡" },
+      "cel-luna-lava": { type: "img", src: "./assets/guides/用法卡_简体_celestolite_Luna_Lava_Mask.png", title: "CELESTOLITE Lava Mask 用法卡" },
+      "cel-jade": { type: "img", src: "./assets/guides/用法卡_简体_celestolite_Jade_Spectra_Bead_Cream.png", title: "CELESTOLITE Jade Cream 用法卡" }
     };
 
     function openUsageGuide() {
@@ -2111,7 +2346,7 @@
       document.getElementById("quoteContent").innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
           <div>
-            <div class="detail-brand">APEX MACAU · VIP PRIVATE OFFER</div>
+            <div class="detail-brand">SHOPPER · VIP PRIVATE OFFER</div>
             <h2 style="margin:4px 0 0;font-size:24px;">尊貴貴賓專屬禮遇方案</h2>
           </div>
           <button class="btn" onclick="closeModal('quoteModal')">返回修改</button>
