@@ -2949,9 +2949,174 @@
       border-color: var(--dark);
     }
 
+
+    /* === SHOPPER v13 · LUXURY HOLIDAY EDITION & LARGE BRAND MEDALLIONS === */
+    #holidaySnowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 88;
+      opacity: 1;
+      transition: opacity 0.45s ease;
+    }
+    #holidaySnowCanvas.off {
+      opacity: 0;
+    }
+    .holiday-crest-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(181, 142, 82, 0.16), rgba(31, 68, 52, 0.12));
+      border: 1px solid rgba(181, 142, 82, 0.38);
+      color: #7D5E2D;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-left: 8px;
+    }
+    .btn-snow-toggle.active {
+      background: linear-gradient(135deg, #162820 0%, #243D32 100%);
+      color: #F3DFB9;
+      border-color: rgba(212, 174, 106, 0.55);
+    }
+    .story-cat-wrap {
+      position: sticky;
+      top: 68px;
+      z-index: 36;
+      background:
+        linear-gradient(180deg, rgba(249, 246, 239, 0.90) 0%, rgba(246, 244, 237, 0.95) 100%),
+        url("./assets/holiday/holiday-boutique-banner.webp") center top / cover no-repeat !important;
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border-bottom: 1px solid rgba(181, 142, 82, 0.24) !important;
+      padding: 14px 24px 14px !important;
+      margin-top: 8px !important;
+      box-shadow: 0 8px 26px rgba(24, 24, 27, 0.04);
+    }
+    .story-cat-list {
+      max-width: 1200px !important;
+      gap: 22px !important;
+      justify-content: center;
+    }
+    .story-cat-item {
+      gap: 8px !important;
+    }
+    .story-ring {
+      width: 96px !important;
+      height: 96px !important;
+      padding: 3px !important;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(181, 142, 82, 0.42), rgba(24, 24, 27, 0.16)) !important;
+      box-shadow: 0 6px 18px rgba(24, 24, 27, 0.06);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease !important;
+    }
+    .story-cat-item:hover .story-ring {
+      transform: translateY(-2px) scale(1.03);
+    }
+    .story-cat-item.active .story-ring {
+      background: linear-gradient(135deg, #162820 0%, #C8A25A 52%, #8F6B34 100%) !important;
+      transform: scale(1.07) !important;
+      box-shadow: 0 10px 26px rgba(154, 123, 79, 0.32) !important;
+    }
+    .story-ring-inner {
+      padding: 5px !important;
+      background: #FFFFFF !important;
+    }
+    .story-ring-inner img {
+      width: 92% !important;
+      height: 92% !important;
+      object-fit: contain !important;
+    }
+    .story-label {
+      font-size: 13.5px !important;
+      font-weight: 700 !important;
+      color: #18181B !important;
+      letter-spacing: 0.03em !important;
+    }
+    .story-cat-item.active .story-label {
+      color: #7D5E2D !important;
+    }
+    @media (max-width: 959px) {
+      .story-ring {
+        width: 78px !important;
+        height: 78px !important;
+      }
+      .story-label {
+        font-size: 12px !important;
+      }
+    }
+    .arc-dock-clickable {
+      cursor: pointer;
+      transition: opacity 0.18s ease;
+    }
+    .arc-dock-clickable:hover {
+      opacity: 0.82;
+    }
+    .detail-sibling-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .zoom-pill-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 6;
+      background: rgba(24, 24, 27, 0.72);
+      backdrop-filter: blur(10px);
+      color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #zoomLightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      background: rgba(9, 9, 12, 0.94);
+      backdrop-filter: blur(16px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    #zoomLightbox.open {
+      display: flex;
+    }
+    #zoomLightbox img {
+      max-width: 94vw;
+      max-height: 88vh;
+      object-fit: contain;
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    }
+    #zoomLightboxClose {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      background: rgba(255,255,255,0.14);
+      color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
   </style>
 </head>
 <body>
+
+  <!-- Silky 60fps Luxury Holiday Falling Snow Overlay -->
+  <canvas id="holidaySnowCanvas" aria-hidden="true"></canvas>
 
   <!-- Top Bar (Long-press Logo 2.5s for Hidden Admin Studio) -->
   <header class="topbar">
@@ -2959,6 +3124,7 @@
       <img src="./assets/logos/shopper-logo-tight.png" alt="SHOPPER" class="brand-logo-v10" />
       <div class="brand-divider"></div>
       <div class="brand-sub">MACAU BOUTIQUE</div>
+      <span class="holiday-crest-pill" id="holidayCrestPill">🎄 聖誕禮遇季</span>
     </div>
 
     <div class="top-actions">
@@ -2966,6 +3132,7 @@
         <button class="lang-btn active" id="langTcBtn" onclick="setLang('tc')">繁</button>
         <button class="lang-btn" id="langScBtn" onclick="setLang('sc')">简</button>
       </div>
+      <button class="btn btn-snow-toggle active" id="topSnowBtn" onclick="toggleHolidaySnow()" title="切換聖誕飄雪氣氛">❄️ 飄雪</button>
       <button class="btn btn-standby-quiet" id="topStandbyBtn" onclick="enterStandbyShowcase(true)" title="即時進入專櫃廣告待機櫥窗">📺 待機</button>
       <button class="btn" id="topBrandBtn" onclick="openBrandScale()">🏛️ 品牌實力</button>
       <button class="btn" id="topResetBtn" onclick="resetForNextClient()" title="清空上一位客人紀錄">✨ 新客重置</button>
@@ -2975,24 +3142,25 @@
     </div>
   </header>
 
-  <!-- Mounted 16:9 Flagship Boutique TV Commercial Banner (Featured View Top) -->
+  <!-- Mounted 16:9 Flagship Boutique Holiday TV Commercial Banner (Featured View Top) -->
   <div class="hero-tv-wrap" id="heroTvWrap">
     <div class="hero-tv-frame" onclick="openDetail('ds-max-alpha')">
-      <video class="hero-tv-video" id="heroTvVideo" muted loop playsinline autoplay preload="metadata" poster="./assets/clean/ds-maximum-alpha.png">
-        <source src="./assets/video/dualsonic-brand-film.mp4" type="video/mp4" />
+      <video class="hero-tv-video" id="heroTvVideo" muted loop playsinline autoplay preload="metadata" poster="./assets/holiday/holiday-dualsonic-hero.webp">
+        <source src="./assets/video/dualsonic-holiday-film.mp4" type="video/mp4" />
       </video>
       <div class="hero-tv-scrim"></div>
-      <div class="hero-tv-badge-right">DUALSONIC · MACAU FLAGSHIP</div>
+      <div class="hero-tv-badge-right" id="tvRightBadge">🎄 HOLIDAY EDITION · MACAU FLAGSHIP</div>
       <div class="hero-tv-content">
         <div>
-          <div class="hero-tv-kicker" id="tvKicker"><span class="arc-live-dot"></span>KOREA PATENTED BEAUTY TECH</div>
-          <h1 class="hero-tv-headline" id="tvHeadline">10 分鐘・重塑立體輪廓線</h1>
-          <p class="hero-tv-sub" id="tvSub">韓國專利雙層超聲波 7 合 1 旗艦儀器 · 無限發數免換機頭 · 專櫃免費體驗</p>
+          <div class="hero-tv-kicker" id="tvKicker"><span class="arc-live-dot"></span>HOLIDAY EDITION · 澳門聖誕璀璨禮遇季</div>
+          <h1 class="hero-tv-headline" id="tvHeadline">聖誕璀璨獻禮・重塑立體輪廓</h1>
+          <p class="hero-tv-sub" id="tvSub">韓國專利雙層超聲波 7 合 1 旗艦儀器 · 聖誕專櫃尊享禮盒 · 現場免費體驗</p>
         </div>
         <div class="hero-tv-foot">
-          <button class="hero-tv-cta" id="tvCtaBtn" onclick="event.stopPropagation(); openDetail('ds-max-alpha')">探索皇牌儀器 →</button>
+          <button class="hero-tv-cta" id="tvCtaBtn" onclick="event.stopPropagation(); openDetail('ds-max-alpha')">探索聖誕皇牌 →</button>
           <div class="tv-chapter-bars" id="tvChapterBars">
             <div class="tv-chapter-bar active"></div>
+            <div class="tv-chapter-bar"></div>
             <div class="tv-chapter-bar"></div>
             <div class="tv-chapter-bar"></div>
           </div>
@@ -3011,17 +3179,7 @@
     <div class="brand-bar" id="brandBar"></div>
   </div>
 
-  <!-- Floating Promotion Ribbon (Pauses on Touch) -->
-  <div class="promo-marquee-wrap" id="promoMarqueeWrap">
-    <div class="promo-marquee-track">
-      <button class="promo-ribbon-pill" onclick="applyUpsellPeelingPromo()"><span class="tag">✨ 限時專櫃禮遇</span> 煥采修護全效套裝 · 同日升級尊享抵扣</button>
-      <button class="promo-ribbon-pill" onclick="applyVipDevicePromo()"><span class="tag">💎 澳門限定</span> DUALSONIC 旗艦拉提儀 · 尊享 ELESQ 修護禮遇</button>
-      <button class="promo-ribbon-pill" onclick="openBrandScale()"><span class="tag">🏛️ 港澳直營</span> 香港及澳門多間旗艦專櫃 · 原廠正貨保養</button>
-      <button class="promo-ribbon-pill" onclick="applyUpsellPeelingPromo()"><span class="tag">✨ 限時專櫃禮遇</span> 煥采修護全效套裝 · 同日升級尊享抵扣</button>
-      <button class="promo-ribbon-pill" onclick="applyVipDevicePromo()"><span class="tag">💎 澳門限定</span> DUALSONIC 旗艦拉提儀 · 尊享 ELESQ 修護禮遇</button>
-      <button class="promo-ribbon-pill" onclick="openBrandScale()"><span class="tag">🏛️ 港澳直營</span> 香港及澳門多間旗艦專櫃 · 原廠正貨保養</button>
-    </div>
-  </div>
+
 
   <!-- Main Content -->
   <main class="container">
@@ -3057,21 +3215,22 @@
         <div class="arc-viewport" id="arcViewport"></div>
 
         <div class="arc-dock" id="arcDock">
-          <div class="arc-dock-meta">
-            <span id="arcDockBrand">DUALSONIC</span>
-            <span class="dot"></span>
-            <span class="demo-cnt" id="arcDockDemos">📷 2 張實測圖</span>
+          <div class="arc-dock-clickable" onclick="if(arcFilteredList[arcIndex]) openDetail(arcFilteredList[arcIndex].id)" title="輕觸直接進入產品圖庫">
+            <div class="arc-dock-meta">
+              <span id="arcDockBrand">DUALSONIC</span>
+              <span class="dot"></span>
+              <span class="demo-cnt" id="arcDockDemos">📷 2 張專櫃圖解</span>
+            </div>
+            <h2 class="arc-dock-name" id="arcDockName">—</h2>
+            <p class="arc-dock-desc" id="arcDockDesc">—</p>
           </div>
-          <h2 class="arc-dock-name" id="arcDockName">—</h2>
-          <p class="arc-dock-desc" id="arcDockDesc">—</p>
           <div class="arc-dock-actions">
-            <button class="btn-primary-add" id="arcDockAddBtn">＋ 加入成交單</button>
-            <button class="btn-outline-detail" id="arcDockDetailBtn">睇詳情 / Demo 圖 →</button>
+            <button class="btn-primary-add" id="arcDockAddBtn">＋ 加入尊享禮遇袋</button>
           </div>
           <div class="arc-counter-bar">
             <span id="arcCounterText">01 / 43</span>
             <span>·</span>
-            <span>左右滑動或點擊兩側產品切換</span>
+            <span id="arcSwipeHintText">左右滑動探索 · 直接輕觸產品進入詳細圖解</span>
           </div>
         </div>
       </div>
@@ -3110,9 +3269,15 @@
 
     <!-- Product Detail View -->
     <section id="detailView" class="detail-view">
-      <div class="back-bar">
-        <button class="btn" onclick="showCatalog()">← 返回陳列館</button>
-        <span style="font-size:13px;color:var(--text-2);font-weight:600;">👆 左右滑動瀏覽產品實測與前後對比</span>
+      <div class="back-bar" style="justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button class="btn" id="detailBackBtn" onclick="showCatalog()">← 返回陳列館</button>
+          <div class="detail-sibling-nav">
+            <button class="btn btn-soft" id="prevProductBtn" style="padding:7px 13px;font-size:12.5px;" onclick="stepSiblingProduct(-1)">‹ 上一款</button>
+            <button class="btn btn-soft" id="nextProductBtn" style="padding:7px 13px;font-size:12.5px;" onclick="stepSiblingProduct(1)">下一款 ›</button>
+          </div>
+        </div>
+        <span id="detailSwipeHint" style="font-size:13px;color:var(--text-2);font-weight:600;">👆 左右滑動瀏覽專櫃圖解 · 輕觸圖片可全屏放大</span>
       </div>
 
       <div class="detail-layout">
@@ -3160,7 +3325,7 @@
       <div class="drawer-head">
         <div style="display:flex;align-items:center;gap:12px;">
           <button class="btn" onclick="closeBag()" style="padding:8px 16px;">← 繼續選購</button>
-          <h3 class="drawer-title">🛍️ 尊享禮遇成交清單</h3>
+          <h3 class="drawer-title">🛍️ 尊享禮遇清單</h3>
           <button class="vip-crest" id="vipToggleBtn" onclick="toggleVipMode()" title="VIP 顧問專屬模式"><span class="dot"></span>VIP</button>
         </div>
         <button class="btn btn-soft" onclick="resetForNextClient()" style="padding:8px 16px;font-size:13px;">✨ 新客重置</button>
@@ -3218,7 +3383,7 @@
   <div class="toast-pill" id="toastPill"></div>
 
   <!-- Floating Round Cart Shortcut (Bottom-Right) -->
-  <button class="fab-cart" id="fabCartBtn" onclick="openBag()" title="前往結算成交台" aria-label="前往結算成交台">
+  <button class="fab-cart" id="fabCartBtn" onclick="openBag()" title="前往尊享禮遇袋" aria-label="前往尊享禮遇袋">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
       <path d="M6 8h12l1 12H5L6 8Z"/>
       <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
@@ -3316,10 +3481,16 @@
     </div>
   </div>
 
+  <!-- Fullscreen Zoom Lightbox for Before/After & Product Detail Slides -->
+  <div id="zoomLightbox" onclick="closeZoomLightbox()">
+    <button id="zoomLightboxClose" onclick="event.stopPropagation(); closeZoomLightbox()">✕ 關閉放大</button>
+    <img id="zoomLightboxImg" src="" alt="Zoom" onclick="event.stopPropagation()" />
+  </div>
+
   <!-- 30s Fullscreen Luxury Commercial Standby Showcase (ZERO PRICE · Street Stopping Hook) -->
   <div class="idle-showcase" id="idleShowcase" onclick="exitStandbyShowcase()" aria-hidden="true">
-    <video class="idle-bg-video" id="idleHeroVideo" muted loop playsinline preload="metadata" poster="./assets/clean/ds-maximum-alpha.png">
-      <source src="./assets/video/dualsonic-brand-film.mp4" type="video/mp4" />
+    <video class="idle-bg-video" id="idleHeroVideo" muted loop playsinline preload="metadata" poster="./assets/holiday/holiday-dualsonic-hero.webp">
+      <source src="./assets/video/dualsonic-holiday-film.mp4" type="video/mp4" />
     </video>
     <div class="idle-scrim"></div>
     <div class="idle-ui-layer">
@@ -3348,12 +3519,14 @@
       <div class="idle-bottom-bar">
         <div class="idle-progress-wrap">
           <div class="idle-progress-labels" id="idleProgressLabels">
-            <span class="active">01 輪廓提拉</span>
-            <span>02 專利 7 合 1</span>
-            <span>03 無限發數與認證</span>
+            <span class="active">01 聖誕獻禮</span>
+            <span>02 輪廓提拉</span>
+            <span>03 專利 7 合 1</span>
+            <span>04 無限發數認證</span>
           </div>
-          <div class="tv-chapter-bars" id="idleChapterBars" style="width:280px;">
+          <div class="tv-chapter-bars" id="idleChapterBars" style="width:340px;">
             <div class="tv-chapter-bar active"></div>
+            <div class="tv-chapter-bar"></div>
             <div class="tv-chapter-bar"></div>
             <div class="tv-chapter-bar"></div>
           </div>
@@ -3400,14 +3573,14 @@
         highlights: ["雙重深度精準聚焦：3.0mm＋4.5mm 同步輸出", "專屬眼周機頭：針對眼袋、眼尾下垂與魚尾紋", "每兩星期做一次，高效抗老神器"],
         slides: [
           { type: "image", src: "./assets/clean/ds-professional-alpha.png", label: "01 產品主圖" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/01.jpg", label: "02 iPad Demo · 01" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/02.jpg", label: "03 iPad Demo · 02" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/03.jpg", label: "04 iPad Demo · 03" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/04.jpg", label: "05 iPad Demo · 04" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/05.jpg", label: "06 iPad Demo · 05" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/06.jpg", label: "07 iPad Demo · 06" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/07.jpg", label: "08 iPad Demo · 07" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/08.jpg", label: "09 iPad Demo · 08" }
+          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/01.jpg", label: "02 專櫃圖解 · 01" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/02.jpg", label: "03 專櫃圖解 · 02" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/03.jpg", label: "04 專櫃圖解 · 03" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/04.jpg", label: "05 專櫃圖解 · 04" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/05.jpg", label: "06 專櫃圖解 · 05" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/06.jpg", label: "07 專櫃圖解 · 06" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/07.jpg", label: "08 專櫃圖解 · 07" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/08.jpg", label: "09 專櫃圖解 · 08" }
         ]
       },
       {
@@ -3417,14 +3590,14 @@
         highlights: ["雙層超聲波直達 3.0mm 與 4.5mm 筋膜層", "配備面部與眼部專屬探頭", "高性價比專業 HIFU 之選"],
         slides: [
           { type: "image", src: "./assets/clean/ds-professional.png", label: "01 產品主圖" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/01.jpg", label: "02 iPad Demo · 01" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/02.jpg", label: "03 iPad Demo · 02" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/03.jpg", label: "04 iPad Demo · 03" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/04.jpg", label: "05 iPad Demo · 04" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/05.jpg", label: "06 iPad Demo · 05" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/06.jpg", label: "07 iPad Demo · 06" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/07.jpg", label: "08 iPad Demo · 07" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/08.jpg", label: "09 iPad Demo · 08" }
+          { type: "image", src: "./assets/ipad-demo/devices/pro/01.jpg", label: "02 專櫃圖解 · 01" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro/02.jpg", label: "03 專櫃圖解 · 02" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro/03.jpg", label: "04 專櫃圖解 · 03" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro/04.jpg", label: "05 專櫃圖解 · 04" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro/05.jpg", label: "06 專櫃圖解 · 05" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro/06.jpg", label: "07 專櫃圖解 · 06" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro/07.jpg", label: "08 專櫃圖解 · 07" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro/08.jpg", label: "09 專櫃圖解 · 08" }
         ]
       },
       {
@@ -3441,13 +3614,13 @@
         highlights: ["溫熱舒適零痛感，初次接觸美容儀最易接受", "配搭 DO-ENA 或專用凝膠，5 分鐘即見水光飽滿"],
         slides: [
           { type: "image", src: "./assets/clean/ds-alto.png", label: "01 產品主圖" },
-          { type: "image", src: "./assets/ipad-demo/devices/alto/01.jpg", label: "02 iPad Demo · 01" },
-          { type: "image", src: "./assets/ipad-demo/devices/alto/02.jpg", label: "03 iPad Demo · 02" },
-          { type: "image", src: "./assets/ipad-demo/devices/alto/03.jpg", label: "04 iPad Demo · 03" },
-          { type: "image", src: "./assets/ipad-demo/devices/alto/04.jpg", label: "05 iPad Demo · 04" },
-          { type: "image", src: "./assets/ipad-demo/devices/alto/05.jpg", label: "06 iPad Demo · 05" },
-          { type: "image", src: "./assets/ipad-demo/devices/alto/06.jpg", label: "07 iPad Demo · 06" },
-          { type: "image", src: "./assets/ipad-demo/devices/alto/07.jpg", label: "08 iPad Demo · 07" }
+          { type: "image", src: "./assets/ipad-demo/devices/alto/01.jpg", label: "02 專櫃圖解 · 01" },
+          { type: "image", src: "./assets/ipad-demo/devices/alto/02.jpg", label: "03 專櫃圖解 · 02" },
+          { type: "image", src: "./assets/ipad-demo/devices/alto/03.jpg", label: "04 專櫃圖解 · 03" },
+          { type: "image", src: "./assets/ipad-demo/devices/alto/04.jpg", label: "05 專櫃圖解 · 04" },
+          { type: "image", src: "./assets/ipad-demo/devices/alto/05.jpg", label: "06 專櫃圖解 · 05" },
+          { type: "image", src: "./assets/ipad-demo/devices/alto/06.jpg", label: "07 專櫃圖解 · 06" },
+          { type: "image", src: "./assets/ipad-demo/devices/alto/07.jpg", label: "08 專櫃圖解 · 07" }
         ]
       },
       {
@@ -3467,18 +3640,18 @@
 
       // === AVINICHI 全線 ===
       {
-        id: "avinichi-peel", brand: "AVINICHI", tag: "Open Wallet 王牌",
+        id: "avinichi-peel", brand: "AVINICHI", tag: "專櫃人氣經典",
         name: "AVINICHI Noni Polishing Peel 去角質", price: 1580, officialUsd: 210,
         desc: "諾麗果溫和去角質，專櫃 30 秒現場實測即見柔滑亮澤，打開後續精華吸收通道。",
-        highlights: ["一星期一次，溫和帶走老廢角質與多餘油脂", "手背 Demo 觸感差異最明顯，破冰首選"],
+        highlights: ["一星期一次，溫和帶走老廢角質與多餘油脂", "溫和煥膚即見細滑透亮，打開後續精華吸收通道"],
         slides: [
           { type: "image", src: "./assets/clean/avinichi-noni-peel.png", label: "01 產品主圖" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/01.jpg", label: "02 iPad Demo · 01" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/02.jpg", label: "03 iPad Demo · 02" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/03.jpg", label: "04 iPad Demo · 03" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/04.jpg", label: "05 iPad Demo · 04" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/05.jpg", label: "06 iPad Demo · 05" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/06.jpg", label: "07 iPad Demo · 06" }
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/01.jpg", label: "02 專櫃圖解 · 01" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/02.jpg", label: "03 專櫃圖解 · 02" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/03.jpg", label: "04 專櫃圖解 · 03" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/04.jpg", label: "05 專櫃圖解 · 04" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/05.jpg", label: "06 專櫃圖解 · 05" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/06.jpg", label: "07 專櫃圖解 · 06" }
         ]
       },
       {
@@ -3495,12 +3668,12 @@
         highlights: ["日間長效鎖水防暗沉", "質地絲滑唔笠，配搭晚霜效果倍增"],
         slides: [
           { type: "image", src: "./assets/clean/avinichi-morning.png", label: "01 產品主圖" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/01.jpg", label: "02 iPad Demo · 01" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/02.jpg", label: "03 iPad Demo · 02" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/03.jpg", label: "04 iPad Demo · 03" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/04.jpg", label: "05 iPad Demo · 04" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/05.jpg", label: "06 iPad Demo · 05" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/06.jpg", label: "07 iPad Demo · 06" }
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/01.jpg", label: "02 專櫃圖解 · 01" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/02.jpg", label: "03 專櫃圖解 · 02" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/03.jpg", label: "04 專櫃圖解 · 03" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/04.jpg", label: "05 專櫃圖解 · 04" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/05.jpg", label: "06 專櫃圖解 · 05" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/06.jpg", label: "07 專櫃圖解 · 06" }
         ]
       },
       {
@@ -3510,19 +3683,19 @@
         highlights: ["深層修護乾燥細紋，強化肌膚屏障", "配搭日霜＋去角質組成皇牌三步曲"],
         slides: [
           { type: "image", src: "./assets/clean/avinichi-night.png", label: "01 產品主圖" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/01.jpg", label: "02 iPad Demo · 01" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/02.jpg", label: "03 iPad Demo · 02" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/03.jpg", label: "04 iPad Demo · 03" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/04.jpg", label: "05 iPad Demo · 04" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/05.jpg", label: "06 iPad Demo · 05" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/06.jpg", label: "07 iPad Demo · 06" }
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/01.jpg", label: "02 專櫃圖解 · 01" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/02.jpg", label: "03 專櫃圖解 · 02" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/03.jpg", label: "04 專櫃圖解 · 03" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/04.jpg", label: "05 專櫃圖解 · 04" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/05.jpg", label: "06 專櫃圖解 · 05" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/06.jpg", label: "07 專櫃圖解 · 06" }
         ]
       },
       {
-        id: "avinichi-filler", brand: "AVINICHI", tag: "澳門爆單王",
+        id: "avinichi-filler", brand: "AVINICHI", tag: "專櫃人氣皇牌",
         name: "AVINICHI 即時撫紋精華 (Filler)", price: 7880, officialUsd: 1050,
-        desc: "專櫃現場 60 秒即見撫平眼袋、淚溝同表情紋，客人照鏡即刻 WOW 嘅成交利器。",
-        highlights: ["60 秒即時視覺效果：半邊面 Demo 最震撼", "無須注射：重要場合前居家安全撫紋"],
+        desc: "專櫃現場 60 秒即時視覺撫平眼袋、淚溝與細紋，重現緊緻年輕明眸。",
+        highlights: ["60 秒即時視覺緊緻效果，專櫃現場親眼見證前後對比", "無須注射：重要場合前居家安全撫紋"],
         slides: [
           { type: "image", src: "./assets/clean/avinichi-filler.png", label: "01 產品主圖" },
           { type: "image", src: "./assets/ipad-demo/filler/简体/01_avinichi.jpg", label: "02 眼部輕盈撫紋" },
@@ -3544,12 +3717,12 @@
         highlights: ["潔淨乾爽皮膚打圈按摩，即刻呈現細緻透亮感", "高回購護膚入門單品"],
         slides: [
           { type: "image", src: "./assets/clean/napara-peel.png", label: "01 產品主圖" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/01.jpg", label: "02 iPad Demo · 01" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/02.jpg", label: "03 iPad Demo · 02" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/03.jpg", label: "04 iPad Demo · 03" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/04.jpg", label: "05 iPad Demo · 04" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/05.jpg", label: "06 iPad Demo · 05" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/06.jpg", label: "07 iPad Demo · 06" }
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/01.jpg", label: "02 專櫃圖解 · 01" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/02.jpg", label: "03 專櫃圖解 · 02" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/03.jpg", label: "04 專櫃圖解 · 03" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/04.jpg", label: "05 專櫃圖解 · 04" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/05.jpg", label: "06 專櫃圖解 · 05" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/06.jpg", label: "07 專櫃圖解 · 06" }
         ]
       },
       {
@@ -3559,12 +3732,12 @@
         highlights: ["輕盈易吸收，日間長效抗氧", "配搭 Napara 去角質與晚霜效果更完整"],
         slides: [
           { type: "image", src: "./assets/clean/napara-am.png", label: "01 產品主圖" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/01.jpg", label: "02 iPad Demo · 01" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/02.jpg", label: "03 iPad Demo · 02" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/03.jpg", label: "04 iPad Demo · 03" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/04.jpg", label: "05 iPad Demo · 04" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/05.jpg", label: "06 iPad Demo · 05" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/06.jpg", label: "07 iPad Demo · 06" }
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/01.jpg", label: "02 專櫃圖解 · 01" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/02.jpg", label: "03 專櫃圖解 · 02" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/03.jpg", label: "04 專櫃圖解 · 03" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/04.jpg", label: "05 專櫃圖解 · 04" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/05.jpg", label: "06 專櫃圖解 · 05" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/06.jpg", label: "07 專櫃圖解 · 06" }
         ]
       },
       {
@@ -3574,12 +3747,12 @@
         highlights: ["夜間均勻膚色、淡化疲態", "滋潤不厚重，一覺醒來透亮有神"],
         slides: [
           { type: "image", src: "./assets/clean/napara-night.png", label: "01 產品主圖" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/01.jpg", label: "02 iPad Demo · 01" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/02.jpg", label: "03 iPad Demo · 02" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/03.jpg", label: "04 iPad Demo · 03" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/04.jpg", label: "05 iPad Demo · 04" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/05.jpg", label: "06 iPad Demo · 05" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/06.jpg", label: "07 iPad Demo · 06" }
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/01.jpg", label: "02 專櫃圖解 · 01" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/02.jpg", label: "03 專櫃圖解 · 02" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/03.jpg", label: "04 專櫃圖解 · 03" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/04.jpg", label: "05 專櫃圖解 · 04" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/05.jpg", label: "06 專櫃圖解 · 05" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/06.jpg", label: "07 專櫃圖解 · 06" }
         ]
       },
       {
@@ -3589,12 +3762,12 @@
         highlights: ["快速滲透肌底，提亮均勻膚色", "配搭日夜霜使用效果更顯著"],
         slides: [
           { type: "image", src: "./assets/clean/napara-vc.png", label: "01 產品主圖" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/01.jpg", label: "02 iPad Demo · 01" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/02.jpg", label: "03 iPad Demo · 02" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/03.jpg", label: "04 iPad Demo · 03" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/04.jpg", label: "05 iPad Demo · 04" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/05.jpg", label: "06 iPad Demo · 05" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/06.jpg", label: "07 iPad Demo · 06" }
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/01.jpg", label: "02 專櫃圖解 · 01" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/02.jpg", label: "03 專櫃圖解 · 02" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/03.jpg", label: "04 專櫃圖解 · 03" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/04.jpg", label: "05 專櫃圖解 · 04" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/05.jpg", label: "06 專櫃圖解 · 05" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/06.jpg", label: "07 專櫃圖解 · 06" }
         ]
       },
 
@@ -3606,12 +3779,12 @@
         highlights: ["儀器後黃金吸收期必配：即時舒緩兼倍大光澤感", "質地輕盈絲滑，清爽唔笠"],
         slides: [
           { type: "image", src: "./assets/clean/elesq-ab-cream.png", label: "01 產品主圖" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/01.jpg", label: "02 iPad Demo · 01" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/02.jpg", label: "03 iPad Demo · 02" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/03.jpg", label: "04 iPad Demo · 03" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/04.jpg", label: "05 iPad Demo · 04" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/05.jpg", label: "06 iPad Demo · 05" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/06.jpg", label: "07 iPad Demo · 06" }
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/01.jpg", label: "02 專櫃圖解 · 01" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/02.jpg", label: "03 專櫃圖解 · 02" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/03.jpg", label: "04 專櫃圖解 · 03" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/04.jpg", label: "05 專櫃圖解 · 04" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/05.jpg", label: "06 專櫃圖解 · 05" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/06.jpg", label: "07 專櫃圖解 · 06" }
         ]
       },
       {
@@ -3621,12 +3794,12 @@
         highlights: ["專為眼周幼嫩肌膚設計，補水淡乾紋", "配搭儀器眼部模式效果更出眾"],
         slides: [
           { type: "image", src: "./assets/clean/elesq-ab-eye.png", label: "01 產品主圖" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/01.jpg", label: "02 iPad Demo · 01" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/02.jpg", label: "03 iPad Demo · 02" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/03.jpg", label: "04 iPad Demo · 03" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/04.jpg", label: "05 iPad Demo · 04" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/05.jpg", label: "06 iPad Demo · 05" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/06.jpg", label: "07 iPad Demo · 06" }
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/01.jpg", label: "02 專櫃圖解 · 01" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/02.jpg", label: "03 專櫃圖解 · 02" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/03.jpg", label: "04 專櫃圖解 · 03" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/04.jpg", label: "05 專櫃圖解 · 04" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/05.jpg", label: "06 專櫃圖解 · 05" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/06.jpg", label: "07 專櫃圖解 · 06" }
         ]
       },
       {
@@ -3636,12 +3809,12 @@
         highlights: ["即時解渴保濕，提升後續面霜吸收", "敏弱乾燥肌皆適用"],
         slides: [
           { type: "image", src: "./assets/clean/elesq-ab-toner.png", label: "01 產品主圖" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/01.jpg", label: "02 iPad Demo · 01" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/02.jpg", label: "03 iPad Demo · 02" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/03.jpg", label: "04 iPad Demo · 03" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/04.jpg", label: "05 iPad Demo · 04" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/05.jpg", label: "06 iPad Demo · 05" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/06.jpg", label: "07 iPad Demo · 06" }
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/01.jpg", label: "02 專櫃圖解 · 01" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/02.jpg", label: "03 專櫃圖解 · 02" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/03.jpg", label: "04 專櫃圖解 · 03" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/04.jpg", label: "05 專櫃圖解 · 04" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/05.jpg", label: "06 專櫃圖解 · 05" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/06.jpg", label: "07 專櫃圖解 · 06" }
         ]
       },
       {
@@ -3651,12 +3824,12 @@
         highlights: ["專攻緊緻彈性，延長儀器拉提效果", "豐潤細滑，熟齡肌最愛"],
         slides: [
           { type: "image", src: "./assets/clean/elesq-lc-cream.png", label: "01 產品主圖" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/01.jpg", label: "02 iPad Demo · 01" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/02.jpg", label: "03 iPad Demo · 02" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/03.jpg", label: "04 iPad Demo · 03" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/04.jpg", label: "05 iPad Demo · 04" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/05.jpg", label: "06 iPad Demo · 05" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/06.jpg", label: "07 iPad Demo · 06" }
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/01.jpg", label: "02 專櫃圖解 · 01" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/02.jpg", label: "03 專櫃圖解 · 02" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/03.jpg", label: "04 專櫃圖解 · 03" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/04.jpg", label: "05 專櫃圖解 · 04" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/05.jpg", label: "06 專櫃圖解 · 05" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/06.jpg", label: "07 專櫃圖解 · 06" }
         ]
       },
       {
@@ -3666,12 +3839,12 @@
         highlights: ["密集滋潤眼周，撫平乾紋細紋", "早晚輕點按壓，緊緻提亮"],
         slides: [
           { type: "image", src: "./assets/clean/elesq-lc-eye.png", label: "01 產品主圖" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/01.jpg", label: "02 iPad Demo · 01" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/02.jpg", label: "03 iPad Demo · 02" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/03.jpg", label: "04 iPad Demo · 03" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/04.jpg", label: "05 iPad Demo · 04" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/05.jpg", label: "06 iPad Demo · 05" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/06.jpg", label: "07 iPad Demo · 06" }
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/01.jpg", label: "02 專櫃圖解 · 01" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/02.jpg", label: "03 專櫃圖解 · 02" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/03.jpg", label: "04 專櫃圖解 · 03" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/04.jpg", label: "05 專櫃圖解 · 04" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/05.jpg", label: "06 專櫃圖解 · 05" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/06.jpg", label: "07 專櫃圖解 · 06" }
         ]
       },
       {
@@ -3681,12 +3854,12 @@
         highlights: ["保濕同時注入緊緻能量", "配搭 Lifting Control 面霜眼霜組成全套"],
         slides: [
           { type: "image", src: "./assets/clean/elesq-lc-toner.png", label: "01 產品主圖" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/01.jpg", label: "02 iPad Demo · 01" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/02.jpg", label: "03 iPad Demo · 02" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/03.jpg", label: "04 iPad Demo · 03" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/04.jpg", label: "05 iPad Demo · 04" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/05.jpg", label: "06 iPad Demo · 05" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/06.jpg", label: "07 iPad Demo · 06" }
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/01.jpg", label: "02 專櫃圖解 · 01" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/02.jpg", label: "03 專櫃圖解 · 02" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/03.jpg", label: "04 專櫃圖解 · 03" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/04.jpg", label: "05 專櫃圖解 · 04" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/05.jpg", label: "06 專櫃圖解 · 05" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/06.jpg", label: "07 專櫃圖解 · 06" }
         ]
       },
 
@@ -3695,7 +3868,7 @@
         id: "doena-ampoule", brand: "DO-ENA", tag: "高濃膠原安瓶",
         name: "DO-ENA Lifting Collagen Ampoule 膠原安瓶", price: 550, officialUsd: 80,
         desc: "高濃度活性膠原安瓶直達肌底，為乾燥缺水肌迅速注入光澤彈性。",
-        highlights: ["快速提亮暗沉膚色，手背 Demo 即見水潤差異", "配搭 Alto 美容儀導入吸收加倍"],
+        highlights: ["高濃膠原迅速滲透，一抹即見水潤透亮光澤", "配搭 Alto 美容儀導入吸收加倍"],
         slides: [{ type: "image", src: "./assets/clean/doena-ampoule.png", label: "01 產品主圖" }]
       },
       {
@@ -3709,7 +3882,7 @@
         id: "doena-cream", brand: "DO-ENA", tag: "膠原面霜",
         name: "DO-ENA Lifting Collagen Cream 膠原面霜", price: 630, officialUsd: 90,
         desc: "膠原緊緻修護面霜，長效鎖水彈潤，完成日常抗初老最後一步。",
-        highlights: ["鎖住安瓶養分，令肌膚持久飽滿", "高性價比加購或 VIP 贈品首選"],
+        highlights: ["鎖住安瓶養分，令肌膚持久飽滿", "深層鎖水修護，令肌膚持久飽滿彈潤"],
         slides: [{ type: "image", src: "./assets/clean/doena-cream.png", label: "01 產品主圖" }]
       },
 
@@ -3873,7 +4046,7 @@
         id: "macau-vip-set", brand: "精選套裝", tag: "VIP 皇牌組合",
         name: "DUALSONIC 旗艦拉提＋ELESQ 尊享套裝", price: 13388, officialUsd: 1980,
         desc: "DUALSONIC Maximum Alpha 配搭 ELESQ 爽膚水＋皇牌保濕面霜，買機送護膚一步到位。",
-        highlights: ["一機＋全套修護，解決客人「買完機唔知搽咩」嘅顧慮", "可於禮遇袋任改實價或設為贈品清晰展示"],
+        highlights: ["一機配齊專屬修護保養，居家拉提鎖水一步到位", "聖誕專櫃尊享旗艦拉提與深層修護完整禮盒"],
         slides: [{ type: "image", src: "./assets/clean/set-maxalpha-elesq.png", label: "01 純白專櫃套裝圖" }]
       }
     ];
@@ -3931,7 +4104,28 @@
       ["藝","艺"],["術","术"],["專","专"],["賣","卖"],["館","馆"],["陳","陈"],["列","列"],["左","左"],
       ["右","右"],["掃","扫"],["探","探"],["索","索"],["切","切"],["換","换"],["點","点"],["兩","两"],
       ["側","侧"],["廣","广"],["告","告"],["播","播"],["放","放"],["暫","暂"],["停","停"],["載","载"],
-      ["號","号"],["碼","码"],["新","新"],["增","增"],["刪","删"],["除","除"],["儲","储"],["存","存"]
+      ["號","号"],["碼","码"],["新","新"],["增","增"],["刪","删"],["除","除"],["儲","储"],["存","存"],
+      ["並","并"],["來","来"],["係","是"],["傳","传"],["勞","劳"],["區","区"],["參","参"],["啟","启"],
+      ["妝","妆"],["將","将"],["帶","带"],["廢","废"],["慮","虑"],["憶","忆"],["揀","选"],["構","构"],
+      ["決","决"],["淺","浅"],["滲","渗"],["濕","湿"],["瀏","浏"],["煥","焕"],["療","疗"],["礎","础"],
+      ["禦","御"],["稱","称"],["紀","纪"],["純","纯"],["絡","络"],["絲","丝"],["維","维"],["緣","缘"],
+      ["繃","绷"],["腫","肿"],["膩","腻"],["艦","舰"],["蘋","苹"],["見","见"],["視","视"],["親","亲"],
+      ["訂","订"],["詳","详"],["語","语"],["請","请"],["諾","诺"],["議","议"],["貨","货"],["貼","贴"],
+      ["資","资"],["車","车"],["輸","输"],["轉","转"],["達","达"],["適","适"],["邊","边"],["針","针"],
+      ["錢","钱"],["鍊","链"],["鍛","锻"],["鎮","镇"],["隨","随"],["鞏","巩"],["頁","页"],["頂","顶"],
+      ["顎","颚"],["類","类"],["餘","余"],["麗","丽"],["齊","齐"],["聖","圣"],["誕","诞"],["飄","飘"],
+      ["獻","献"],["畫","画"],["異","异"],["疊","叠"],["書","书"],["點","点"],["禮","礼"],["櫃","柜"],
+      ["專","专"],["選","选"],["購","购"],["雙","双"],["層","层"],["聲","声"],["儀","仪"],["無","无"],
+      ["發","发"],["數","数"],["頭","头"],["體","体"],["驗","验"],["實","实"],["測","测"],["對","对"],
+      ["覽","览"],["價","价"],["單","单"],["結","结"],["算","算"],["繼","继"],["續","续"],["預","预"],
+      ["關","关"],["閉","闭"],["網","网"],["閃","闪"],["節","节"],["護","护"],["裝","装"],["優","优"],
+      ["惠","惠"],["減","减"],["贈","赠"],["滿","满"],["額","额"],["現","现"],["場","场"],["費","费"],
+      ["證","证"],["認","认"],["韓","韩"],["國","国"],["歐","欧"],["際","际"],["廠","厂"],["養","养"],
+      ["膚","肤"],["質","质"],["紋","纹"],["緊","紧"],["緻","致"],["潤","润"],["澤","泽"],["淨","净"],
+      ["潔","洁"],["溫","温"],["細","细"],["齡","龄"],["週","周"],["鐘","钟"],["時","时"],["間","间"],
+      ["門","门"],["開","开"],["電","电"],["話","话"],["銀","银"],["幣","币"],["兌","兑"],["換","换"],
+      ["擊","击"],["觸","触"],["輕","轻"],["螢","荧"],["幕","幕"],["圖","图"],["片","片"],["動","动"],
+      ["態","态"],["極","极"],["級","级"],["尊","尊"],["貴","贵"],["榮","荣"],["耀","耀"],["鑽","钻"]
     ];
     const TC_SC_MAP = Object.fromEntries(TC_SC_CHARS);
     function tr(str) {
@@ -4008,27 +4202,44 @@
       showToast(currentLang === "sc" ? "已切换为简体中文（含实测图与用法卡）" : "已切換為繁體中文（含實測圖與用法卡）");
     }
 
+    function autoTranslateSubtree(selector) {
+      document.querySelectorAll(selector).forEach(root => {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+        let node;
+        while ((node = walker.nextNode())) {
+          const raw = node.nodeValue;
+          if (!raw || !/[\u4e00-\u9fff]/.test(raw)) continue;
+          if (!node.__origTc) node.__origTc = raw;
+          node.nodeValue = currentLang === "sc" ? tr(node.__origTc) : node.__origTc;
+        }
+      });
+    }
+
     function applyStaticTranslations() {
       const setTxt = (id, tcText) => { const el = document.getElementById(id); if (el) el.textContent = tr(tcText); };
+      setTxt("holidayCrestPill", "🎄 聖誕禮遇季");
+      setTxt("topSnowBtn", holidaySnowOn ? "❄️ 飄雪" : "❄️ 靜止");
       setTxt("topStandbyBtn", "📺 待機");
       setTxt("topBrandBtn", "🏛️ 品牌實力");
       setTxt("topResetBtn", "✨ 新客重置");
       setTxt("topBagLabel", "🛍️ 尊享禮遇袋");
-      setTxt("tvCtaBtn", "探索皇牌儀器 →");
+      setTxt("tvCtaBtn", "探索聖誕皇牌 →");
       setTxt("modeArcBtn", "✨ 弧形展台");
       setTxt("modeGridBtn", "⊞ 全部網格");
+      setTxt("arcSwipeHintText", "左右滑動探索 · 直接輕觸產品進入詳細圖解");
       setTxt("idleCertPat", "韓國專利技術");
-      setTxt("idleWakePill", "✨ 輕觸螢幕・探索澳門專櫃精選");
+      setTxt("idleWakePill", "✨ 輕觸螢幕・探索澳門聖誕專櫃精選");
+      setTxt("detailBackBtn", "← 返回陳列館");
+      setTxt("prevProductBtn", "‹ 上一款");
+      setTxt("nextProductBtn", "下一款 ›");
+      setTxt("detailSwipeHint", "👆 左右滑動瀏覽專櫃圖解 · 輕觸圖片可全屏放大");
+      setTxt("zoomLightboxClose", "✕ 關閉放大");
       const pl = document.getElementById("idleProgressLabels");
       if (pl) {
         const spans = pl.querySelectorAll("span");
-        const labels = ["01 輪廓提拉", "02 專利 7 合 1", "03 無限發數與認證"];
+        const labels = ["01 聖誕獻禮", "02 輪廓提拉", "03 專利 7 合 1", "04 無限發數認證"];
         spans.forEach((sp, i) => { if (labels[i]) sp.textContent = tr(labels[i]); });
       }
-      const backBtn = document.querySelector("#detailView .back-bar button");
-      if (backBtn) backBtn.textContent = tr("← 返回陳列館");
-      const backHint = document.querySelector("#detailView .back-bar span");
-      if (backHint) backHint.textContent = tr("👆 左右滑動瀏覽產品實測與前後對比");
       const dBtns = document.querySelectorAll("#detailView .detail-price-row button");
       if (dBtns[0]) dBtns[0].textContent = tr("📄 產品用法卡");
       if (dBtns[1]) dBtns[1].textContent = tr("🌐 官網參考價");
@@ -4037,14 +4248,28 @@
       if (ctaBtns[1]) ctaBtns[1].textContent = tr("🛍️ 立即結算");
       const drHeadBtns = document.querySelectorAll("#bagDrawer .drawer-head button");
       if (drHeadBtns[0]) drHeadBtns[0].textContent = tr("← 繼續選購");
+      if (drHeadBtns[2]) drHeadBtns[2].textContent = tr("✨ 新客重置");
       const drTitle = document.querySelector("#bagDrawer .drawer-title");
-      if (drTitle) drTitle.textContent = tr("🛍️ 尊享禮遇成交清單");
+      if (drTitle) drTitle.textContent = tr("🛍️ 尊享禮遇清單");
       const quoteBtn = document.querySelector("#bagDrawer .drawer-foot .btn-gold");
       if (quoteBtn) quoteBtn.textContent = tr("✨ 全屏預覽尊享禮遇單");
+
+      // Mechanically translate ALL static promo cards, editorial headers, and modals so ZERO TC leaks in SC mode!
+      autoTranslateSubtree("#promoStrip, .arc-editorial-kicker, #arcLiveBadge, #brandModal, #guideModal, #adjustModal");
     }
 
-    // 3-Act Luxury Commercial Chapters (ZERO PRICE · Verified Facts Only)
+    // 4-Act Holiday Edition Luxury Commercial Chapters (ZERO PRICE · Verified Facts Only)
     const AD_CHAPTERS = [
+      {
+        kicker: "HOLIDAY EDITION · 澳門聖誕璀璨禮遇季",
+        tvHeadline: "聖誕璀璨獻禮・重塑立體輪廓",
+        tvSub: "韓國專利雙層超聲波 7 合 1 旗艦儀器 · 聖誕專櫃尊享禮盒 · 現場免費體驗",
+        idleTitle: "聖誕璀璨獻禮<br/>重塑立體輪廓",
+        points: [
+          "澳門巴黎人及倫敦人旗艦專櫃 · 聖誕限定皇牌禮盒璀璨登場",
+          "專櫃現場免費體驗韓國院線級提拉科技，親眼見證輪廓蛻變"
+        ]
+      },
       {
         kicker: "KOREA PATENTED BEAUTY TECH · 韓國高端美容科技",
         tvHeadline: "10 分鐘・重塑立體輪廓線",
@@ -4121,13 +4346,13 @@
         v.addEventListener("timeupdate", () => {
           if (v.paused) return;
           const t = v.currentTime || 0;
-          const chIdx = t < 4.6 ? 0 : (t < 9.2 ? 1 : 2);
+          const chIdx = t < 4.6 ? 0 : (t < 9.2 ? 1 : (t < 13.8 ? 2 : 3));
           syncCommercialChapter(chIdx, false);
         });
       });
     })();
 
-    let products = JSON.parse(localStorage.getItem("shopper_v12_products") || "null") || DEFAULT_PRODUCTS;
+    let products = JSON.parse(localStorage.getItem("shopper_v13_products") || "null") || DEFAULT_PRODUCTS;
     let activeBrand = "全部澳門精選";
     let currentProduct = null;
     let currentSlideIdx = 0;
@@ -4172,13 +4397,13 @@
 
     const STORY_CATS = [
       { id: "promo", label: "精選禮遇", brand: "精選套裝", img: "./assets/logos/brand-promo.svg" },
-      { id: "DUALSONIC", label: "DUALSONIC", brand: "DUALSONIC", img: "./assets/logos/dualsonic.png" },
+      { id: "DUALSONIC", label: "DUALSONIC", brand: "DUALSONIC", img: "./assets/logos/dualsonic-circle.png" },
       { id: "AVINICHI", label: "AVINICHI", brand: "AVINICHI", img: "./assets/logos/brand-avinichi.svg" },
       { id: "NAPARA", label: "NAPARA", brand: "NAPARA", img: "./assets/logos/brand-napara.svg" },
       { id: "ELESQ", label: "ELESQ", brand: "ELESQ", img: "./assets/logos/brand-elesq.svg" },
       { id: "DO-ENA", label: "DO-ENA", brand: "DO-ENA", img: "./assets/logos/brand-doena.svg" },
-      { id: "LIONESSE", label: "LIONESSE", brand: "LIONESSE", img: "./assets/logos/lionesse.png" },
-      { id: "CELESTOLITE", label: "CELESTOLITE", brand: "CELESTOLITE", img: "./assets/logos/celestolite.png" }
+      { id: "LIONESSE", label: "LIONESSE", brand: "LIONESSE", img: "./assets/logos/lionesse-circle.png" },
+      { id: "CELESTOLITE", label: "CELESTOLITE", brand: "CELESTOLITE", img: "./assets/logos/celestolite-circle.png" }
     ];
 
     let activeStoryCat = "promo";
@@ -4410,20 +4635,16 @@
 
       if (brandEl) brandEl.textContent = tr(p.brand) + (p.tag ? ` · ${tr(p.tag)}` : "");
       if (demosEl) demosEl.textContent = p.heroVideo
-        ? tr(`🎬 實機微距片 ＋ ${p.slides.length} 張實測圖`)
-        : tr(`📷 ${p.slides.length} 張實測圖 / Demo`);
+        ? tr(`🎬 實機微距片 ＋ ${p.slides.length} 張專櫃圖解`)
+        : tr(`📷 ${p.slides.length} 張專櫃圖解`);
       if (nameEl) nameEl.textContent = tr(p.name);
       if (descEl) descEl.textContent = tr(p.desc);
       if (addBtn) {
-        addBtn.textContent = tr(`＋ 加入成交單 · MOP ${p.price.toLocaleString()}`);
+        addBtn.textContent = tr(`＋ 加入尊享禮遇袋 · MOP ${p.price.toLocaleString()}`);
         addBtn.onclick = () => {
           const centerImg = document.querySelector(`.arc-item[data-idx="${arcIndex}"] .arc-product-wrap`) || addBtn;
           addToBag(p.id, false, centerImg);
         };
-      }
-      if (detailBtn) {
-        detailBtn.textContent = tr("睇詳情 / Demo 圖 →");
-        detailBtn.onclick = () => openDetail(p.id);
       }
       if (counterEl) {
         const cur = String(arcIndex + 1).padStart(2, "0");
@@ -4544,6 +4765,11 @@
       const titleText = catObj ? tr(catObj.label) : tr("澳門專櫃精選");
       document.getElementById("catalogTitle").textContent = titleText;
       syncHeroTvVisibility();
+      const promoStripEl = document.getElementById("promoStrip");
+      if (promoStripEl) {
+        promoStripEl.style.display = activeStoryCat === "promo" ? "none" : "";
+      }
+      autoTranslateSubtree("#promoStrip");
       renderArcStage();
       setCatalogMode(catalogMode);
       document.getElementById("productGrid").innerHTML = list.map(p => `
@@ -4551,7 +4777,7 @@
           <div class="card-img-wrap">
             <img src="${p.slides[0]?.src || './assets/clean/ds-maximum-alpha.png'}" alt="${tr(p.name)}" loading="lazy" />
             ${p.tag ? `<span class="card-tag">${tr(p.tag)}</span>` : ''}
-            <span class="slide-count-pill">${tr(`📷 ${p.slides.length} 張圖 / Demo`)}</span>
+            <span class="slide-count-pill">${tr(`📷 ${p.slides.length} 張專櫃圖解`)}</span>
           </div>
           <div class="card-body">
             <div class="card-brand">${tr(p.brand)}</div>
@@ -4638,7 +4864,7 @@
                     <div class="ba-box-foot">${tr(s.beforeNote)}</div>
                   </div>
                   <div class="ba-box">
-                    <div class="ba-box-head after"><span>AFTER</span><span>${tr("Demo 實測後")}</span></div>
+                    <div class="ba-box-head after"><span>AFTER</span><span>${tr("專櫃實測後")}</span></div>
                     <div class="ba-box-img"><img src="${resolveDemoSrc(s.afterImg)}" alt="After" /></div>
                     <div class="ba-box-foot">${tr(s.afterNote)}</div>
                   </div>
@@ -4667,7 +4893,8 @@
           `;
         }
         return `
-          <div class="carousel-slide">
+          <div class="carousel-slide" onclick="openZoomLightbox('${resolvedSrc}')" style="cursor:zoom-in;">
+            <button class="zoom-pill-btn" onclick="event.stopPropagation(); openZoomLightbox('${resolvedSrc}')">🔍 ${tr("放大")}</button>
             <img src="${resolvedSrc}" alt="${slideLabel}" />
             <div class="slide-caption-bar">
               <span class="slide-pill">${slideLabel}</span>
@@ -5531,13 +5758,13 @@
         officialUsd: Math.round(price / 7.5),
         desc, highlights: [desc], slides
       });
-      localStorage.setItem("shopper_v12_products", JSON.stringify(products));
+      localStorage.setItem("shopper_v13_products", JSON.stringify(products));
       closeModal("adminModal");
       renderCatalog();
     }
 
     function resetDemoData() {
-      localStorage.removeItem("shopper_v12_products");
+      localStorage.removeItem("shopper_v13_products");
       products = DEFAULT_PRODUCTS;
       closeModal("adminModal");
       renderCatalog();
@@ -5616,8 +5843,137 @@
       });
     })();
 
+
+    // === v13 · 60fps Silky Luxury Holiday Falling Snow + Sibling Switcher + Fullscreen Zoom ===
+    let holidaySnowOn = localStorage.getItem("shopper_holiday_snow") !== "off";
+
+    function openZoomLightbox(src) {
+      if (!src) return;
+      const lb = document.getElementById("zoomLightbox");
+      const img = document.getElementById("zoomLightboxImg");
+      if (img) img.src = src;
+      if (lb) lb.classList.add("open");
+    }
+
+    function closeZoomLightbox() {
+      document.getElementById("zoomLightbox")?.classList.remove("open");
+    }
+
+    function stepSiblingProduct(delta) {
+      const list = (arcFilteredList && arcFilteredList.length) ? arcFilteredList : products;
+      if (!currentProduct || !list.length) return;
+      const idx = list.findIndex(p => p.id === currentProduct.id);
+      const nextIdx = idx < 0 ? 0 : (idx + delta + list.length) % list.length;
+      const nextProd = list[nextIdx];
+      if (nextProd) openDetail(nextProd.id);
+    }
+
+    function toggleHolidaySnow() {
+      holidaySnowOn = !holidaySnowOn;
+      localStorage.setItem("shopper_holiday_snow", holidaySnowOn ? "on" : "off");
+      const cvs = document.getElementById("holidaySnowCanvas");
+      const btn = document.getElementById("topSnowBtn");
+      if (cvs) cvs.classList.toggle("off", !holidaySnowOn);
+      if (btn) {
+        btn.classList.toggle("active", holidaySnowOn);
+        btn.textContent = tr(holidaySnowOn ? "❄️ 飄雪" : "❄️ 靜止");
+      }
+      showToast(tr(holidaySnowOn ? "🎄 已開啟聖誕飄雪氣氛" : "已暫停飄雪效果"));
+    }
+
+    (function initHolidaySnowEngine() {
+      const cvs = document.getElementById("holidaySnowCanvas");
+      if (!cvs) return;
+      const ctx = cvs.getContext("2d");
+      let W = window.innerWidth;
+      let H = window.innerHeight;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const resize = () => {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        cvs.width = Math.floor(W * dpr);
+        cvs.height = Math.floor(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      resize();
+      window.addEventListener("resize", resize, { passive: true });
+      cvs.classList.toggle("off", !holidaySnowOn);
+      document.getElementById("topSnowBtn")?.classList.toggle("active", holidaySnowOn);
+
+      const FLAKE_COUNT = 54;
+      const flakes = Array.from({ length: FLAKE_COUNT }, (_, i) => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: i % 5 === 0 ? 3.2 + Math.random() * 2.2 : 1.5 + Math.random() * 2.1,
+        vy: 0.42 + Math.random() * 0.85,
+        vx: -0.25 + Math.random() * 0.5,
+        phase: Math.random() * Math.PI * 2,
+        sway: 0.35 + Math.random() * 0.65,
+        gold: i % 4 === 0,
+        crystal: i % 7 === 0
+      }));
+
+      function drawCrystal(x, y, r, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.strokeStyle = `rgba(255, 252, 244, ${alpha})`;
+        ctx.lineWidth = 1.1;
+        for (let k = 0; k < 3; k++) {
+          ctx.beginPath();
+          ctx.moveTo(-r * 1.45, 0);
+          ctx.lineTo(r * 1.45, 0);
+          ctx.stroke();
+          ctx.rotate(Math.PI / 3);
+        }
+        ctx.restore();
+      }
+
+      function tick(now) {
+        requestAnimationFrame(tick);
+        if (!holidaySnowOn || document.hidden) return;
+        ctx.clearRect(0, 0, W, H);
+        const t = now * 0.0012;
+        for (const f of flakes) {
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(t + f.phase) * f.sway * 0.45;
+          if (f.y > H + 12) { f.y = -10; f.x = Math.random() * W; }
+          if (f.x > W + 12) f.x = -10;
+          if (f.x < -12) f.x = W + 10;
+
+          if (f.crystal) {
+            // Subtle warm shadow so snow crystal is visible on ivory AND dark TV banner
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r * 1.7, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(181, 142, 82, 0.14)";
+            ctx.fill();
+            drawCrystal(f.x, f.y, f.r, 0.85);
+          } else if (f.gold) {
+            const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 2.1);
+            g.addColorStop(0, "rgba(232, 198, 132, 0.85)");
+            g.addColorStop(1, "rgba(212, 174, 106, 0)");
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r * 2.1, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            // Soft snow pearl with delicate champagne halo for visibility on white/ivory background
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r + 0.9, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(175, 148, 104, 0.16)";
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+            ctx.fill();
+          }
+        }
+      }
+      requestAnimationFrame(tick);
+    })();
+
     // v12 · Left-Edge Swipe-Back Gesture (撳實平板左邊緣向右掃 → 返回上一頁)
     function canNavigateBack() {
+      if (document.getElementById("zoomLightbox")?.classList.contains("open")) return true;
       if (document.getElementById("idleShowcase")?.classList.contains("active")) return true;
       if (document.querySelector(".modal-backdrop.open")) return true;
       if (document.getElementById("bagDrawer")?.classList.contains("open")) return true;
@@ -5635,6 +5991,7 @@
     }
 
     function navigateBackOneStep() {
+      if (document.getElementById("zoomLightbox")?.classList.contains("open")) { closeZoomLightbox(); return true; }
       if (document.getElementById("idleShowcase")?.classList.contains("active")) {
         exitStandbyShowcase();
         return true;

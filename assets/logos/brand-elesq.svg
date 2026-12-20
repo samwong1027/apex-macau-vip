@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 84">
-  <text x="90" y="49" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="300" letter-spacing="7" fill="#1F3242">ELESQ</text>
-  <line x1="58" y1="63" x2="122" y2="63" stroke="#7A9BB5" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <text x="80" y="64" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="42" font-weight="700" fill="#5D829E">E</text>
+  <text x="80" y="109" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="4" fill="#182836">ELESQ</text>
+  <line x1="38" y1="125" x2="122" y2="125" stroke="#6E92AE" stroke-width="2.4"/>
 </svg>
