@@ -584,8 +584,21 @@
       gap: 10px;
       margin-top: 14px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      padding: 2px 2px 6px;
       scrollbar-width: none;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .thumb-strip, .carousel-track, .story-cat-list {
+      touch-action: pan-y !important;
+    }
+    .thumb-strip.is-dragging, .carousel-track.is-dragging, .story-cat-list.is-dragging {
+      cursor: grabbing !important;
+      scroll-behavior: auto !important;
+      scroll-snap-type: none !important;
     }
     .thumb-strip::-webkit-scrollbar { display: none; }
 
@@ -597,19 +610,29 @@
       background: var(--bg);
       overflow: hidden;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.18s ease;
       padding: 4px;
+    }
+    .thumb-item:active {
+      transform: scale(0.97);
     }
     .thumb-item.active {
       border-color: var(--gold);
       background: var(--gold-soft);
     }
-    .thumb-item img {
+    .thumb-item img, .story-cat-item img {
       width: 100%;
       height: 58px;
       object-fit: cover;
       border-radius: 8px;
       display: block;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+    .story-cat-item img {
+      height: 92%;
+      object-fit: contain;
+      border-radius: 0;
     }
     .thumb-label {
       font-size: 11px;
@@ -4145,7 +4168,8 @@
         .replace(/慳咗/g, "节省了")
         .replace(/睇詳情/g, "看详情")
         .replace(/睇下一張/g, "看下一张")
-        .replace(/已睇晒/g, "已看完全部")
+        .replace(/已睇晒全部/g, "已看完全部")
+        .replace(/已睇晒/g, "已看完")
         .replace(/啱/g, "适合")
         .replace(/唔笠/g, "不黏腻")
         .replace(/唔起油脂粒/g, "不起脂肪粒")
@@ -4997,9 +5021,10 @@
       }).join("");
 
       const strip = document.getElementById("thumbStrip");
+      strip.scrollLeft = 0;
       strip.innerHTML = currentProduct.slides.map((s, idx) => `
-        <div class="thumb-item ${idx === 0 ? 'active' : ''}" onclick="goToSlide(${idx})" id="thumb-${idx}">
-          <img src="${resolveDemoSrc(s.type === 'ba' ? s.afterImg : s.src)}" alt="${tr(s.label)}" />
+        <div class="thumb-item ${idx === 0 ? 'active' : ''}" data-slide-idx="${idx}" onclick="onThumbTap(event, ${idx})" id="thumb-${idx}">
+          <img src="${resolveDemoSrc(s.type === 'ba' ? s.afterImg : s.src)}" alt="${tr(s.label)}" draggable="false" />
           <div class="thumb-label">${tr(s.label)}</div>
         </div>
       `).join("");
@@ -5017,6 +5042,7 @@
 
       track.scrollLeft = 0;
       track.onscroll = () => {
+        if (Date.now() < _programmaticSlideUntil) return;
         const w = track.clientWidth || 1;
         const idx = Math.round(track.scrollLeft / w);
         if (idx !== currentSlideIdx) {
@@ -5036,19 +5062,48 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function updateThumbActive() {
-      document.querySelectorAll(".thumb-item").forEach((el, i) => {
-        el.classList.toggle("active", i === currentSlideIdx);
-      });
+    let _suppressStripClickUntil = 0;
+    function onThumbTap(ev, idx) {
+      if (Date.now() < _suppressStripClickUntil) {
+        if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+        return;
+      }
+      goToSlide(idx);
     }
 
+    function updateThumbActive() {
+      const strip = document.getElementById("thumbStrip");
+      let activeEl = null;
+      document.querySelectorAll(".thumb-item").forEach((el, i) => {
+        const isAct = i === currentSlideIdx;
+        el.classList.toggle("active", isAct);
+        if (isAct) activeEl = el;
+      });
+      if (strip && activeEl && !strip.classList.contains("is-dragging")) {
+        const target = activeEl.offsetLeft - (strip.clientWidth - activeEl.offsetWidth) / 2;
+        strip.scrollTo({ left: Math.max(0, target), behavior: "smooth" });
+      }
+    }
+
+    let _programmaticSlideUntil = 0;
     function goToSlide(idx, instant = false) {
       const track = document.getElementById("carouselTrack");
+      const prevIdx = currentSlideIdx;
       currentSlideIdx = Math.max(0, Math.min(idx, currentProduct.slides.length - 1));
       const slideEl = track.children[currentSlideIdx];
       const targetLeft = slideEl ? slideEl.offsetLeft : currentSlideIdx * track.clientWidth;
-      track.scrollTo({ left: targetLeft, behavior: instant ? "instant" : "smooth" });
+      const useInstant = instant || Math.abs(currentSlideIdx - prevIdx) > 2;
+      _programmaticSlideUntil = Date.now() + (useInstant ? 120 : 520);
+      track.scrollTo({ left: targetLeft, behavior: useInstant ? "instant" : "smooth" });
       updateThumbActive();
+      const dv = document.getElementById("detailHeroVideo");
+      if (dv) {
+        if (currentSlideIdx === 0 && document.getElementById("detailVideoWrap")?.classList.contains("playing")) {
+          dv.play().catch(() => {});
+        } else {
+          try { dv.pause(); } catch (e) {}
+        }
+      }
     }
 
     function stepSlide(delta) {
@@ -5969,12 +6024,137 @@
     let holidaySnowOn = localStorage.getItem("shopper_holiday_snow") !== "off";
 
     function openZoomLightbox(src) {
+      if (Date.now() < _suppressStripClickUntil) return;
       if (!src) return;
       const lb = document.getElementById("zoomLightbox");
       const img = document.getElementById("zoomLightboxImg");
       if (img) img.src = src;
       if (lb) lb.classList.add("open");
     }
+
+    // Universal 60fps Drag-to-Scroll + Inertia for #thumbStrip, #carouselTrack, and #storyCatList (Mouse + Stylus + Touch!)
+    (function initAllHorizontalDragStrips() {
+      function attachDragStrip(elId, mode) {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        let isDown = false;
+        let lockedAxis = null; // 'x' | 'y' | null
+        let startX = 0;
+        let startY = 0;
+        let startScroll = 0;
+        let lastX = 0;
+        let lastT = 0;
+        let vel = 0;
+        let maxDx = 0;
+        let rafId = null;
+        let ptrCaptured = null;
+
+        const stopCoast = () => {
+          if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        };
+
+        el.addEventListener("pointerdown", (e) => {
+          if (e.pointerType === "mouse" && e.button !== 0) return;
+          stopCoast();
+          isDown = true;
+          lockedAxis = null;
+          startX = e.clientX;
+          startY = e.clientY;
+          startScroll = el.scrollLeft;
+          lastX = e.clientX;
+          lastT = performance.now();
+          vel = 0;
+          maxDx = 0;
+          ptrCaptured = null;
+        });
+
+        el.addEventListener("pointermove", (e) => {
+          if (!isDown) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          const absDx = Math.abs(dx);
+          const absDy = Math.abs(dy);
+          if (!lockedAxis && (absDx > 6 || absDy > 6)) {
+            lockedAxis = absDx >= absDy * 0.65 ? "x" : "y";
+          }
+          if (lockedAxis === "y") {
+            isDown = false;
+            return;
+          }
+          if (absDx > maxDx) maxDx = absDx;
+          if (maxDx > 7 && ptrCaptured === null) {
+            ptrCaptured = e.pointerId;
+            el.classList.add("is-dragging");
+            try { el.setPointerCapture(e.pointerId); } catch (err) {}
+          }
+          if (maxDx <= 5) return;
+          const now = performance.now();
+          const dt = Math.max(4, now - lastT);
+          const instV = (e.clientX - lastX) / dt; // px/ms
+          vel = vel * 0.4 + instV * 0.6;
+          lastX = e.clientX;
+          lastT = now;
+          el.scrollLeft = startScroll - dx;
+        });
+
+        const finishDrag = (e) => {
+          if (!isDown) return;
+          isDown = false;
+          if (ptrCaptured !== null) {
+            try { el.releasePointerCapture(ptrCaptured); } catch (err) {}
+            ptrCaptured = null;
+          }
+          el.classList.remove("is-dragging");
+
+          if (maxDx > 7) {
+            _suppressStripClickUntil = Date.now() + 260;
+            if (mode === "snap-carousel") {
+              const totalDx = (e ? e.clientX : lastX) - startX;
+              const projected = totalDx + vel * 160;
+              if (projected < -45) stepSlide(1);
+              else if (projected > 45) stepSlide(-1);
+              else goToSlide(currentSlideIdx);
+              return;
+            }
+            // Smooth physics inertia coasting for #thumbStrip & #storyCatList
+            let vPxPerFrame = -vel * 16.6;
+            const coast = () => {
+              if (Math.abs(vPxPerFrame) < 0.45) { rafId = null; return; }
+              el.scrollLeft += vPxPerFrame;
+              vPxPerFrame *= 0.92;
+              rafId = requestAnimationFrame(coast);
+            };
+            if (Math.abs(vPxPerFrame) > 1.0) rafId = requestAnimationFrame(coast);
+          }
+        };
+
+        el.addEventListener("pointerup", finishDrag);
+        el.addEventListener("pointercancel", finishDrag);
+
+        // Capture-phase click guard so a drag release NEVER triggers child onclick!
+        el.addEventListener("click", (e) => {
+          if (Date.now() < _suppressStripClickUntil) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        }, true);
+
+        // Desktop vertical mouse-wheel over horizontal strip -> smooth horizontal scroll!
+        if (mode === "free-strip") {
+          el.addEventListener("wheel", (e) => {
+            if (el.scrollWidth <= el.clientWidth) return;
+            if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+              e.preventDefault();
+              el.scrollLeft += e.deltaY;
+            }
+          }, { passive: false });
+        }
+      }
+
+      attachDragStrip("thumbStrip", "free-strip");
+      attachDragStrip("carouselTrack", "snap-carousel");
+      attachDragStrip("storyCatList", "free-strip");
+    })();
 
     function closeZoomLightbox() {
       document.getElementById("zoomLightbox")?.classList.remove("open");
