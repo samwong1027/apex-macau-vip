@@ -2393,6 +2393,526 @@
       .promo-marquee-track, .idle-wake-pill, .arc-live-dot { animation: none !important; }
     }
 
+    /* ==========================================================================
+       v11 · BOUTIQUE TV COMMERCIAL + BRAND LOGO CIRCLES + TC/SC + STEALTH INVOICE
+       ========================================================================== */
+    /* Language Toggle Pill (繁 / 简) */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(24, 24, 27, 0.055);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .lang-btn.active {
+      background: #FFFFFF;
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(24, 24, 27, 0.1);
+    }
+
+    /* Mounted 16:9 Boutique TV Commercial Banner (Featured Home Top) */
+    .hero-tv-wrap {
+      max-width: 1360px;
+      margin: 14px auto 0;
+      padding: 0 28px;
+    }
+    .hero-tv-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: clamp(230px, 34vh, 330px);
+      border-radius: 26px;
+      overflow: hidden;
+      background: #0D0D10;
+      border: 1px solid rgba(196, 160, 102, 0.34);
+      box-shadow: 0 20px 52px rgba(15, 15, 18, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+    }
+    .hero-tv-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: 86% center;
+      background: #0B0B0E;
+    }
+    .hero-tv-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(95deg, rgba(10, 10, 13, 0.90) 0%, rgba(10, 10, 13, 0.68) 44%, rgba(10, 10, 13, 0.16) 72%, rgba(10, 10, 13, 0.04) 100%);
+      pointer-events: none;
+    }
+    .hero-tv-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 24px 36px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      max-width: 58%;
+    }
+    .hero-tv-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #E6C994;
+    }
+    .hero-tv-headline {
+      margin: 8px 0 6px;
+      font-size: clamp(22px, 2.5vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: #FFFFFF;
+    }
+    .hero-tv-sub {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.78);
+    }
+    .hero-tv-foot {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .hero-tv-cta {
+      appearance: none;
+      border: 1px solid rgba(230, 201, 148, 0.55);
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+    }
+    .tv-chapter-bars {
+      display: flex;
+      gap: 6px;
+      width: 126px;
+    }
+    .tv-chapter-bar {
+      flex: 1;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+      overflow: hidden;
+    }
+    .tv-chapter-bar.active::after {
+      content: "";
+      display: block;
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #E6C994, #FFF3D4);
+    }
+    .hero-tv-badge-right {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      z-index: 3;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: rgba(255, 255, 255, 0.72);
+      background: rgba(12, 12, 16, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Circular Brand Logo Bar (Single Clean Selector Below TV Banner) */
+    .story-cat-wrap {
+      position: sticky;
+      top: 68px;
+      z-index: 36;
+      background: rgba(246, 245, 240, 0.92);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px 10px;
+      margin-top: 10px;
+    }
+    .story-cat-list {
+      max-width: 1180px;
+      gap: 20px;
+    }
+    .story-ring {
+      width: 64px;
+      height: 64px;
+      padding: 2.5px;
+      background: linear-gradient(135deg, rgba(24, 24, 27, 0.12), rgba(154, 123, 79, 0.22));
+    }
+    .story-cat-item.active .story-ring {
+      background: linear-gradient(135deg, #18181B 0%, #C5A059 100%);
+      transform: scale(1.06);
+      box-shadow: 0 8px 22px rgba(154, 123, 79, 0.24);
+    }
+    .story-ring-inner {
+      padding: 6px;
+      background: #FFFFFF;
+    }
+    .story-ring-inner img {
+      width: 92%;
+      height: 92%;
+      object-fit: contain;
+    }
+    .story-label {
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+    }
+    #brandBarWrap {
+      display: none !important;
+    }
+
+    /* Fullscreen Obsidian-Gold Brand Commercial Standby Showcase (ZERO PRICE) */
+    .idle-showcase {
+      background: #09090C !important;
+      padding: 0 !important;
+      overflow: hidden;
+    }
+    .idle-bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 60% center;
+    }
+    .idle-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(95deg, rgba(8, 8, 11, 0.90) 0%, rgba(8, 8, 11, 0.72) 42%, rgba(8, 8, 11, 0.16) 72%, rgba(8, 8, 11, 0.08) 100%),
+        linear-gradient(180deg, rgba(8, 8, 11, 0.45) 0%, transparent 24%, transparent 74%, rgba(8, 8, 11, 0.78) 100%);
+      pointer-events: none;
+    }
+    .idle-ui-layer {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      padding: 32px 54px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .idle-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .idle-brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .idle-brand-word {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      letter-spacing: 0.26em;
+      color: #FFFFFF;
+      font-weight: 400;
+    }
+    .idle-brand-sep {
+      width: 1px;
+      height: 20px;
+      background: rgba(230, 201, 148, 0.45);
+    }
+    .idle-brand-loc {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      color: #E6C994;
+      text-transform: uppercase;
+    }
+    .idle-cert-pills {
+      display: flex;
+      gap: 8px;
+    }
+    .idle-cert-pill {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.84);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(230, 201, 148, 0.34);
+      backdrop-filter: blur(12px);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .idle-chapter-box {
+      max-width: 560px;
+      transition: opacity 0.36s var(--spring-ease), transform 0.36s var(--spring-ease);
+    }
+    .idle-chapter-box.fading {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    .idle-chapter-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #E6C994;
+      margin-bottom: 14px;
+    }
+    .idle-chapter-title {
+      font-size: clamp(34px, 4vw, 52px);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+      margin: 0 0 18px;
+    }
+    .idle-chapter-points {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .idle-chapter-points li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 10px 16px;
+      border-radius: 14px;
+      width: fit-content;
+      max-width: 100%;
+    }
+    .idle-chapter-points li span.star {
+      color: #E6C994;
+      font-weight: 800;
+    }
+    .idle-bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .idle-progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 280px;
+    }
+    .idle-progress-labels {
+      display: flex;
+      gap: 18px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.45);
+    }
+    .idle-progress-labels span.active {
+      color: #E6C994;
+    }
+    .idle-wake-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(230, 201, 148, 0.62);
+      color: #FFFFFF;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Stealth Luxury Checkout Invoice (ZERO Pencil, ZERO 改折%, Invisible Tap Zones) */
+    .stealth-tap {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 6px 8px;
+      margin: -6px -8px;
+      border-radius: 10px;
+      font-family: inherit;
+      cursor: pointer;
+      color: inherit;
+      text-align: right;
+      transition: background-color 0.18s ease;
+    }
+    .stealth-tap:active {
+      background: rgba(154, 123, 79, 0.09);
+    }
+    .co-orig-clean {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-2);
+      font-variant-numeric: tabular-nums;
+    }
+    .co-priv-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(154, 123, 79, 0.1);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .co-priv-none {
+      font-size: 13px;
+      color: var(--text-3);
+      font-weight: 500;
+    }
+    .invoice-lines {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #FAF8F4;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .invoice-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text-2);
+      animation: fadeUp 0.24s var(--spring-ease);
+    }
+    .invoice-line.deduct {
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .invoice-line.gift {
+      color: var(--green);
+      font-weight: 700;
+    }
+    .invoice-line.base {
+      color: var(--text);
+      font-weight: 700;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border-strong);
+    }
+    .invoice-total-tap {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 6px 10px;
+      border-radius: 12px;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      font-family: inherit;
+    }
+    .invoice-total-tap.luminous-flash {
+      background: rgba(154, 123, 79, 0.08);
+    }
+    .invoice-total-tap.luminous-flash::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 55%;
+      background: linear-gradient(90deg, transparent, rgba(255, 248, 232, 0.8), rgba(196, 160, 102, 0.28), transparent);
+      animation: luminousSweepOnce 0.56s var(--spring-ease) forwards;
+      pointer-events: none;
+    }
+    .tradein-pill-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .priv-chip-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .priv-chip {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text);
+      padding: 11px 8px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s var(--spring-ease);
+    }
+    .priv-chip.active, .priv-chip:active {
+      background: var(--dark);
+      color: #FFFFFF;
+      border-color: var(--dark);
+    }
+    .priv-input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .priv-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .priv-field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-2);
+    }
+    .priv-field input {
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      font-size: 15px;
+      font-weight: 700;
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+    }
+    @media (max-width: 820px) {
+      .hero-tv-wrap { padding: 0 14px; }
+      .hero-tv-content { max-width: 78%; padding: 16px 18px; }
+      .hero-tv-headline { font-size: 20px; }
+      .idle-ui-layer { padding: 20px 22px; }
+      .idle-chapter-title { font-size: 28px; }
+      .idle-bottom-bar { flex-direction: column; align-items: flex-start; }
+      .priv-chip-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
   </style>
 </head>
 <body>
@@ -2406,22 +2926,52 @@
     </div>
 
     <div class="top-actions">
-      <button class="btn btn-standby-quiet" onclick="enterStandbyShowcase(true)" title="即時進入專櫃純白待機櫥窗">📺 待機</button>
-      <button class="btn" onclick="openBrandScale()">🏛️ 品牌實力</button>
-      <button class="btn" onclick="resetForNextClient()" title="清空上一位客人紀錄">✨ 新客重置</button>
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="語言切換">
+        <button class="lang-btn active" id="langTcBtn" onclick="setLang('tc')">繁</button>
+        <button class="lang-btn" id="langScBtn" onclick="setLang('sc')">简</button>
+      </div>
+      <button class="btn btn-standby-quiet" id="topStandbyBtn" onclick="enterStandbyShowcase(true)" title="即時進入專櫃廣告待機櫥窗">📺 待機</button>
+      <button class="btn" id="topBrandBtn" onclick="openBrandScale()">🏛️ 品牌實力</button>
+      <button class="btn" id="topResetBtn" onclick="resetForNextClient()" title="清空上一位客人紀錄">✨ 新客重置</button>
       <button class="btn btn-dark" onclick="openBag()">
-        🛍️ 尊享禮遇袋 <span class="bag-badge" id="bagCount">0</span>
+        <span id="topBagLabel">🛍️ 尊享禮遇袋</span> <span class="bag-badge" id="bagCount">0</span>
       </button>
     </div>
   </header>
 
-  <!-- Circular Category Stories Bar (v9 Sam-Taste) -->
+  <!-- Mounted 16:9 Flagship Boutique TV Commercial Banner (Featured View Top) -->
+  <div class="hero-tv-wrap" id="heroTvWrap">
+    <div class="hero-tv-frame" onclick="openDetail('ds-max-alpha')">
+      <video class="hero-tv-video" id="heroTvVideo" muted loop playsinline autoplay preload="metadata" poster="./assets/clean/ds-maximum-alpha.png">
+        <source src="./assets/video/dualsonic-brand-film.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-tv-scrim"></div>
+      <div class="hero-tv-badge-right">DUALSONIC · MACAU FLAGSHIP</div>
+      <div class="hero-tv-content">
+        <div>
+          <div class="hero-tv-kicker" id="tvKicker"><span class="arc-live-dot"></span>KOREA PATENTED BEAUTY TECH</div>
+          <h1 class="hero-tv-headline" id="tvHeadline">10 分鐘・重塑立體輪廓線</h1>
+          <p class="hero-tv-sub" id="tvSub">韓國專利雙層超聲波 7 合 1 旗艦儀器 · 無限發數免換機頭 · 專櫃免費體驗</p>
+        </div>
+        <div class="hero-tv-foot">
+          <button class="hero-tv-cta" id="tvCtaBtn" onclick="event.stopPropagation(); openDetail('ds-max-alpha')">探索皇牌儀器 →</button>
+          <div class="tv-chapter-bars" id="tvChapterBars">
+            <div class="tv-chapter-bar active"></div>
+            <div class="tv-chapter-bar"></div>
+            <div class="tv-chapter-bar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Circular Brand Logo Selector Bar (v11: Promotion Sets + All Brands) -->
   <div class="story-cat-wrap" id="storyCatWrap">
     <div class="story-cat-list" id="storyCatList"></div>
   </div>
 
-  <!-- Brand Filter Bar -->
-  <div class="brand-bar-wrap" id="brandBarWrap" style="position:static;background:transparent;border-bottom:none;padding:12px 28px 0;">
+  <!-- Legacy Hidden Container (kept for safe JS compatibility) -->
+  <div class="brand-bar-wrap" id="brandBarWrap" style="display:none;">
     <div class="brand-bar" id="brandBar"></div>
   </div>
 
@@ -2694,26 +3244,87 @@
     </div>
   </div>
 
-  <!-- 30s Boutique Counter Standby Showcase (純白棚拍待機櫥窗) -->
+  <!-- Stealth Boutique Privilege Adjustment Modal (Replaces Browser prompt()) -->
+  <div class="modal-backdrop" id="adjustModal" onclick="if(event.target===this) closeModal('adjustModal')">
+    <div class="modal-box" style="width:min(480px,94vw);padding:26px 28px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <div class="detail-brand" id="adjKicker">SHOPPER · VIP PRIVILEGE</div>
+          <h3 id="adjTitle" style="margin:4px 0 0;font-size:20px;font-weight:800;">專屬禮遇調整</h3>
+          <div id="adjSub" style="font-size:13px;color:var(--text-2);margin-top:4px;"></div>
+        </div>
+        <button class="btn" style="padding:7px 14px;font-size:13px;" onclick="closeModal('adjustModal')" id="adjCloseBtn">關閉</button>
+      </div>
+
+      <div class="priv-chip-grid" id="adjPctChips"></div>
+
+      <div class="priv-input-row">
+        <div class="priv-field">
+          <label id="adjDeductLabel">直接減金額 (MOP)</label>
+          <input type="number" id="adjDeductInput" min="0" placeholder="例如 500" oninput="onAdjInputChange('deduct')" />
+        </div>
+        <div class="priv-field">
+          <label id="adjFinalLabel">指定實收價 (MOP)</label>
+          <input type="number" id="adjFinalInput" min="0" placeholder="例如 9800" oninput="onAdjInputChange('final')" />
+        </div>
+      </div>
+
+      <div id="adjGiftRow" style="margin-top:14px;display:none;">
+        <button class="btn" id="adjGiftToggleBtn" onclick="toggleAdjGift()" style="width:100%;justify-content:center;padding:11px 16px;">🎁 設為專櫃 VIP 免費贈禮</button>
+      </div>
+
+      <div style="margin-top:18px;display:flex;gap:10px;">
+        <button class="btn" style="flex:0 0 auto;" onclick="resetAdjustTarget()" id="adjResetBtn">恢復正價</button>
+        <button class="btn btn-dark" style="flex:1;justify-content:center;" onclick="applyAdjustModal()" id="adjApplyBtn">✓ 確認套用禮遇</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 30s Fullscreen Luxury Commercial Standby Showcase (ZERO PRICE · Street Stopping Hook) -->
   <div class="idle-showcase" id="idleShowcase" onclick="exitStandbyShowcase()" aria-hidden="true">
-    <div class="idle-head">
-      <img src="./assets/logos/shopper-logo-tight.png" alt="SHOPPER" class="idle-logo" />
-      <div class="idle-sub">MACAU FLAGSHIP BOUTIQUE · PARISIAN &amp; LONDONER</div>
-    </div>
-    <div class="idle-stage">
-      <div class="idle-media-box">
-        <video id="idleHeroVideo" muted loop playsinline preload="metadata" poster="./assets/clean/ds-maximum-alpha.png">
-          <source src="./assets/video/dualsonic-maximum-loop.mp4" type="video/mp4" />
-        </video>
+    <video class="idle-bg-video" id="idleHeroVideo" muted loop playsinline preload="metadata" poster="./assets/clean/ds-maximum-alpha.png">
+      <source src="./assets/video/dualsonic-brand-film.mp4" type="video/mp4" />
+    </video>
+    <div class="idle-scrim"></div>
+    <div class="idle-ui-layer">
+      <div class="idle-top-bar">
+        <div class="idle-brand-mark">
+          <div class="idle-brand-word">SHOPPER</div>
+          <div class="idle-brand-sep"></div>
+          <div class="idle-brand-loc">MACAU FLAGSHIP · PARISIAN &amp; LONDONER</div>
+        </div>
+        <div class="idle-cert-pills">
+          <span class="idle-cert-pill">KOREA MADE</span>
+          <span class="idle-cert-pill">KC · CE · FCC</span>
+          <span class="idle-cert-pill" id="idleCertPat">韓國專利技術</span>
+        </div>
       </div>
-      <div class="idle-copy">
-        <div class="idle-kicker"><span class="arc-live-dot"></span>MACAU SIGNATURE DEVICE</div>
-        <h1 class="idle-title">DUALSONIC<br/>Maximum Alpha</h1>
-        <p class="idle-desc">韓國專利雙層超聲波 HIFU ＋ 射頻 ＋ 微電流 7 合 1 旗艦拉提儀，專櫃即時體驗 10 分鐘輪廓提拉。</p>
-        <div class="idle-price"><span>MOP</span>11,290</div>
+
+      <div class="idle-chapter-box" id="idleChapterBox">
+        <div class="idle-chapter-kicker" id="idleChapterKicker"><span class="arc-live-dot"></span><span>KOREA PATENTED BEAUTY TECH</span></div>
+        <h1 class="idle-chapter-title" id="idleChapterTitle">10 分鐘<br/>重塑立體輪廓線</h1>
+        <ul class="idle-chapter-points" id="idleChapterPoints">
+          <li><span class="star">✦</span><span>韓國院線級居家超聲波拉提科技</span></li>
+          <li><span class="star">✦</span><span>專櫃現場免費體驗半臉即時輪廓對比</span></li>
+        </ul>
+      </div>
+
+      <div class="idle-bottom-bar">
+        <div class="idle-progress-wrap">
+          <div class="idle-progress-labels" id="idleProgressLabels">
+            <span class="active">01 輪廓提拉</span>
+            <span>02 專利 7 合 1</span>
+            <span>03 無限發數與認證</span>
+          </div>
+          <div class="tv-chapter-bars" id="idleChapterBars" style="width:280px;">
+            <div class="tv-chapter-bar active"></div>
+            <div class="tv-chapter-bar"></div>
+            <div class="tv-chapter-bar"></div>
+          </div>
+        </div>
+        <div class="idle-wake-pill" id="idleWakePill">✨ 輕觸螢幕・探索澳門專櫃精選</div>
       </div>
     </div>
-    <div class="idle-wake-pill">✨ 輕觸螢幕探索專櫃精選</div>
   </div>
 
   <script>
@@ -2864,7 +3475,14 @@
         highlights: ["60 秒即時視覺效果：半邊面 Demo 最震撼", "無須注射：重要場合前居家安全撫紋"],
         slides: [
           { type: "image", src: "./assets/clean/avinichi-filler.png", label: "01 產品主圖" },
-          { type: "image", src: "./assets/clean/set-avinichi.png", label: "02 熱賣套裝參考" }
+          { type: "image", src: "./assets/ipad-demo/filler/简体/01_avinichi.jpg", label: "02 眼部輕盈撫紋" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/02_avinichi.jpg", label: "03 核心抗皺成分" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/03_avinichi.jpg", label: "04 三重撫紋作用" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/04_avinichi.jpg", label: "05 眼周重點部位" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/05_avinichi.jpg", label: "06 專櫃用法 5 步" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/06_avinichi.jpg", label: "07 眼袋前後對比" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/14_compare.jpg", label: "08 兩支 Filler 對比" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/15_promo.jpg", label: "09 專櫃禮遇方案" }
         ]
       },
 
@@ -3178,16 +3796,260 @@
       }
     ];
 
-    let products = JSON.parse(localStorage.getItem("prive_v7_products") || "null") || DEFAULT_PRODUCTS;
+    // =========================================================================
+    // v11 · LANGUAGE ENGINE (繁 / 简 INSTANT SWITCH FOR UI + DEMOS + GUIDES)
+    // =========================================================================
+    let currentLang = localStorage.getItem("shopper_lang") || "tc";
+    const TC_SC_CHARS = [
+      ["臺","台"],["體","体"],["專","专"],["櫃","柜"],["選","选"],["購","购"],["產","产"],["圖","图"],
+      ["實","实"],["測","测"],["儀","仪"],["護","护"],["膚","肤"],["緊","紧"],["緻","致"],["紋","纹"],
+      ["撫","抚"],["皺","皱"],["淨","净"],["喚","唤"],["潤","润"],["澤","泽"],["亮","亮"],["潔","洁"],
+      ["角","角"],["質","质"],["補","补"],["鎖","锁"],["膠","胶"],["彈","弹"],["臉","脸"],["頜","颌"],
+      ["線","线"],["輪","轮"],["廓","廓"],["層","层"],["雙","双"],["聲","声"],["頻","频"],["電","电"],
+      ["導","导"],["熱","热"],["溫","温"],["溫","温"],["換","换"],["機","机"],["頭","头"],["發","发"],
+      ["數","数"],["無","无"],["限","限"],["認","认"],["證","证"],["製","制"],["國","国"],["韓","韩"],
+      ["歐","欧"],["際","际"],["廠","厂"],["權","权"],["後","后"],["養","养"],["禮","礼"],["遇","遇"],
+      ["優","优"],["惠","惠"],["價","价"],["銀","银"],["額","额"],["總","总"],["計","计"],["節","节"],
+      ["慳","省"],["咗","了"],["嘅","的"],["喺","在"],["睇","看"],["撳","点"],["唔","不"],["冇","没"],
+      ["佢","他"],["哋","们"],["嚟","来"],["講","讲"],["說","说"],["點","点"],["擊","击"],["滑","滑"],
+      ["動","动"],["態","态"],["靜","静"],["單","单"],["張","张"],["開","开"],["關","关"],["閉","闭"],
+      ["設","设"],["置","置"],["調","调"],["整","整"],["復","复"],["恢","恢"],["給","给"],["與","与"],
+      ["為","为"],["您","您"],["貴","贵"],["賓","宾"],["顧","顾"],["問","问"],["網","网"],["格","格"],
+      ["全","全"],["部","部"],["精","精"],["套","套"],["裝","装"],["組","组"],["合","合"],["贈","赠"],
+      ["送","送"],["免","免"],["費","费"],["買","买"],["賣","卖"],["結","结"],["算","算"],["確","确"],
+      ["認","认"],["預","预"],["覽","览"],["屏","屏"],["觸","触"],["螢","萤"],["幕","幕"],["待","待"],
+      ["櫥","橱"],["窗","窗"],["強","强"],["效","效"],["極","极"],["輕","轻"],["盈","盈"],["細","细"],
+      ["緻","致"],["軟","软"],["化","化"],["深","深"],["入","入"],["吸","吸"],["收","收"],["門","门"],
+      ["歷","历"],["時","时"],["間","间"],["鐘","钟"],["鐘","钟"],["這","这"],["個","个"],["還","还"],
+      ["過","过"],["進","进"],["退","退"],["返","返"],["回","回"],["續","续"],["繼","继"],["處","处"],
+      ["理","理"],["應","应"],["該","该"],["樣","样"],["種","种"],["項","项"],["對","对"],["比","比"],
+      ["標","标"],["誌","志"],["檔","档"],["備","备"],["註","注"],["記","记"],["錄","录"],["統","统"],
+      ["營","营"],["業","业"],["務","务"],["灣","湾"],["澳","澳"],["門","门"],["倫","伦"],["敦","敦"],
+      ["黎","黎"],["亞","亚"],["寶","宝"],["支","支"],["付","付"],["幣","币"],["匯","汇"],["率","率"],
+      ["約","约"],["減","减"],["扣","扣"],["抵","抵"],["補","补"],["差","差"],["享","享"],["旅","旅"],
+      ["會","会"],["員","员"],["獨","独"],["特","特"],["屬","属"],["隱","隐"],["形","形"],["氣","气"],
+      ["派","派"],["華","华"],["奢","奢"],["檔","档"],["級","级"],["階","阶"],["進","进"],["步","步"],
+      ["曲","曲"],["驗","验"],["現","现"],["場","场"],["即","即"],["刻","刻"],["馬","马"],["上","上"],
+      ["輕","轻"],["鬆","松"],["享","享"],["受","受"],["覺","觉"],["醒","醒"],["神","神"],["采","采"],
+      ["蘊","蕴"],["含","含"],["經","经"],["醯","酰"],["胺","胺"],["桃","桃"],["殼","壳"],["粉","粉"],
+      ["壓","压"],["力","力"],["沉","沉"],["疲","疲"],["倦","倦"],["濃","浓"],["度","度"],["擊","击"],
+      ["啞","哑"],["蠟","蜡"],["黃","黄"],["打","打"],["造","造"],["透","透"],["顯","显"],["著","著"],
+      ["舒","舒"],["緩","缓"],["兼","兼"],["倍","倍"],["笠","粘"],["嫩","嫩"],["淡","淡"],["乾","干"],
+      ["油","油"],["脂","脂"],["粒","粒"],["眾","众"],["解","解"],["渴","渴"],["敏","敏"],["弱","弱"],
+      ["燥","燥"],["鬆","松"],["弛","弛"],["失","失"],["長","长"],["豐","丰"],["齡","龄"],["愛","爱"],
+      ["重","重"],["塑","塑"],["實","实"],["明","明"],["眸","眸"],["垂","垂"],["皺","皱"],["魚","鱼"],
+      ["尾","尾"],["袋","袋"],["淚","泪"],["溝","沟"],["情","情"],["鏡","镜"],["驚","惊"],["艷","艳"],
+      ["須","须"],["注","注"],["射","射"],["場","场"],["居","居"],["家","家"],["安","安"],["全","全"],
+      ["潔","洁"],["淨","净"],["污","污"],["垢","垢"],["留","留"],["然","然"],["屏","屏"],["障","障"],
+      ["黑","黑"],["圈","圈"],["眼","眼"],["部","部"],["旅","旅"],["客","客"],["購","购"],["溶","溶"],
+      ["融","融"],["膜","膜"],["飽","饱"],["滿","满"],["隕","陨"],["曜","曜"],["粗","粗"],["糙","糙"],
+      ["頑","顽"],["固","固"],["勻","匀"],["鑽","钻"],["石","石"],["感","感"],["火","火"],["山","山"],
+      ["循","循"],["環","环"],["紅","红"],["翡","翡"],["翠","翠"],["微","微"],["珠","珠"],["塗","涂"],
+      ["抹","抹"],["瞬","瞬"],["釋","释"],["放","放"],["鮮","鲜"],["活","活"],["能","能"],["量","量"],
+      ["藝","艺"],["術","术"],["專","专"],["賣","卖"],["館","馆"],["陳","陈"],["列","列"],["左","左"],
+      ["右","右"],["掃","扫"],["探","探"],["索","索"],["切","切"],["換","换"],["點","点"],["兩","两"],
+      ["側","侧"],["廣","广"],["告","告"],["播","播"],["放","放"],["暫","暂"],["停","停"],["載","载"],
+      ["號","号"],["碼","码"],["新","新"],["增","增"],["刪","删"],["除","除"],["儲","储"],["存","存"]
+    ];
+    const TC_SC_MAP = Object.fromEntries(TC_SC_CHARS);
+    function tr(str) {
+      if (currentLang !== "sc" || !str) return str || "";
+      let s = String(str)
+        .replace(/慳咗/g, "节省了")
+        .replace(/睇詳情/g, "看详情")
+        .replace(/睇下一張/g, "看下一张")
+        .replace(/已睇晒/g, "已看完全部")
+        .replace(/啱/g, "适合")
+        .replace(/唔笠/g, "不黏腻")
+        .replace(/唔起油脂粒/g, "不起脂肪粒")
+        .replace(/唔使/g, "无需")
+        .replace(/唔知搽咩/g, "不知道配什么护肤品")
+        .replace(/一部搞掂/g, "一机搞定")
+        .replace(/屋企/g, "在家")
+        .replace(/扣返已購/g, "抵扣已购")
+        .replace(/半邊面/g, "半边脸")
+        .replace(/去角質/g, "去角质")
+        .replace(/爽膚水/g, "爽肤水")
+        .replace(/精華/g, "精华");
+      let out = "";
+      for (const ch of s) out += TC_SC_MAP[ch] || ch;
+      return out;
+    }
+
+    const DEMO_SC_RULES = [
+      ["/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/", "/简体/01 Avinichi/简 Avinichi 01 Polishing Peel 去角质/"],
+      ["/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/", "/简体/01 Avinichi/简 Avinichi 02 Morning Glow 日霜/"],
+      ["/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/", "/简体/01 Avinichi/简 Avinichi 03 Night Repair Cream 晚霜/"],
+      ["/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/", "/简体/02 Napara/简 Napara 01 Facial Peel 去角质/"],
+      ["/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/", "/简体/02 Napara/简 Napara 02 AM Infusion 日霜/"],
+      ["/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/", "/简体/02 Napara/简 Napara 03 Vitamin C Night Cream 晚霜/"],
+      ["/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/", "/简体/02 Napara/简 Napara 04 Vitamin C Serum 精华/"],
+      ["/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/", "/简体/03 Dualsonic/简 Dualsonic 01 Aqua 爽肤水/"],
+      ["/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/", "/简体/03 Dualsonic/简 Dualsonic 02 Aqua 眼部精华/"],
+      ["/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/", "/简体/03 Dualsonic/简 Dualsonic 03 Aqua 面霜/"],
+      ["/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/", "/简体/03 Dualsonic/简 Dualsonic 04 Lifting 爽肤水/"],
+      ["/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/", "/简体/03 Dualsonic/简 Dualsonic 05 Lifting 眼霜/"],
+      ["/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/", "/简体/03 Dualsonic/简 Dualsonic 06 Lifting 面霜/"]
+    ];
+    function resolveDemoSrc(src) {
+      if (!src || currentLang !== "sc") return src;
+      for (const [tcSeg, scSeg] of DEMO_SC_RULES) {
+        if (src.includes(tcSeg)) return src.replace(tcSeg, scSeg);
+      }
+      return src;
+    }
+
+    function setLang(lang) {
+      currentLang = lang === "sc" ? "sc" : "tc";
+      localStorage.setItem("shopper_lang", currentLang);
+      document.documentElement.lang = currentLang === "sc" ? "zh-Hans" : "zh-Hant";
+      document.getElementById("langTcBtn")?.classList.toggle("active", currentLang === "tc");
+      document.getElementById("langScBtn")?.classList.toggle("active", currentLang === "sc");
+      applyStaticTranslations();
+      renderStoryCats();
+      renderCatalog();
+      if (document.getElementById("detailView")?.classList.contains("active") && currentProduct) {
+        openDetail(currentProduct.id);
+      }
+      if (document.getElementById("bagDrawer")?.classList.contains("open")) {
+        renderBag();
+      }
+      syncCommercialChapter(_activeAdChapter, true);
+      showToast(currentLang === "sc" ? "已切换为简体中文（含实测图与用法卡）" : "已切換為繁體中文（含實測圖與用法卡）");
+    }
+
+    function applyStaticTranslations() {
+      const setTxt = (id, tcText) => { const el = document.getElementById(id); if (el) el.textContent = tr(tcText); };
+      setTxt("topStandbyBtn", "📺 待機");
+      setTxt("topBrandBtn", "🏛️ 品牌實力");
+      setTxt("topResetBtn", "✨ 新客重置");
+      setTxt("topBagLabel", "🛍️ 尊享禮遇袋");
+      setTxt("tvCtaBtn", "探索皇牌儀器 →");
+      setTxt("modeArcBtn", "✨ 弧形展台");
+      setTxt("modeGridBtn", "⊞ 全部網格");
+      setTxt("idleCertPat", "韓國專利技術");
+      setTxt("idleWakePill", "✨ 輕觸螢幕・探索澳門專櫃精選");
+      const pl = document.getElementById("idleProgressLabels");
+      if (pl) {
+        const spans = pl.querySelectorAll("span");
+        const labels = ["01 輪廓提拉", "02 專利 7 合 1", "03 無限發數與認證"];
+        spans.forEach((sp, i) => { if (labels[i]) sp.textContent = tr(labels[i]); });
+      }
+      const backBtn = document.querySelector("#detailView .back-bar button");
+      if (backBtn) backBtn.textContent = tr("← 返回陳列館");
+      const backHint = document.querySelector("#detailView .back-bar span");
+      if (backHint) backHint.textContent = tr("👆 左右滑動瀏覽產品實測與前後對比");
+      const dBtns = document.querySelectorAll("#detailView .detail-price-row button");
+      if (dBtns[0]) dBtns[0].textContent = tr("📄 產品用法卡");
+      if (dBtns[1]) dBtns[1].textContent = tr("🌐 官網參考價");
+      const ctaBtns = document.querySelectorAll("#detailView .detail-cta button");
+      if (ctaBtns[0]) ctaBtns[0].textContent = tr("＋ 加入尊享禮遇袋");
+      if (ctaBtns[1]) ctaBtns[1].textContent = tr("🛍️ 立即結算");
+      const drHeadBtns = document.querySelectorAll("#bagDrawer .drawer-head button");
+      if (drHeadBtns[0]) drHeadBtns[0].textContent = tr("← 繼續選購");
+      const drTitle = document.querySelector("#bagDrawer .drawer-title");
+      if (drTitle) drTitle.textContent = tr("🛍️ 尊享禮遇成交清單");
+      const quoteBtn = document.querySelector("#bagDrawer .drawer-foot .btn-gold");
+      if (quoteBtn) quoteBtn.textContent = tr("✨ 全屏預覽尊享禮遇單");
+    }
+
+    // 3-Act Luxury Commercial Chapters (ZERO PRICE · Verified Facts Only)
+    const AD_CHAPTERS = [
+      {
+        kicker: "KOREA PATENTED BEAUTY TECH · 韓國高端美容科技",
+        tvHeadline: "10 分鐘・重塑立體輪廓線",
+        tvSub: "韓國專利雙層超聲波 7 合 1 旗艦儀器 · 無限發數免換機頭 · 專櫃免費體驗",
+        idleTitle: "10 分鐘<br/>重塑立體輪廓線",
+        points: [
+          "韓國院線級居家超聲波拉提科技，專攻下頜線與蘋果肌",
+          "專櫃現場免費體驗，即場親眼見證半臉緊緻對比"
+        ]
+      },
+      {
+        kicker: "PATENTED DUAL-LAYER HIFU · 韓國專利雙層超聲波",
+        tvHeadline: "7 種專業科技・6 大智能模式",
+        tvSub: "專利雙層 HIFU 同步聚焦深淺皮層 · 射頻 RF ＋ 紅光 ＋ 微電流 ＋ 精華導入",
+        idleTitle: "7 種專業科技<br/>6 大智能模式",
+        points: [
+          "韓國專利雙層 HIFU：單次同時照顧真皮層與深層輪廓",
+          "整合三重射頻 RF、微電流、LED 紅光及精華導入一機全包"
+        ]
+      },
+      {
+        kicker: "UNLIMITED SHOTS · 韓國原廠國際認證旗艦",
+        tvHeadline: "無限 HIFU 發數・免換機頭",
+        tvSub: "零耗材超高性價比 · 韓國原廠製造 · 通過 KC / CE / FCC 國際安全認證",
+        idleTitle: "無限發數・免換機頭<br/>極致院線性價比",
+        points: [
+          "無發數上限、零後續機頭耗材費，全臉眼周長期居家享用",
+          "100% 韓國原廠製造 · 通過 KC / CE / FCC 國際安全認證"
+        ]
+      }
+    ];
+    let _activeAdChapter = 0;
+
+    function syncCommercialChapter(idx, force) {
+      if (!force && idx === _activeAdChapter) return;
+      _activeAdChapter = idx;
+      const ch = AD_CHAPTERS[idx] || AD_CHAPTERS[0];
+
+      // Update Mounted 16:9 Home TV Banner
+      const tvK = document.getElementById("tvKicker");
+      const tvH = document.getElementById("tvHeadline");
+      const tvS = document.getElementById("tvSub");
+      if (tvK) tvK.innerHTML = `<span class="arc-live-dot"></span>${tr(ch.kicker)}`;
+      if (tvH) tvH.textContent = tr(ch.tvHeadline);
+      if (tvS) tvS.textContent = tr(ch.tvSub);
+      document.querySelectorAll("#tvChapterBars .tv-chapter-bar").forEach((b, i) => b.classList.toggle("active", i === idx));
+
+      // Update Fullscreen Standby Showcase
+      const box = document.getElementById("idleChapterBox");
+      const iK = document.getElementById("idleChapterKicker");
+      const iT = document.getElementById("idleChapterTitle");
+      const iP = document.getElementById("idleChapterPoints");
+      if (box && !force) {
+        box.classList.add("fading");
+        setTimeout(() => {
+          if (iK) iK.innerHTML = `<span class="arc-live-dot"></span><span>${tr(ch.kicker)}</span>`;
+          if (iT) iT.innerHTML = tr(ch.idleTitle);
+          if (iP) iP.innerHTML = ch.points.map(pt => `<li><span class="star">✦</span><span>${tr(pt)}</span></li>`).join("");
+          box.classList.remove("fading");
+        }, 180);
+      } else {
+        if (iK) iK.innerHTML = `<span class="arc-live-dot"></span><span>${tr(ch.kicker)}</span>`;
+        if (iT) iT.innerHTML = tr(ch.idleTitle);
+        if (iP) iP.innerHTML = ch.points.map(pt => `<li><span class="star">✦</span><span>${tr(pt)}</span></li>`).join("");
+      }
+      document.querySelectorAll("#idleChapterBars .tv-chapter-bar").forEach((b, i) => b.classList.toggle("active", i === idx));
+      document.querySelectorAll("#idleProgressLabels span").forEach((s, i) => s.classList.toggle("active", i === idx));
+    }
+
+    (function bindAdVideoSync() {
+      ["heroTvVideo", "idleHeroVideo"].forEach(vidId => {
+        const v = document.getElementById(vidId);
+        if (!v) return;
+        v.addEventListener("timeupdate", () => {
+          if (v.paused) return;
+          const t = v.currentTime || 0;
+          const chIdx = t < 4.6 ? 0 : (t < 9.2 ? 1 : 2);
+          syncCommercialChapter(chIdx, false);
+        });
+      });
+    })();
+
+    let products = JSON.parse(localStorage.getItem("shopper_v11_products") || "null") || DEFAULT_PRODUCTS;
     let activeBrand = "全部澳門精選";
     let currentProduct = null;
     let currentSlideIdx = 0;
     let bag = [];
     let vipMode = false;
     let orderDiscountPct = 0;
+    let customOrderDeduct = 0;
     let customOrderTotal = null;
     let tradeInCredit = 0;
-    let tradeInLabel = "已購 Peeling 抵扣";
+    let tradeInLabel = "同日專櫃升級抵扣";
+    let paymentPromo = null;   // null | 'alipay' (10%) | 'wechat' (12%)
+    let sandsPromo = false;    // boolean (15% stackable!)
 
     function applyUpsellPeelingPromo() {
       bag = [
@@ -3219,15 +4081,17 @@
     }
 
     const STORY_CATS = [
-      { id: "all", label: "全部精選", img: "./assets/clean/ds-maximum-alpha.png" },
-      { id: "sets", label: "王牌套裝", img: "./assets/clean/set-maxalpha-elesq.png" },
-      { id: "devices", label: "美容儀", img: "./assets/clean/ds-professional-alpha.png" },
-      { id: "peeling", label: "Peeling", img: "./assets/clean/napara-peel.png" },
-      { id: "eye", label: "眼部護理", img: "./assets/clean/elesq-ab-eye.png" },
-      { id: "skincare", label: "基礎護膚", img: "./assets/clean/doena-ampoule.png" }
+      { id: "promo", label: "精選禮遇", brand: "精選套裝", img: "./assets/logos/brand-promo.svg" },
+      { id: "DUALSONIC", label: "DUALSONIC", brand: "DUALSONIC", img: "./assets/logos/dualsonic.png" },
+      { id: "AVINICHI", label: "AVINICHI", brand: "AVINICHI", img: "./assets/logos/brand-avinichi.svg" },
+      { id: "NAPARA", label: "NAPARA", brand: "NAPARA", img: "./assets/logos/brand-napara.svg" },
+      { id: "ELESQ", label: "ELESQ", brand: "ELESQ", img: "./assets/logos/brand-elesq.svg" },
+      { id: "DO-ENA", label: "DO-ENA", brand: "DO-ENA", img: "./assets/logos/brand-doena.svg" },
+      { id: "LIONESSE", label: "LIONESSE", brand: "LIONESSE", img: "./assets/logos/lionesse.png" },
+      { id: "CELESTOLITE", label: "CELESTOLITE", brand: "CELESTOLITE", img: "./assets/logos/celestolite.png" }
     ];
 
-    let activeStoryCat = "all";
+    let activeStoryCat = "promo";
     let catalogMode = "arc";
     let arcIndex = 0;
     let arcFilteredList = [];
@@ -3236,22 +4100,14 @@
     let arcDragOffset = 0;
 
     function getFilteredProducts() {
-      let list = products.slice();
-      if (activeStoryCat === "sets") {
-        list = list.filter(p => p.brand === "精選套裝");
-      } else if (activeStoryCat === "devices") {
-        list = list.filter(p => p.brand === "DUALSONIC");
-      } else if (activeStoryCat === "peeling") {
-        list = list.filter(p => /peeling|去角質|napara/i.test(p.name + " " + p.brand + " " + p.desc));
-      } else if (activeStoryCat === "eye") {
-        list = list.filter(p => /eye|眼/i.test(p.name + " " + p.desc));
-      } else if (activeStoryCat === "skincare") {
-        list = list.filter(p => p.brand !== "DUALSONIC" && p.brand !== "精選套裝");
+      if (activeStoryCat === "promo") {
+        // Featured Promotion Sets + Hero Flagships so the showcase opens with Maximum Alpha + VIP Sets!
+        const heroIds = ["ds-max-alpha", "avinichi-filler", "set-avinichi-trio", "macau-vip-set", "set-alto-doena", "set-lionesse-wp"];
+        const heroItems = heroIds.map(id => products.find(p => p.id === id)).filter(Boolean);
+        const restSets = products.filter(p => p.brand === "精選套裝" && !heroIds.includes(p.id));
+        return [...heroItems, ...restSets];
       }
-      if (activeBrand !== "全部澳門精選") {
-        list = list.filter(p => p.brand === activeBrand);
-      }
-      return list;
+      return products.filter(p => p.brand === activeStoryCat);
     }
 
     function renderStoryCats() {
@@ -3261,20 +4117,19 @@
         <button class="story-cat-item ${c.id === activeStoryCat ? 'active' : ''}" onclick="selectStoryCat('${c.id}')">
           <div class="story-ring">
             <div class="story-ring-inner">
-              <img src="${c.img}" alt="${c.label}" />
+              <img src="${c.img}" alt="${tr(c.label)}" />
             </div>
           </div>
-          <span class="story-label">${c.label}</span>
+          <span class="story-label">${tr(c.label)}</span>
         </button>
       `).join("");
     }
 
     function selectStoryCat(catId) {
       activeStoryCat = catId;
-      activeBrand = "全部澳門精選";
+      activeBrand = catId === "promo" ? "全部澳門精選" : catId;
       arcIndex = 0;
       renderStoryCats();
-      renderBrandBar();
       showCatalog();
       renderCatalog();
     }
@@ -3454,18 +4309,21 @@
       const detailBtn = document.getElementById("arcDockDetailBtn");
       const counterEl = document.getElementById("arcCounterText");
 
-      if (brandEl) brandEl.textContent = p.brand + (p.tag ? ` · ${p.tag}` : "");
-      if (demosEl) demosEl.textContent = p.heroVideo ? `🎬 實機微距片 ＋ ${p.slides.length} 張實測圖` : `📷 ${p.slides.length} 張實測圖 / Demo`;
-      if (nameEl) nameEl.textContent = p.name;
-      if (descEl) descEl.textContent = p.desc;
+      if (brandEl) brandEl.textContent = tr(p.brand) + (p.tag ? ` · ${tr(p.tag)}` : "");
+      if (demosEl) demosEl.textContent = p.heroVideo
+        ? tr(`🎬 實機微距片 ＋ ${p.slides.length} 張實測圖`)
+        : tr(`📷 ${p.slides.length} 張實測圖 / Demo`);
+      if (nameEl) nameEl.textContent = tr(p.name);
+      if (descEl) descEl.textContent = tr(p.desc);
       if (addBtn) {
-        addBtn.textContent = `＋ 加入成交單 · MOP ${p.price.toLocaleString()}`;
+        addBtn.textContent = tr(`＋ 加入成交單 · MOP ${p.price.toLocaleString()}`);
         addBtn.onclick = () => {
           const centerImg = document.querySelector(`.arc-item[data-idx="${arcIndex}"] .arc-product-wrap`) || addBtn;
           addToBag(p.id, false, centerImg);
         };
       }
       if (detailBtn) {
+        detailBtn.textContent = tr("睇詳情 / Demo 圖 →");
         detailBtn.onclick = () => openDetail(p.id);
       }
       if (counterEl) {
@@ -3568,30 +4426,41 @@
       renderCatalog();
     }
 
+    function syncHeroTvVisibility() {
+      const tvWrap = document.getElementById("heroTvWrap");
+      const tvVid = document.getElementById("heroTvVideo");
+      const detailOpen = document.getElementById("detailView")?.classList.contains("active");
+      const showTv = !detailOpen && activeStoryCat === "promo";
+      if (tvWrap) tvWrap.style.display = showTv ? "block" : "none";
+      if (tvVid) {
+        if (showTv) tvVid.play().catch(() => {});
+        else if (!tvVid.paused) { try { tvVid.pause(); } catch (e) {} }
+      }
+    }
+
     function renderCatalog() {
       const list = getFilteredProducts();
       arcFilteredList = list;
       const catObj = STORY_CATS.find(c => c.id === activeStoryCat);
-      const titleText = activeBrand !== "全部澳門精選"
-        ? activeBrand
-        : (catObj && catObj.id !== "all" ? catObj.label : "澳門專櫃精選");
+      const titleText = catObj ? tr(catObj.label) : tr("澳門專櫃精選");
       document.getElementById("catalogTitle").textContent = titleText;
+      syncHeroTvVisibility();
       renderArcStage();
       setCatalogMode(catalogMode);
       document.getElementById("productGrid").innerHTML = list.map(p => `
         <div class="product-card" onclick="openDetail('${p.id}')">
           <div class="card-img-wrap">
-            <img src="${p.slides[0]?.src || './assets/ds-maximum-alpha.webp'}" alt="${p.name}" loading="lazy" />
-            ${p.tag ? `<span class="card-tag">${p.tag}</span>` : ''}
-            <span class="slide-count-pill">📷 ${p.slides.length} 張圖 / Demo</span>
+            <img src="${p.slides[0]?.src || './assets/clean/ds-maximum-alpha.png'}" alt="${tr(p.name)}" loading="lazy" />
+            ${p.tag ? `<span class="card-tag">${tr(p.tag)}</span>` : ''}
+            <span class="slide-count-pill">${tr(`📷 ${p.slides.length} 張圖 / Demo`)}</span>
           </div>
           <div class="card-body">
-            <div class="card-brand">${p.brand}</div>
-            <h3 class="card-name">${p.name}</h3>
-            <p class="card-desc">${p.desc}</p>
+            <div class="card-brand">${tr(p.brand)}</div>
+            <h3 class="card-name">${tr(p.name)}</h3>
+            <p class="card-desc">${tr(p.desc)}</p>
             <div class="card-footer">
               <div class="card-price"><span>MOP</span>${p.price.toLocaleString()}</div>
-              <button class="quick-add" onclick="event.stopPropagation(); addToBag('${p.id}', false, this)">＋ 加入袋</button>
+              <button class="quick-add" onclick="event.stopPropagation(); addToBag('${p.id}', false, this)">${tr("＋ 加入袋")}</button>
             </div>
           </div>
         </div>
@@ -3603,11 +4472,11 @@
       if (dv && !dv.paused) { try { dv.pause(); } catch (e) {} }
       document.getElementById("catalogView").style.display = "block";
       document.getElementById("detailView").classList.remove("active");
-      document.getElementById("brandBarWrap").style.display = "block";
       const sc = document.getElementById("storyCatWrap");
       if (sc) sc.style.display = "block";
       const pm = document.getElementById("promoMarqueeWrap");
       if (pm) pm.style.display = "block";
+      syncHeroTvVisibility();
       scheduleArcCenterVideo();
     }
 
@@ -3634,40 +4503,45 @@
       pauseAllArcVideos();
 
       document.getElementById("catalogView").style.display = "none";
-      document.getElementById("brandBarWrap").style.display = "none";
+      const tvHide = document.getElementById("heroTvWrap");
+      if (tvHide) tvHide.style.display = "none";
+      const tvVid = document.getElementById("heroTvVideo");
+      if (tvVid && !tvVid.paused) { try { tvVid.pause(); } catch (e) {} }
       const scHide = document.getElementById("storyCatWrap");
       if (scHide) scHide.style.display = "none";
       const pmHide = document.getElementById("promoMarqueeWrap");
       if (pmHide) pmHide.style.display = "none";
       document.getElementById("detailView").classList.add("active");
-      document.getElementById("dBrand").textContent = currentProduct.brand;
-      document.getElementById("dName").textContent = currentProduct.name;
-      document.getElementById("dDesc").textContent = currentProduct.desc;
+      document.getElementById("dBrand").textContent = tr(currentProduct.brand);
+      document.getElementById("dName").textContent = tr(currentProduct.name);
+      document.getElementById("dDesc").textContent = tr(currentProduct.desc);
       document.getElementById("dPrice").innerHTML = `<small>MOP</small>${currentProduct.price.toLocaleString()}`;
       document.getElementById("officialPriceBox").classList.remove("show");
-      document.getElementById("officialPriceBox").innerHTML = `美國／國際官網建議零售價：<strong>USD $${(currentProduct.officialUsd || Math.round(currentProduct.price / 7.5)).toLocaleString()}</strong>（約 MOP ${Math.round((currentProduct.officialUsd || Math.round(currentProduct.price / 7.5)) * 8.05).toLocaleString()}）`;
-      document.getElementById("dHighlights").innerHTML = (currentProduct.highlights || []).map(h => `<li>${h}</li>`).join("");
+      document.getElementById("officialPriceBox").innerHTML = tr(`美國／國際官網建議零售價：`) + `<strong>USD $${(currentProduct.officialUsd || Math.round(currentProduct.price / 7.5)).toLocaleString()}</strong>` + tr(`（約 MOP ${Math.round((currentProduct.officialUsd || Math.round(currentProduct.price / 7.5)) * 8.05).toLocaleString()}）`);
+      document.getElementById("dHighlights").innerHTML = (currentProduct.highlights || []).map(h => `<li>${tr(h)}</li>`).join("");
 
       const track = document.getElementById("carouselTrack");
       track.innerHTML = currentProduct.slides.map((s, idx) => {
+        const resolvedSrc = resolveDemoSrc(s.src);
+        const slideLabel = tr(s.label);
         if (s.type === "ba") {
           return `
             <div class="carousel-slide">
               <div class="ba-slide">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <span class="slide-pill">${s.label}</span>
-                  <span class="swipe-hint">← 繼續向左掃</span>
+                  <span class="slide-pill">${slideLabel}</span>
+                  <span class="swipe-hint">${tr("← 繼續向左掃")}</span>
                 </div>
                 <div class="ba-grid">
                   <div class="ba-box">
-                    <div class="ba-box-head before"><span>BEFORE</span><span>使用前</span></div>
-                    <div class="ba-box-img"><img src="${s.beforeImg}" alt="Before" /></div>
-                    <div class="ba-box-foot">${s.beforeNote}</div>
+                    <div class="ba-box-head before"><span>BEFORE</span><span>${tr("使用前")}</span></div>
+                    <div class="ba-box-img"><img src="${resolveDemoSrc(s.beforeImg)}" alt="Before" /></div>
+                    <div class="ba-box-foot">${tr(s.beforeNote)}</div>
                   </div>
                   <div class="ba-box">
-                    <div class="ba-box-head after"><span>AFTER</span><span>Demo 實測後</span></div>
-                    <div class="ba-box-img"><img src="${s.afterImg}" alt="After" /></div>
-                    <div class="ba-box-foot">${s.afterNote}</div>
+                    <div class="ba-box-head after"><span>AFTER</span><span>${tr("Demo 實測後")}</span></div>
+                    <div class="ba-box-img"><img src="${resolveDemoSrc(s.afterImg)}" alt="After" /></div>
+                    <div class="ba-box-foot">${tr(s.afterNote)}</div>
                   </div>
                 </div>
               </div>
@@ -3678,27 +4552,27 @@
           return `
             <div class="carousel-slide">
               <div class="detail-video-wrap" id="detailVideoWrap">
-                <img src="${s.src}" alt="${s.label}" />
-                <video id="detailHeroVideo" muted loop playsinline preload="metadata" poster="${s.src}">
+                <img src="${resolvedSrc}" alt="${slideLabel}" />
+                <video id="detailHeroVideo" muted loop playsinline preload="metadata" poster="${resolvedSrc}">
                   <source src="${currentProduct.heroVideo}" type="video/mp4" />
                 </video>
                 <button class="detail-video-toggle" id="detailVideoToggleBtn" onclick="event.stopPropagation(); toggleDetailHeroVideo()">
-                  <span class="arc-live-dot"></span> 實機動態中
+                  <span class="arc-live-dot"></span> ${tr("實機動態中")}
                 </button>
               </div>
               <div class="slide-caption-bar">
-                <span class="slide-pill">${s.label} · 實機微距</span>
-                ${idx < currentProduct.slides.length - 1 ? '<span class="swipe-hint">← 向左掃睇下一張</span>' : '<span class="swipe-hint">已睇晒全部圖片 ✓</span>'}
+                <span class="slide-pill">${slideLabel} · ${tr("實機微距")}</span>
+                ${idx < currentProduct.slides.length - 1 ? `<span class="swipe-hint">${tr("← 向左掃睇下一張")}</span>` : `<span class="swipe-hint">${tr("已睇晒全部圖片 ✓")}</span>`}
               </div>
             </div>
           `;
         }
         return `
           <div class="carousel-slide">
-            <img src="${s.src}" alt="${s.label}" />
+            <img src="${resolvedSrc}" alt="${slideLabel}" />
             <div class="slide-caption-bar">
-              <span class="slide-pill">${s.label}</span>
-              ${idx < currentProduct.slides.length - 1 ? '<span class="swipe-hint">← 向左掃睇下一張</span>' : '<span class="swipe-hint">已睇晒全部圖片 ✓</span>'}
+              <span class="slide-pill">${slideLabel}</span>
+              ${idx < currentProduct.slides.length - 1 ? `<span class="swipe-hint">${tr("← 向左掃睇下一張")}</span>` : `<span class="swipe-hint">${tr("已睇晒全部圖片 ✓")}</span>`}
             </div>
           </div>
         `;
@@ -3707,8 +4581,8 @@
       const strip = document.getElementById("thumbStrip");
       strip.innerHTML = currentProduct.slides.map((s, idx) => `
         <div class="thumb-item ${idx === 0 ? 'active' : ''}" onclick="goToSlide(${idx})" id="thumb-${idx}">
-          <img src="${s.type === 'ba' ? s.afterImg : s.src}" alt="${s.label}" />
-          <div class="thumb-label">${s.label}</div>
+          <img src="${resolveDemoSrc(s.type === 'ba' ? s.afterImg : s.src)}" alt="${tr(s.label)}" />
+          <div class="thumb-label">${tr(s.label)}</div>
         </div>
       `).join("");
 
@@ -3851,7 +4725,7 @@
     }
 
     function calcBag() {
-      let originalTotal = 0, paidCount = 0, giftCount = 0, giftValue = 0, subTotal = 0;
+      let originalTotal = 0, paidOrigTotal = 0, paidCount = 0, giftCount = 0, giftValue = 0, subTotal = 0;
       bag.forEach(item => {
         const lineOrig = item.price * item.qty;
         originalTotal += lineOrig;
@@ -3860,97 +4734,255 @@
           giftValue += lineOrig;
         } else {
           paidCount += item.qty;
+          paidOrigTotal += lineOrig;
           subTotal += getLineFinal(item);
         }
       });
-      let afterOrderDisc = subTotal * (1 - orderDiscountPct / 100);
+
+      const invoiceLines = [];
+      invoiceLines.push({ type: "base", label: tr(`產品正價總計（${paidCount + giftCount} 件）`), amount: fmt(originalTotal) });
+
+      if (giftCount > 0) {
+        invoiceLines.push({ type: "gift", label: tr(`🎁 專櫃免費贈禮（${giftCount} 件）`), amount: `− ${fmt(giftValue)}` });
+      }
+      const itemDiscAmt = Math.max(0, paidOrigTotal - subTotal);
+      if (itemDiscAmt > 0) {
+        invoiceLines.push({ type: "deduct", label: tr("✦ 單品專櫃禮遇調整"), amount: `− ${fmt(itemDiscAmt)}` });
+      }
+
+      let running = subTotal;
+
+      // Stackable Partner Privileges (Sands 85折 + Alipay 9折 / WeChat 88折 stack cleanly line by line!)
+      if (sandsPromo && running > 0) {
+        const d = Math.round(running * 0.15);
+        running = Math.max(0, running - d);
+        invoiceLines.push({ type: "deduct", label: tr("✦ 金沙旅享會員專享（85 折）"), amount: `− ${fmt(d)}` });
+      }
+      if (paymentPromo === "alipay" && running > 0) {
+        const d = Math.round(running * 0.10);
+        running = Math.max(0, running - d);
+        invoiceLines.push({ type: "deduct", label: tr("✦ 支付寶 Alipay 專屬禮遇（9 折）"), amount: `− ${fmt(d)}` });
+      } else if (paymentPromo === "wechat" && running > 0) {
+        const d = Math.round(running * 0.12);
+        running = Math.max(0, running - d);
+        invoiceLines.push({ type: "deduct", label: tr("✦ 微信支付專屬禮遇（88 折）"), amount: `− ${fmt(d)}` });
+      }
+
+      if (orderDiscountPct > 0 && running > 0) {
+        const d = Math.round(running * (orderDiscountPct / 100));
+        running = Math.max(0, running - d);
+        const zhe = ((100 - orderDiscountPct) / 10).toFixed(1).replace(/\.0$/, "");
+        invoiceLines.push({ type: "deduct", label: tr(`✦ 專櫃 VIP 尊享禮遇（${zhe} 折）`), amount: `− ${fmt(d)}` });
+      }
+      if (customOrderDeduct > 0 && running > 0) {
+        const d = Math.min(running, Math.round(customOrderDeduct));
+        running = Math.max(0, running - d);
+        invoiceLines.push({ type: "deduct", label: tr("✦ 專櫃專屬立減禮遇"), amount: `− ${fmt(d)}` });
+      }
       if (customOrderTotal !== null && customOrderTotal !== undefined && customOrderTotal !== "") {
-        afterOrderDisc = Math.max(0, Number(customOrderTotal));
+        const target = Math.max(0, Number(customOrderTotal));
+        const diff = Math.round(running - target);
+        running = target;
+        if (diff > 0) {
+          invoiceLines.push({ type: "deduct", label: tr("✦ 專櫃 VIP 定制禮遇價"), amount: `− ${fmt(diff)}` });
+        }
       }
-      const finalTotal = Math.max(0, afterOrderDisc - (tradeInCredit || 0));
-      const saved = Math.max(0, originalTotal - afterOrderDisc);
+
+      const afterOrderDisc = running;
+      let finalTotal = afterOrderDisc;
+      if (tradeInCredit > 0) {
+        const appliedCredit = Math.min(finalTotal, tradeInCredit);
+        finalTotal = Math.max(0, finalTotal - appliedCredit);
+        invoiceLines.push({ type: "deduct", label: `✦ ${tr(tradeInLabel)}`, amount: `− ${fmt(appliedCredit)}` });
+      }
+
+      const saved = Math.max(0, originalTotal - finalTotal);
       const savedPct = originalTotal > 0 ? Math.round((saved / originalTotal) * 100) : 0;
-      return { originalTotal, paidCount, giftCount, giftValue, subTotal, afterOrderDisc, finalTotal, saved, savedPct };
-    }
-
-    function promptEditItemPrice(idx) {
-      const item = bag[idx];
-      if (!item || item.isGift) return;
-      const cur = Math.round(getLineFinal(item));
-      const val = prompt(`修改「${item.name}」實收價錢 (MOP)\n留空則恢復原價 MOP ${item.price * item.qty}`, cur);
-      if (val === null) return;
-      if (val.trim() === "") {
-        item.customPrice = null;
-        item.discountPct = 0;
-      } else {
-        const num = Number(val.replace(/[^\d.]/g, ""));
-        if (!isNaN(num) && num >= 0) {
-          item.customPrice = num;
-          item.discountPct = 0;
-        }
-      }
-      customOrderTotal = null;
-      renderBag();
-    }
-
-    function promptEditItemPct(idx) {
-      const item = bag[idx];
-      if (!item || item.isGift) return;
-      const cur = getLineDiscPct(item);
-      const val = prompt(`修改「${item.name}」折扣 Percentage (% OFF)\n例如輸入 20 即減 20%（8折），輸入 0 恢復正價`, cur || "");
-      if (val === null) return;
-      const num = Math.max(0, Math.min(100, Number(val.replace(/[^\d.]/g, "")) || 0));
-      item.customPrice = null;
-      item.discountPct = num;
-      customOrderTotal = null;
-      renderBag();
-    }
-
-    function promptEditOrderTotal() {
-      const c = calcBag();
-      const val = prompt(`直接修改全單優惠總價 (MOP)\n（原價總值 ${fmt(c.originalTotal)}，留空恢復自動計算）`, Math.round(c.afterOrderDisc));
-      if (val === null) return;
-      if (val.trim() === "") {
-        customOrderTotal = null;
-      } else {
-        const num = Number(val.replace(/[^\d.]/g, ""));
-        if (!isNaN(num) && num >= 0) {
-          customOrderTotal = num;
-          orderDiscountPct = 0;
-          activePartnerPromo = null;
-        }
-      }
-      renderBag();
+      return { originalTotal, paidCount, giftCount, giftValue, subTotal, afterOrderDisc, finalTotal, saved, savedPct, invoiceLines };
     }
 
     const MOP_TO_RMB = 0.89;
-    let activePartnerPromo = null;
-
     function fmtRmb(mopVal) {
       const rmb = Math.round((Number(mopVal) || 0) * MOP_TO_RMB);
       return "¥" + rmb.toLocaleString("en-US");
     }
 
-    function applyPartnerPromo(key, pct, label) {
-      if (activePartnerPromo === key) {
-        activePartnerPromo = null;
-        orderDiscountPct = 0;
-        showToast("已取消 " + label);
+    function togglePaymentPromo(key, label) {
+      if (paymentPromo === key) {
+        paymentPromo = null;
+        showToast(tr("已取消 ") + tr(label));
       } else {
-        activePartnerPromo = key;
-        orderDiscountPct = pct;
+        paymentPromo = key;
         customOrderTotal = null;
-        showToast("已套用 " + label);
+        showToast(tr("已疊加 ") + tr(label));
       }
       renderBag();
     }
 
-    function promptEditOrderPct() {
-      const val = prompt(`輸入全單額外折扣 Percentage (% OFF)\n例如輸入 15 即全單減 15%，輸入 0 取消`, orderDiscountPct || "");
-      if (val === null) return;
-      orderDiscountPct = Math.max(0, Math.min(95, Number(val.replace(/[^\d.]/g, "")) || 0));
-      activePartnerPromo = null;
-      customOrderTotal = null;
+    function toggleSandsPromo() {
+      sandsPromo = !sandsPromo;
+      if (sandsPromo) customOrderTotal = null;
+      showToast(tr(sandsPromo ? "已疊加 金沙旅享會員 85 折" : "已取消 金沙旅享會員 85 折"));
+      renderBag();
+    }
+
+    // Whisper-Quiet Liquid Glass Privilege Adjustment Modal (Zero prompt()!)
+    let _adjState = { mode: "item", idx: -1, pct: 0, deduct: "", finalVal: "", isGift: false, basePrice: 0 };
+
+    function openAdjustModal(mode, idx) {
+      _adjState = { mode, idx: idx ?? -1, pct: 0, deduct: "", finalVal: "", isGift: false, basePrice: 0 };
+      const chipsEl = document.getElementById("adjPctChips");
+      const giftRow = document.getElementById("adjGiftRow");
+      const titleEl = document.getElementById("adjTitle");
+      const subEl = document.getElementById("adjSub");
+
+      document.getElementById("adjCloseBtn").textContent = tr("關閉");
+      document.getElementById("adjDeductLabel").textContent = tr("直接減金額 (MOP)");
+      document.getElementById("adjFinalLabel").textContent = tr("指定實收價 (MOP)");
+      document.getElementById("adjResetBtn").textContent = tr("恢復正價");
+      document.getElementById("adjApplyBtn").textContent = tr("✓ 確認套用禮遇");
+
+      if (mode === "item") {
+        const item = bag[idx];
+        if (!item) return;
+        _adjState.basePrice = item.price * item.qty;
+        _adjState.pct = item.isGift ? 0 : (item.discountPct || 0);
+        _adjState.isGift = !!item.isGift;
+        _adjState.finalVal = item.customPrice !== null && item.customPrice !== undefined ? String(Math.round(item.customPrice)) : "";
+        titleEl.textContent = tr("專屬禮遇調整");
+        subEl.textContent = `${tr(item.name)} · ${tr("正價")} ${fmt(_adjState.basePrice)}`;
+        giftRow.style.display = "block";
+        updateAdjGiftBtn();
+      } else {
+        const c = calcBag();
+        _adjState.basePrice = Math.round(c.subTotal);
+        _adjState.pct = orderDiscountPct || 0;
+        _adjState.deduct = customOrderDeduct > 0 ? String(Math.round(customOrderDeduct)) : "";
+        _adjState.finalVal = customOrderTotal !== null && customOrderTotal !== undefined ? String(Math.round(customOrderTotal)) : "";
+        titleEl.textContent = tr("全單專屬禮遇調整");
+        subEl.textContent = `${tr("已選購商品小計")} ${fmt(c.subTotal)}`;
+        giftRow.style.display = "none";
+      }
+
+      const presets = [
+        { pct: 0, label: tr("正價") },
+        { pct: 5, label: tr("95 折") },
+        { pct: 10, label: tr("9 折") },
+        { pct: 12, label: tr("88 折") },
+        { pct: 15, label: tr("85 折") },
+        { pct: 20, label: tr("8 折") },
+        { pct: 25, label: tr("75 折") },
+        { pct: 30, label: tr("7 折") }
+      ];
+      chipsEl.innerHTML = presets.map(pr => `
+        <button class="priv-chip ${!_adjState.isGift && _adjState.finalVal === "" && _adjState.deduct === "" && _adjState.pct === pr.pct ? 'active' : ''}" onclick="selectAdjPct(${pr.pct})">${pr.label}</button>
+      `).join("");
+
+      document.getElementById("adjDeductInput").value = _adjState.deduct;
+      document.getElementById("adjFinalInput").value = _adjState.finalVal;
+      document.getElementById("adjustModal").classList.add("open");
+    }
+
+    function updateAdjGiftBtn() {
+      const btn = document.getElementById("adjGiftToggleBtn");
+      if (!btn) return;
+      btn.className = _adjState.isGift ? "btn btn-dark" : "btn btn-soft";
+      btn.textContent = _adjState.isGift ? tr("✓ 已設為專櫃 VIP 免費贈禮（點擊取消）") : tr("🎁 設為專櫃 VIP 免費贈禮");
+    }
+
+    function selectAdjPct(pct) {
+      _adjState.pct = pct;
+      _adjState.isGift = false;
+      _adjState.deduct = "";
+      _adjState.finalVal = "";
+      document.getElementById("adjDeductInput").value = "";
+      document.getElementById("adjFinalInput").value = "";
+      updateAdjGiftBtn();
+      document.querySelectorAll("#adjPctChips .priv-chip").forEach(b => b.classList.remove("active"));
+      const idxMap = [0, 5, 10, 12, 15, 20, 25, 30].indexOf(pct);
+      const btns = document.querySelectorAll("#adjPctChips .priv-chip");
+      if (idxMap >= 0 && btns[idxMap]) btns[idxMap].classList.add("active");
+    }
+
+    function onAdjInputChange(field) {
+      _adjState.isGift = false;
+      updateAdjGiftBtn();
+      document.querySelectorAll("#adjPctChips .priv-chip").forEach(b => b.classList.remove("active"));
+      if (field === "deduct") {
+        _adjState.deduct = document.getElementById("adjDeductInput").value.trim();
+        _adjState.finalVal = "";
+        document.getElementById("adjFinalInput").value = "";
+        _adjState.pct = 0;
+      } else {
+        _adjState.finalVal = document.getElementById("adjFinalInput").value.trim();
+        _adjState.deduct = "";
+        document.getElementById("adjDeductInput").value = "";
+        _adjState.pct = 0;
+      }
+    }
+
+    function toggleAdjGift() {
+      _adjState.isGift = !_adjState.isGift;
+      updateAdjGiftBtn();
+    }
+
+    function resetAdjustTarget() {
+      if (_adjState.mode === "item") {
+        const item = bag[_adjState.idx];
+        if (item) {
+          item.isGift = false;
+          item.discountPct = 0;
+          item.customPrice = null;
+        }
+        customOrderTotal = null;
+      } else {
+        orderDiscountPct = 0;
+        customOrderDeduct = 0;
+        customOrderTotal = null;
+      }
+      closeModal("adjustModal");
+      renderBag();
+    }
+
+    function applyAdjustModal() {
+      if (_adjState.mode === "item") {
+        const item = bag[_adjState.idx];
+        if (!item) { closeModal("adjustModal"); return; }
+        if (_adjState.isGift) {
+          item.isGift = true;
+          item.discountPct = 0;
+          item.customPrice = null;
+        } else {
+          item.isGift = false;
+          if (_adjState.finalVal !== "") {
+            item.customPrice = Math.max(0, Number(_adjState.finalVal) || 0);
+            item.discountPct = 0;
+          } else if (_adjState.deduct !== "") {
+            const d = Math.max(0, Number(_adjState.deduct) || 0);
+            item.customPrice = Math.max(0, _adjState.basePrice - d);
+            item.discountPct = 0;
+          } else {
+            item.customPrice = null;
+            item.discountPct = _adjState.pct || 0;
+          }
+        }
+        customOrderTotal = null;
+      } else {
+        if (_adjState.finalVal !== "") {
+          customOrderTotal = Math.max(0, Number(_adjState.finalVal) || 0);
+          orderDiscountPct = 0;
+          customOrderDeduct = 0;
+        } else if (_adjState.deduct !== "") {
+          customOrderDeduct = Math.max(0, Number(_adjState.deduct) || 0);
+          customOrderTotal = null;
+          orderDiscountPct = 0;
+        } else {
+          orderDiscountPct = _adjState.pct || 0;
+          customOrderDeduct = 0;
+          customOrderTotal = null;
+        }
+      }
+      closeModal("adjustModal");
       renderBag();
     }
 
@@ -3965,7 +4997,7 @@
 
       const box = document.getElementById("bagItems");
       if (!bag.length) {
-        box.innerHTML = `<div style="text-align:center;padding:50px 20px;color:var(--text-3);">購物袋暫時係空嘅，揀件產品或限時套裝開始幫客砌方案！</div>`;
+        box.innerHTML = `<div style="text-align:center;padding:50px 20px;color:var(--text-3);">${tr("尊享禮遇袋暫時係空嘅，揀件產品或限時套裝開始配搭！")}</div>`;
       } else {
         const paidItems = bag.map((item, idx) => ({ item, idx })).filter(x => !x.item.isGift);
         const giftItems = bag.map((item, idx) => ({ item, idx })).filter(x => x.item.isGift);
@@ -3974,42 +5006,48 @@
           const lineOrig = item.price * item.qty;
           const lineFinal = getLineFinal(item);
           const effPct = getLineDiscPct(item);
+          const zhe = effPct > 0 && effPct < 100 ? ((100 - effPct) / 10).toFixed(1).replace(/\.0$/, "") : "";
           return `
             <div class="checkout-row ${item.isGift ? 'is-gift' : ''}">
               <div class="co-prod">
-                <img src="${item.thumb}" class="co-thumb" alt="${item.name}" />
+                <img src="${item.thumb}" class="co-thumb" alt="${tr(item.name)}" />
                 <div class="co-meta">
-                  <div class="co-name">${item.isGift ? '🎁 ' : ''}${item.name}</div>
+                  <div class="co-name">${item.isGift ? '🎁 ' : ''}${tr(item.name)}</div>
                   <div class="co-sub-actions">
                     <div class="qty-ctrl">
                       <button onclick="changeQty(${idx}, -1)">−</button>
                       <span>${item.qty}</span>
                       <button onclick="changeQty(${idx}, 1)">＋</button>
                     </div>
-                    <button class="mini-chip ${item.isGift ? 'gift-active' : ''}" onclick="toggleGift(${idx})">🎁 ${item.isGift ? '已設贈品' : '改贈品'}</button>
                   </div>
                 </div>
               </div>
 
               <div class="co-price-col">
-                ${item.isGift
-                  ? `<s style="color:var(--text-3);font-size:13px;">${fmt(lineOrig)}</s>`
-                  : `<button class="price-edit-btn" onclick="promptEditItemPrice(${idx})" title="點擊直接改價">${fmt(lineOrig)} ✎</button>`
-                }
+                <button class="stealth-tap" onclick="openAdjustModal('item', ${idx})">
+                  ${item.isGift
+                    ? `<s style="color:var(--text-3);font-size:13px;">${fmt(lineOrig)}</s>`
+                    : `<span class="co-orig-clean">${fmt(lineOrig)}</span>`
+                  }
+                </button>
               </div>
 
               <div class="co-disc-col">
-                ${item.isGift
-                  ? `<span style="font-size:12px;font-weight:700;color:var(--green);">100% OFF</span>`
-                  : `<button class="pct-edit-btn" onclick="promptEditItemPct(${idx})" title="點擊改折扣%">${effPct > 0 ? `-${effPct}%` : '改折%'}</button>`
-                }
+                <button class="stealth-tap" onclick="openAdjustModal('item', ${idx})">
+                  ${item.isGift
+                    ? `<span style="font-size:12px;font-weight:700;color:var(--green);">${tr("專櫃贈禮")}</span>`
+                    : (effPct > 0 ? `<span class="co-priv-tag">${tr(`尊享 ${zhe} 折`)}</span>` : `<span class="co-priv-none">—</span>`)
+                  }
+                </button>
               </div>
 
               <div class="co-final-col">
-                ${item.isGift
-                  ? `<span class="co-final-val gift">VIP 免費贈送</span>`
-                  : `<span class="co-final-val ${effPct > 0 ? 'discounted' : ''}">${fmt(lineFinal)}</span>`
-                }
+                <button class="stealth-tap" onclick="openAdjustModal('item', ${idx})">
+                  ${item.isGift
+                    ? `<span class="co-final-val gift">${tr("VIP 免費贈送")}</span>`
+                    : `<span class="co-final-val ${effPct > 0 ? 'discounted' : ''}">${fmt(lineFinal)}</span>`
+                  }
+                </button>
               </div>
             </div>
           `;
@@ -4017,71 +5055,77 @@
 
         box.innerHTML = `
           <div class="checkout-head">
-            <span>產品項目</span>
-            <span>原價 (撳改)</span>
-            <span>折扣</span>
-            <span>折後實收</span>
+            <span>${tr("產品項目")}</span>
+            <span>${tr("專櫃正價")}</span>
+            <span>${tr("專屬禮遇")}</span>
+            <span>${tr("實付金額")}</span>
           </div>
-          ${paidItems.length ? `<div class="bag-sec-label"><span>🛍️ 已選購產品（${paidItems.reduce((s,x)=>s+x.item.qty,0)} 件）</span><span style="font-size:11px;color:var(--gold);">💡 撳原價或折扣掣即改</span></div>` + paidItems.map(renderRow).join("") : ''}
-          ${giftItems.length ? `<div class="bag-sec-label" style="margin-top:14px;color:var(--green);"><span>🎁 專屬免費贈品（${giftItems.reduce((s,x)=>s+x.item.qty,0)} 件）</span><span>MOP 0</span></div>` + giftItems.map(renderRow).join("") : ''}
+          ${paidItems.length ? `<div class="bag-sec-label"><span>${tr(`🛍️ 已選購產品（${paidItems.reduce((s,x)=>s+x.item.qty,0)} 件）`)}</span><span>${tr("SHOPPER BOUTIQUE")}</span></div>` + paidItems.map(renderRow).join("") : ''}
+          ${giftItems.length ? `<div class="bag-sec-label" style="margin-top:14px;color:var(--green);"><span>${tr(`🎁 專屬免費贈禮（${giftItems.reduce((s,x)=>s+x.item.qty,0)} 件）`)}</span><span>MOP 0</span></div>` + giftItems.map(renderRow).join("") : ''}
         `;
       }
 
       const c = calcBag();
       document.getElementById("bagSummary").innerHTML = `
         ${c.saved > 0
-          ? `<div class="save-pill" style="font-size:14px;padding:10px 14px;">✨ 本次方案共為您節省 ${fmt(c.saved)}（慳咗 ${c.savedPct}%）</div>`
-          : `<div style="font-size:12px;color:var(--text-3);margin-bottom:6px;">💡 點擊原價、折扣掣，或揀選下方專屬支付／會員禮遇</div>`
+          ? `<div class="save-pill" style="font-size:14px;padding:10px 14px;width:100%;text-align:center;">${tr(`✨ 本次專屬方案共為您節省 ${fmt(c.saved)}（合共節省 ${c.savedPct}%）`)}</div>`
+          : `<div style="font-size:12px;color:var(--text-3);margin-bottom:8px;">${tr("揀選下方專屬會員或支付禮遇，系統將自動為您逐項計算")}</div>`
         }
 
         <div class="partner-promo-grid">
-          <button class="partner-btn alipay ${activePartnerPromo==='alipay' ? 'active' : ''}" onclick="applyPartnerPromo('alipay', 10, '支付寶 9 折')">
+          <button class="partner-btn alipay ${paymentPromo==='alipay' ? 'active' : ''}" onclick="togglePaymentPromo('alipay', '支付寶 9 折')">
             <span class="p-icon" style="background:#1677FF;color:#FFF;">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.5 3h-15A1.5 1.5 0 0 0 3 4.5v15A1.5 1.5 0 0 0 4.5 21h15a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 19.5 3Zm-2.2 13.7c-1.8-.8-3.6-1.5-4.7-1.9-1.2 1.5-2.9 2.4-4.7 2.4-2.1 0-3.5-1.1-3.5-2.7 0-1.7 1.4-2.8 3.6-2.8 1.3 0 2.5.4 3.7 1 .5-.9.9-1.9 1.1-2.9H7.2V8.6h4.2V7.2H6.5V6h4.9V4.8h1.5V6h4.8v1.2h-4.8v1.4h4v1.2h-2.5c-.3 1.3-.8 2.5-1.4 3.6 1.5.6 3.2 1.2 4.9 1.9l-.6 1.4ZM8.1 13c-1.3 0-2.1.6-2.1 1.4 0 .9.8 1.5 2.1 1.5 1.3 0 2.5-.7 3.3-1.8-1.1-.6-2.2-1.1-3.3-1.1Z"/></svg>
             </span>
             <div>
-              <div class="p-title">支付寶 Alipay</div>
-              <div class="p-sub">專享 9 折</div>
+              <div class="p-title">${tr("支付寶 Alipay")}</div>
+              <div class="p-sub">${tr("專享 9 折")}</div>
             </div>
           </button>
 
-          <button class="partner-btn wechat ${activePartnerPromo==='wechat' ? 'active' : ''}" onclick="applyPartnerPromo('wechat', 12, '微信支付 88 折')">
+          <button class="partner-btn wechat ${paymentPromo==='wechat' ? 'active' : ''}" onclick="togglePaymentPromo('wechat', '微信支付 88 折')">
             <span class="p-icon" style="background:#07C160;color:#FFF;">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 4C5.4 4 2 6.8 2 10.3c0 2 1.1 3.8 2.9 4.9l-.7 2.2 2.5-1.3c.9.3 1.8.4 2.8.4h.5c-.2-.6-.3-1.2-.3-1.8 0-3.2 3-5.8 6.8-5.8.4 0 .7 0 1.1.1C16.9 6.1 13.5 4 9.5 4Zm-2.5 5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm5 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm4.5 1.4c-3.1 0-5.6 2.1-5.6 4.8s2.5 4.8 5.6 4.8c.7 0 1.4-.1 2.1-.3l2 1-.5-1.8c1.3-.9 2-2.2 2-3.7 0-2.7-2.5-4.8-5.6-4.8Zm-2 3.9a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Zm4 0a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Z"/></svg>
             </span>
             <div>
-              <div class="p-title">微信支付</div>
-              <div class="p-sub">專享 88 折</div>
+              <div class="p-title">${tr("微信支付")}</div>
+              <div class="p-sub">${tr("專享 88 折")}</div>
             </div>
           </button>
 
-          <button class="partner-btn sands ${activePartnerPromo==='sands' ? 'active' : ''}" onclick="applyPartnerPromo('sands', 15, '金沙旅享金沙會員專享 85 折')">
+          <button class="partner-btn sands ${sandsPromo ? 'active' : ''}" onclick="toggleSandsPromo()">
             <span class="p-icon" style="background:linear-gradient(135deg,#C9A25B,#9A7B4F);color:#FFF;">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 14.7 8l6 .9-4.3 4.2 1 6-5.4-2.8-5.4 2.8 1-6L3.3 8.9l6-.9L12 2.5Z"/></svg>
             </span>
             <div>
-              <div class="p-title">金沙旅享</div>
-              <div class="p-sub">金沙會員專享 85 折</div>
+              <div class="p-title">${tr("金沙旅享")}</div>
+              <div class="p-sub">${tr("會員專享 85 折")}</div>
             </div>
           </button>
         </div>
 
-        <div class="summary-row"><span>買 ${c.paidCount} 件 ＋ 送 ${c.giftCount} 件（贈品值 ${fmt(c.giftValue)}）</span><span>原價總計 ${fmt(c.originalTotal)}</span></div>
-        <div class="summary-row" style="align-items:center;margin-top:6px;">
-          <span>全單自訂折扣 / 抵扣</span>
-          <div style="display:flex;gap:6px;align-items:center;">
-            <button class="pct-edit-btn" onclick="promptEditOrderPct()">${orderDiscountPct > 0 ? `全單 -${orderDiscountPct}%` : '全單改折%'}</button>
-            <button class="mini-chip ${tradeInCredit===1580 ? 'gift-active' : ''}" onclick="setTradeIn(tradeInCredit===1580?0:1580, '扣返已購 Peeling')">扣 Peeling $1,580</button>
-          </div>
+        <div class="tradein-pill-row">
+          <button class="mini-chip ${tradeInCredit===1580 ? 'gift-active' : ''}" onclick="setTradeIn(tradeInCredit===1580?0:1580, '同日專櫃升級抵扣（Peeling）')">${tr("✨ 同日升級抵扣 $1,580")}</button>
         </div>
-        ${tradeInCredit > 0 ? `<div class="summary-row" style="color:var(--gold);font-weight:700;"><span>${tradeInLabel}</span><span>− ${fmt(tradeInCredit)}</span></div>` : ''}
-        <div class="summary-total" style="align-items:center;">
-          <span>${tradeInCredit > 0 ? '🔥 今日只需補差價' : 'VIP 今日實付總數'}</span>
-          <button class="price-edit-btn total-luminous-pill" id="checkoutTotalPill" style="font-size:21px;padding:6px 14px;" onclick="promptEditOrderTotal()" title="點擊直接改全單總價"><span class="odometer-num" id="checkoutTotalMop">${fmt(c.finalTotal)}</span> ✎</button>
+
+        <div class="invoice-lines">
+          ${c.invoiceLines.map(ln => `
+            <div class="invoice-line ${ln.type}">
+              <span>${ln.label}</span>
+              <span style="font-variant-numeric:tabular-nums;">${ln.amount}</span>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="summary-total" style="align-items:center;margin:10px 0 8px;">
+          <span style="font-size:17px;">${tr(tradeInCredit > 0 ? "今日只需補差價" : "VIP 今日實付總數")}</span>
+          <button class="invoice-total-tap" id="checkoutTotalPill" onclick="openAdjustModal('order', -1)">
+            <span class="odometer-num" id="checkoutTotalMop">${fmt(c.finalTotal)}</span>
+          </button>
         </div>
         <div class="rmb-box">
-          <span class="rmb-label">🇨🇳 人民幣參考折算（匯率 ${MOP_TO_RMB}）</span>
-          <span class="rmb-val">約合人民幣 <span class="odometer-num" id="checkoutTotalRmb">${fmtRmb(c.finalTotal)}</span></span>
+          <span class="rmb-label">🇨🇳 ${tr(`人民幣參考折算（匯率 ${MOP_TO_RMB}）`)}</span>
+          <span class="rmb-val">${tr("約合人民幣")} <span class="odometer-num" id="checkoutTotalRmb">${fmtRmb(c.finalTotal)}</span></span>
         </div>
       `;
       animateCheckoutTotals(Math.round(c.finalTotal));
@@ -4174,14 +5218,16 @@
       bag = [];
       vipMode = false;
       orderDiscountPct = 0;
-      activePartnerPromo = null;
+      customOrderDeduct = 0;
+      paymentPromo = null;
+      sandsPromo = false;
       customOrderTotal = null;
       tradeInCredit = 0;
       tradeInLabel = "同日專櫃升級抵扣";
       renderBag();
       closeBag();
       showCatalog();
-      showToast("✨ 已重置，準備接待下一位貴賓");
+      showToast(tr("✨ 已重置，準備接待下一位貴賓"));
     }
 
     function openBrandScale() {
@@ -4198,7 +5244,7 @@
       "avinichi-toner": { type: "img", src: "./assets/guides/用法卡_简体_avinichi_Noni_Pore_Purifying_Toner.png", title: "AVINICHI Noni Toner 用法卡" },
       "avinichi-morning": { type: "img", src: "./assets/guides/用法卡_简体_avinichi_Noni_Morning_Glow.png", title: "AVINICHI Noni Morning Glow 日霜用法卡" },
       "avinichi-night": { type: "img", src: "./assets/guides/用法卡_简体_avinichi_Noni_Night_Repair_Cream.png", title: "AVINICHI Noni Night Repair 晚霜用法卡" },
-      "avinichi-filler": { type: "img", src: "./assets/guides/用法卡_简体_avinichi_Wrinkle_Surface_Smoothing_Filler.png", title: "AVINICHI Wrinkle Filler 用法卡" },
+      "avinichi-filler": { type: "img", src: "./assets/guides/用法卡_简体_avinichi_Wrinkle_Surface_Smoothing_Solution.png", title: "AVINICHI Wrinkle Filler 用法卡" },
       "napara-peel": { type: "img", src: "./assets/clean/napara-peel.png", title: "NAPARA Facial Peel 用法卡" },
       "napara-am": { type: "img", src: "./assets/clean/napara-am.png", title: "NAPARA AM Infusion 日霜用法卡" },
       "napara-night": { type: "img", src: "./assets/clean/napara-night.png", title: "NAPARA Night Cream 晚霜用法卡" },
@@ -4228,6 +5274,20 @@
       "cel-jade": { type: "img", src: "./assets/guides/用法卡_简体_celestolite_Jade_Spectra_Bead_Cream.png", title: "CELESTOLITE Jade Cream 用法卡" }
     };
 
+    function resolveGuideSrc(g) {
+      if (!g || !g.src) return "";
+      if (g.type === "pdf") {
+        if (currentLang === "sc" && g.src.includes("儀器用法_Dualsonic_")) {
+          return g.src.replace("儀器用法_Dualsonic_", "儀器用法_简体_Dualsonic_");
+        }
+        return g.src;
+      }
+      if (currentLang === "tc" && g.src.includes("/assets/guides/用法卡_简体_")) {
+        return g.src.replace("/assets/guides/用法卡_简体_", "/assets/guides/tc/用法卡_");
+      }
+      return g.src;
+    }
+
     function openUsageGuide() {
       if (!currentProduct) return;
       const g = GUIDE_MAP[currentProduct.id] || {
@@ -4235,12 +5295,13 @@
         src: "./assets/guides/儀器用法_Dualsonic_Maximum_Alpha.pdf",
         title: `${currentProduct.name} · 產品用法卡`
       };
-      document.getElementById("guideTitle").textContent = g.title;
+      const resolvedSrc = resolveGuideSrc(g);
+      document.getElementById("guideTitle").textContent = tr(g.title);
       const frame = document.getElementById("guideFrame");
       if (g.type === "pdf") {
-        frame.innerHTML = `<iframe src="${g.src}#toolbar=0&navpanes=0" title="${g.title}"></iframe>`;
+        frame.innerHTML = `<iframe src="${resolvedSrc}#toolbar=0&navpanes=0" title="${tr(g.title)}"></iframe>`;
       } else {
-        frame.innerHTML = `<img src="${g.src}" alt="${g.title}" />`;
+        frame.innerHTML = `<img src="${resolvedSrc}" alt="${tr(g.title)}" />`;
       }
       document.getElementById("guideModal").classList.add("open");
     }
@@ -4368,13 +5429,13 @@
         officialUsd: Math.round(price / 7.5),
         desc, highlights: [desc], slides
       });
-      localStorage.setItem("apex_macau_v2_products", JSON.stringify(products));
+      localStorage.setItem("shopper_v11_products", JSON.stringify(products));
       closeModal("adminModal");
       renderCatalog();
     }
 
     function resetDemoData() {
-      localStorage.removeItem("apex_macau_v2_products");
+      localStorage.removeItem("shopper_v11_products");
       products = DEFAULT_PRODUCTS;
       closeModal("adminModal");
       renderCatalog();
@@ -4441,8 +5502,13 @@
       resetIdleTimer(true);
     })();
 
-    renderBrandBar();
-    renderCatalog();
+      document.documentElement.lang = currentLang === "sc" ? "zh-Hans" : "zh-Hant";
+      document.getElementById("langTcBtn")?.classList.toggle("active", currentLang === "tc");
+      document.getElementById("langScBtn")?.classList.toggle("active", currentLang === "sc");
+      applyStaticTranslations();
+      syncCommercialChapter(0, true);
+      renderStoryCats();
+      renderCatalog();
   </script>
 </body>
 </html>
