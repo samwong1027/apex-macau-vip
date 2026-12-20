@@ -2,6 +2,9 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>SHOPPER · 澳門專櫃選購台</title>
   <link rel="icon" type="image/png" href="./assets/logos/shopper-logo.png" />
@@ -2675,8 +2678,8 @@
       transition: opacity 0.36s var(--spring-ease), transform 0.36s var(--spring-ease);
     }
     .idle-chapter-box.fading {
-      opacity: 0;
-      transform: translateY(8px);
+      opacity: 0.45;
+      transform: translateY(3px);
     }
     .idle-chapter-kicker {
       display: inline-flex;
@@ -4356,24 +4359,45 @@
       }
     }
 
+    function selectIdleChapter(idx) {
+      _lastAdTickTs = Date.now();
+      syncCommercialChapter(idx, true, "idle");
+    }
+
     (function bindAdVideoSync() {
-      const calcChapter = (t) => (t < 4.6 ? 0 : (t < 9.2 ? 1 : (t < 13.8 ? 2 : 3)));
-      const tvVid = document.getElementById("heroTvVideo");
-      const idleVid = document.getElementById("idleHeroVideo");
-      if (tvVid) {
-        tvVid.addEventListener("timeupdate", () => {
-          if (tvVid.paused) return;
-          if (document.getElementById("idleShowcase")?.classList.contains("active")) return;
-          syncCommercialChapter(calcChapter(tvVid.currentTime || 0), false, "tv");
+      // Single calm 7.5-second luxury editorial cadence (ZERO video.timeupdate listeners -> ZERO seek/buffer/multi-video flicker!)
+      let _adTimer = null;
+      window._lastAdTickTs = Date.now();
+      document.querySelectorAll("#idleProgressLabels span").forEach((sp, i) => {
+        sp.style.cursor = "pointer";
+        sp.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          selectIdleChapter(i);
         });
-      }
-      if (idleVid) {
-        idleVid.addEventListener("timeupdate", () => {
-          if (idleVid.paused) return;
-          if (!document.getElementById("idleShowcase")?.classList.contains("active")) return;
-          syncCommercialChapter(calcChapter(idleVid.currentTime || 0), false, "idle");
+      });
+      document.querySelectorAll("#idleChapterBars .tv-chapter-bar").forEach((bar, i) => {
+        bar.style.cursor = "pointer";
+        bar.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          selectIdleChapter(i);
         });
-      }
+      });
+      _adTimer = setInterval(() => {
+        if (document.hidden) return;
+        if (Date.now() - (window._lastAdTickTs || 0) < 7500) return;
+        window._lastAdTickTs = Date.now();
+        const idleOpen = document.getElementById("idleShowcase")?.classList.contains("active");
+        if (idleOpen) {
+          const nextIdle = (_activeIdleChapter + 1) % AD_CHAPTERS.length;
+          syncCommercialChapter(nextIdle, false, "idle");
+        } else {
+          const tvWrap = document.getElementById("heroTvWrap");
+          if (tvWrap && tvWrap.style.display !== "none") {
+            const nextTv = (_activeTvChapter + 1) % AD_CHAPTERS.length;
+            syncCommercialChapter(nextTv, false, "tv");
+          }
+        }
+      }, 500);
     })();
 
     let products = JSON.parse(localStorage.getItem("shopper_v13_products") || "null") || DEFAULT_PRODUCTS;
@@ -4420,14 +4444,14 @@
     }
 
     const STORY_CATS = [
-      { id: "promo", label: "精選禮遇", brand: "精選套裝", img: "./assets/logos/brand-promo.svg" },
-      { id: "DUALSONIC", label: "DUALSONIC", brand: "DUALSONIC", img: "./assets/logos/dualsonic-circle.png" },
-      { id: "AVINICHI", label: "AVINICHI", brand: "AVINICHI", img: "./assets/logos/brand-avinichi.svg" },
-      { id: "NAPARA", label: "NAPARA", brand: "NAPARA", img: "./assets/logos/brand-napara.svg" },
-      { id: "ELESQ", label: "ELESQ", brand: "ELESQ", img: "./assets/logos/brand-elesq.svg" },
-      { id: "DO-ENA", label: "DO-ENA", brand: "DO-ENA", img: "./assets/logos/brand-doena.svg" },
-      { id: "LIONESSE", label: "LIONESSE", brand: "LIONESSE", img: "./assets/logos/lionesse-circle.png" },
-      { id: "CELESTOLITE", label: "CELESTOLITE", brand: "CELESTOLITE", img: "./assets/logos/celestolite-circle.png" }
+      { id: "promo", label: "精選禮遇", brand: "精選套裝", img: "./assets/logos/brand-promo.svg?v=14" },
+      { id: "DUALSONIC", label: "DUALSONIC", brand: "DUALSONIC", img: "./assets/logos/dualsonic-circle.png?v=14" },
+      { id: "AVINICHI", label: "AVINICHI", brand: "AVINICHI", img: "./assets/logos/avinichi-circle.png?v=14" },
+      { id: "NAPARA", label: "NAPARA", brand: "NAPARA", img: "./assets/logos/napara-circle.png?v=14" },
+      { id: "ELESQ", label: "ELESQ", brand: "ELESQ", img: "./assets/logos/elesq-circle.png?v=14" },
+      { id: "DO-ENA", label: "DO-ENA", brand: "DO-ENA", img: "./assets/logos/doena-circle.png?v=14" },
+      { id: "LIONESSE", label: "LIONESSE", brand: "LIONESSE", img: "./assets/logos/lionesse-circle.png?v=14" },
+      { id: "CELESTOLITE", label: "CELESTOLITE", brand: "CELESTOLITE", img: "./assets/logos/celestolite-circle.png?v=14" }
     ];
 
     let activeStoryCat = "promo";
@@ -5820,6 +5844,7 @@
       if (dv && !dv.paused) { try { dv.pause(); } catch (e) {} }
       el.classList.add("active");
       el.setAttribute("aria-hidden", "false");
+      window._lastAdTickTs = Date.now();
       syncCommercialChapter(0, true, "idle");
       const iv = document.getElementById("idleHeroVideo");
       if (iv) {
