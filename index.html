@@ -3052,6 +3052,11 @@
         font-size: 12px !important;
       }
     }
+    .arc-viewport, .story-cat-wrap, .carousel-track, .hero-tv-frame, .idle-showcase, img {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
     .arc-dock-clickable {
       cursor: pointer;
       transition: opacity 0.18s ease;
@@ -3136,6 +3141,7 @@
         <button class="lang-btn" id="langScBtn" onclick="setLang('sc')">简</button>
       </div>
       <button class="btn btn-snow-toggle active" id="topSnowBtn" onclick="toggleHolidaySnow()" title="切換聖誕飄雪氣氛">❄️ 飄雪</button>
+      <button class="btn btn-standby-quiet" id="topFsBtn" onclick="toggleFullscreenKiosk()" title="全屏專櫃模式（隱藏瀏覽器網址列）">⛶ 全屏</button>
       <button class="btn btn-standby-quiet" id="topStandbyBtn" onclick="enterStandbyShowcase(true)" title="即時進入專櫃廣告待機櫥窗">📺 待機</button>
       <button class="btn" id="topBrandBtn" onclick="openBrandScale()">🏛️ 品牌實力</button>
       <button class="btn" id="topResetBtn" onclick="resetForNextClient()" title="清空上一位客人紀錄">✨ 新客重置</button>
@@ -4225,6 +4231,7 @@
       const setTxt = (id, tcText) => { const el = document.getElementById(id); if (el) el.textContent = tr(tcText); };
       setTxt("holidayCrestPill", "🎄 聖誕禮遇季");
       setTxt("topSnowBtn", holidaySnowOn ? "❄️ 飄雪" : "❄️ 靜止");
+      setTxt("topFsBtn", document.fullscreenElement ? "⛶ 退出全屏" : "⛶ 全屏");
       setTxt("topStandbyBtn", "📺 待機");
       setTxt("topBrandBtn", "🏛️ 品牌實力");
       setTxt("topResetBtn", "✨ 新客重置");
@@ -4444,14 +4451,14 @@
     }
 
     const STORY_CATS = [
-      { id: "promo", label: "精選禮遇", brand: "精選套裝", img: "./assets/logos/brand-promo.svg?v=14" },
-      { id: "DUALSONIC", label: "DUALSONIC", brand: "DUALSONIC", img: "./assets/logos/dualsonic-circle.png?v=14" },
-      { id: "AVINICHI", label: "AVINICHI", brand: "AVINICHI", img: "./assets/logos/avinichi-circle.png?v=14" },
-      { id: "NAPARA", label: "NAPARA", brand: "NAPARA", img: "./assets/logos/napara-circle.png?v=14" },
-      { id: "ELESQ", label: "ELESQ", brand: "ELESQ", img: "./assets/logos/elesq-circle.png?v=14" },
-      { id: "DO-ENA", label: "DO-ENA", brand: "DO-ENA", img: "./assets/logos/doena-circle.png?v=14" },
-      { id: "LIONESSE", label: "LIONESSE", brand: "LIONESSE", img: "./assets/logos/lionesse-circle.png?v=14" },
-      { id: "CELESTOLITE", label: "CELESTOLITE", brand: "CELESTOLITE", img: "./assets/logos/celestolite-circle.png?v=14" }
+      { id: "promo", label: "精選禮遇", brand: "精選套裝", img: "./assets/logos/brand-promo.svg?v=15" },
+      { id: "DUALSONIC", label: "DUALSONIC", brand: "DUALSONIC", img: "./assets/logos/dualsonic-circle.png?v=15" },
+      { id: "AVINICHI", label: "AVINICHI", brand: "AVINICHI", img: "./assets/logos/avinichi-circle.png?v=15" },
+      { id: "NAPARA", label: "NAPARA", brand: "NAPARA", img: "./assets/logos/napara-circle.png?v=15" },
+      { id: "ELESQ", label: "ELESQ", brand: "ELESQ", img: "./assets/logos/elesq-circle.png?v=15" },
+      { id: "DO-ENA", label: "DO-ENA", brand: "DO-ENA", img: "./assets/logos/doena-circle.png?v=15" },
+      { id: "LIONESSE", label: "LIONESSE", brand: "LIONESSE", img: "./assets/logos/lionesse-circle.png?v=15" },
+      { id: "CELESTOLITE", label: "CELESTOLITE", brand: "CELESTOLITE", img: "./assets/logos/celestolite-circle.png?v=15" }
     ];
 
     let activeStoryCat = "promo";
@@ -4712,49 +4719,86 @@
       }
     }
 
+    let _lastArcTapOpenTs = 0;
     function onArcItemClick(idx) {
       if (Math.abs(arcDragOffset) > 10) return;
-      if (idx === arcIndex) {
-        const p = arcFilteredList[idx];
-        if (p) openDetail(p.id);
-      } else {
-        pauseAllArcVideos();
-        arcIndex = idx;
-        updateArcDock();
-        animateArcSpring();
-      }
+      if (Date.now() - _lastArcTapOpenTs < 320) return;
+      _lastArcTapOpenTs = Date.now();
+      const p = arcFilteredList[idx];
+      if (!p) return;
+      pauseAllArcVideos();
+      arcIndex = idx;
+      arcVisualPos = idx;
+      updateArcDock();
+      renderArcAtPosition(arcIndex);
+      openDetail(p.id);
     }
 
     (function bindArcGestures() {
       const vp = document.getElementById("arcViewport");
       if (!vp) return;
+      let downItemEl = null;
+      let downY = 0;
+      let maxMovePx = 0;
+      let capturedId = null;
+
       vp.addEventListener("pointerdown", e => {
         if (arcRafId) { cancelAnimationFrame(arcRafId); arcRafId = null; }
         pauseAllArcVideos();
         arcDragging = true;
         arcDragStartX = e.clientX;
+        downY = e.clientY;
         arcLastMoveX = e.clientX;
         arcLastMoveT = performance.now();
         arcDragVelocity = 0;
         arcDragOffset = 0;
-        vp.classList.add("dragging");
-        try { vp.setPointerCapture(e.pointerId); } catch (err) {}
+        maxMovePx = 0;
+        capturedId = null;
+        downItemEl = e.target && e.target.closest ? e.target.closest(".arc-item") : null;
       });
       vp.addEventListener("pointermove", e => {
         if (!arcDragging) return;
+        const dx = e.clientX - arcDragStartX;
+        const dy = e.clientY - downY;
+        const dist = Math.hypot(dx, dy);
+        if (dist > maxMovePx) maxMovePx = dist;
+        if (maxMovePx > 10 && capturedId === null) {
+          capturedId = e.pointerId;
+          vp.classList.add("dragging");
+          try { vp.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        if (maxMovePx <= 6) return;
         const now = performance.now();
         const dt = Math.max(4, now - arcLastMoveT);
-        const instVel = (e.clientX - arcLastMoveX) / dt; // px per ms
+        const instVel = (e.clientX - arcLastMoveX) / dt;
         arcDragVelocity = arcDragVelocity * 0.45 + instVel * 0.55;
         arcLastMoveX = e.clientX;
         arcLastMoveT = now;
-        arcDragOffset = e.clientX - arcDragStartX;
+        arcDragOffset = dx;
         updateArcPositions(arcDragOffset);
       });
-      const endDrag = () => {
+      const endDrag = (e) => {
         if (!arcDragging) return;
         arcDragging = false;
         vp.classList.remove("dragging");
+        if (capturedId !== null) {
+          try { vp.releasePointerCapture(capturedId); } catch (err) {}
+          capturedId = null;
+        }
+        // Real finger/mouse tap (<= 10px movement) -> open tapped product immediately!
+        if (maxMovePx <= 10) {
+          const hitEl = downItemEl || (e && document.elementFromPoint(e.clientX, e.clientY)?.closest?.(".arc-item"));
+          downItemEl = null;
+          arcDragOffset = 0;
+          if (hitEl && hitEl.dataset.idx !== undefined) {
+            onArcItemClick(Number(hitEl.dataset.idx));
+            return;
+          }
+          renderArcAtPosition(arcIndex);
+          scheduleArcCenterVideo();
+          return;
+        }
+        downItemEl = null;
         const isMobile = window.innerWidth <= 720;
         const spacing = isMobile ? 195 : 278;
         const projectedPx = arcDragOffset + arcDragVelocity * 185;
@@ -5710,41 +5754,55 @@
       scheduleArcCenterVideo();
     }
 
+    function toggleFullscreenKiosk() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+    document.addEventListener("fullscreenchange", () => {
+      const btn = document.getElementById("topFsBtn");
+      if (btn) btn.textContent = tr(document.fullscreenElement ? "⛶ 退出全屏" : "⛶ 全屏");
+    });
+
     function openClientQuote() {
       const c = calcBag();
       const paid = bag.filter(i => !i.isGift);
       const gifts = bag.filter(i => i.isGift);
+      const deductLines = (c.invoiceLines || []).filter(ln => ln.type === "deduct");
       document.getElementById("quoteContent").innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
           <div>
-            <div class="detail-brand">SHOPPER · VIP PRIVATE OFFER</div>
-            <h2 style="margin:4px 0 0;font-size:24px;">尊貴貴賓專屬禮遇方案</h2>
+            <div class="detail-brand">SHOPPER · MACAU VIP PRIVILEGE</div>
+            <h2 style="margin:4px 0 0;font-size:24px;">${tr("尊貴貴賓專屬禮遇方案")}</h2>
           </div>
-          <button class="btn" onclick="closeModal('quoteModal')">返回修改</button>
+          <button class="btn" onclick="closeModal('quoteModal')">✕ ${tr("返回")}</button>
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;">
           <div style="background:var(--bg);padding:14px 16px;border-radius:16px;border:1px solid var(--border);">
-            <div style="font-size:12px;color:var(--text-3);font-weight:700;">🛍️ 已選購產品</div>
-            <div style="font-size:22px;font-weight:800;margin-top:4px;">${c.paidCount} 件</div>
+            <div style="font-size:12px;color:var(--text-3);font-weight:700;">🛍️ ${tr("已選購產品")}</div>
+            <div style="font-size:22px;font-weight:800;margin-top:4px;">${c.paidCount} ${tr("件")}</div>
           </div>
           <div style="background:var(--green-soft);padding:14px 16px;border-radius:16px;border:1px solid rgba(21,128,61,0.22);">
-            <div style="font-size:12px;color:var(--green);font-weight:700;">🎁 專享免費贈送</div>
-            <div style="font-size:22px;font-weight:800;color:var(--green);margin-top:4px;">${c.giftCount} 件 <span style="font-size:13px;">(值 ${fmt(c.giftValue)})</span></div>
+            <div style="font-size:12px;color:var(--green);font-weight:700;">🎁 ${tr("專享免費贈禮")}</div>
+            <div style="font-size:22px;font-weight:800;color:var(--green);margin-top:4px;">${c.giftCount} ${tr("件")} <span style="font-size:13px;">(${tr("價值")} ${fmt(c.giftValue)})</span></div>
           </div>
         </div>
 
-        <div style="margin-bottom:18px;">
+        <div style="margin-bottom:16px;">
           ${paid.map(i => {
             const orig = i.price * i.qty;
             const fin = getLineFinal(i);
             const pct = getLineDiscPct(i);
+            const zhe = pct > 0 && pct < 100 ? ((100 - pct) / 10).toFixed(1).replace(/\.0$/, "") : "";
             return `
               <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);">
-                <img src="${i.thumb}" style="width:52px;height:52px;border-radius:10px;object-fit:cover;border:1px solid var(--border);" />
+                <img src="${i.thumb}" style="width:52px;height:52px;border-radius:10px;object-fit:contain;background:#FFF;border:1px solid var(--border);" />
                 <div style="flex:1;">
-                  <div style="font-size:14px;font-weight:700;">${i.name} × ${i.qty}</div>
-                  <div style="font-size:12px;color:var(--text-3);">${pct > 0 ? `原價 <s>${fmt(orig)}</s> · 已享 ${pct}% 優惠` : '專櫃正價'}</div>
+                  <div style="font-size:14px;font-weight:700;">${tr(i.name)} × ${i.qty}</div>
+                  <div style="font-size:12px;color:var(--text-3);">${pct > 0 ? `${tr("專櫃正價")} <s>${fmt(orig)}</s> · ${tr(`尊享 ${zhe} 折`)}` : tr("專櫃正價")}</div>
                 </div>
                 <strong style="font-size:16px;">${fmt(fin)}</strong>
               </div>
@@ -5752,26 +5810,36 @@
           }).join("")}
           ${gifts.map(i => `
             <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);color:var(--green);">
-              <img src="${i.thumb}" style="width:52px;height:52px;border-radius:10px;object-fit:cover;border:1px solid rgba(21,128,61,0.25);" />
+              <img src="${i.thumb}" style="width:52px;height:52px;border-radius:10px;object-fit:contain;background:#FFF;border:1px solid rgba(21,128,61,0.25);" />
               <div style="flex:1;">
-                <div style="font-size:14px;font-weight:700;">🎁 ${i.name} × ${i.qty}</div>
-                <div style="font-size:12px;opacity:0.85;">原價 <s>${fmt(i.price * i.qty)}</s></div>
+                <div style="font-size:14px;font-weight:700;">🎁 ${tr(i.name)} × ${i.qty}</div>
+                <div style="font-size:12px;opacity:0.85;">${tr("專櫃正價")} <s>${fmt(i.price * i.qty)}</s></div>
               </div>
-              <strong style="font-size:15px;">VIP 免費贈送</strong>
+              <strong style="font-size:15px;">${tr("VIP 免費贈送")}</strong>
             </div>
           `).join("")}
         </div>
 
+        ${deductLines.length ? `
+          <div style="background:#FAF8F3;border:1px solid var(--border);border-radius:14px;padding:10px 16px;margin-bottom:16px;">
+            ${deductLines.map(ln => `
+              <div style="display:flex;justify-content:space-between;padding:4px 0;font-size:13px;color:var(--green);font-weight:700;">
+                <span>${ln.label}</span>
+                <span>${ln.amount}</span>
+              </div>
+            `).join("")}
+          </div>
+        ` : ''}
+
         <div style="background:#FBF9F5;color:var(--text);padding:20px 24px;border-radius:20px;border:1.5px solid var(--gold-border);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
           <div>
-            <div style="font-size:13px;color:var(--text-2);">組合總值 <s>${fmt(c.originalTotal)}</s> → 優惠價 ${fmt(c.afterOrderDisc)}</div>
-            ${tradeInCredit > 0 ? `<div style="font-size:14px;color:var(--green);font-weight:700;margin-top:4px;">✓ 已扣減：${tradeInLabel}（− ${fmt(tradeInCredit)}）</div>` : ''}
-            <div style="font-size:15px;color:var(--gold);font-weight:800;margin-top:4px;">✨ 今日即時節省 ${fmt(c.saved)}（慳咗 ${c.savedPct}%）</div>
+            <div style="font-size:13px;color:var(--text-2);">${tr("禮遇組合總值")} <s>${fmt(c.originalTotal)}</s></div>
+            ${c.saved > 0 ? `<div style="font-size:15px;color:var(--gold);font-weight:800;margin-top:4px;">✨ ${tr(`本次專屬方案共為您節省 ${fmt(c.saved)}（合共節省 ${c.savedPct}%）`)}</div>` : ''}
           </div>
           <div style="text-align:right;">
-            <div style="font-size:12px;color:var(--text-2);font-weight:700;">${tradeInCredit > 0 ? '今日只需補差價' : 'VIP 今日實付'}</div>
+            <div style="font-size:12px;color:var(--text-2);font-weight:700;">${tr(tradeInCredit > 0 ? "今日只需補差價" : "VIP 今日實付總數")}</div>
             <div style="font-size:32px;font-weight:800;letter-spacing:-0.02em;color:var(--text);">${fmt(c.finalTotal)}</div>
-            <div style="font-size:15px;font-weight:800;color:var(--gold);margin-top:2px;">🇨🇳 約合人民幣 ${fmtRmb(c.finalTotal)}</div>
+            <div style="font-size:15px;font-weight:800;color:var(--gold);margin-top:2px;">🇨🇳 ${tr("約合人民幣")} ${fmtRmb(c.finalTotal)}</div>
           </div>
         </div>
       `;
