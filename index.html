@@ -474,6 +474,56 @@
       box-shadow: var(--shadow-sm);
     }
 
+    /* Split Before/After Bilingual Glass Overlay */
+    .ba-split-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1.5px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.78) 50%, rgba(255,255,255,0.12) 100%);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .ba-split-badge {
+      position: absolute;
+      top: 14px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      pointer-events: none;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+    .ba-split-badge.before {
+      left: 14px;
+      background: rgba(24, 24, 27, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #F4F4F5;
+    }
+    .ba-split-badge.after {
+      left: calc(50% + 14px);
+      background: rgba(180, 142, 78, 0.88);
+      border: 1px solid rgba(255, 244, 214, 0.48);
+      color: #FFFFFF;
+    }
+    .ba-split-badge .ba-en {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+    .ba-split-badge .ba-sep {
+      opacity: 0.6;
+      font-weight: 400;
+    }
+
     .swipe-hint {
       background: rgba(24, 24, 27, 0.72);
       color: #FFF;
@@ -3754,6 +3804,353 @@
       .consult-body { padding: 18px 24px; }
     }
 
+    /* ==========================================================================
+       v20 · MOBILE RESPONSIVE LAYOUT (<= 768px, e.g. 390×844 iPhone)
+       Zero impact on 1280×820 landscape tablet; eliminates horizontal overflow,
+       topbar clipping, and frozen detail/gallery cards on mobile phones.
+       ========================================================================== */
+    @media (max-width: 768px) {
+      html, body {
+        max-width: 100vw !important;
+        overflow-x: clip !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      .container {
+        padding: 10px 12px 88px !important;
+        max-width: 100vw !important;
+        overflow-x: clip !important;
+        box-sizing: border-box !important;
+      }
+
+      /* Topbar: clean 2-row wrap, zero right-edge clipping */
+      .topbar {
+        flex-wrap: wrap !important;
+        padding: 8px 12px !important;
+        gap: 8px !important;
+        min-height: auto !important;
+        max-width: 100vw !important;
+        box-sizing: border-box !important;
+      }
+      .brand-lockup {
+        gap: 8px !important;
+        max-width: 100% !important;
+      }
+      .brand-logo-v10 {
+        height: 30px !important;
+      }
+      .holiday-crest-pill {
+        font-size: 10px !important;
+        padding: 3px 8px !important;
+      }
+      .top-actions {
+        width: 100% !important;
+        flex-wrap: wrap !important;
+        justify-content: flex-start !important;
+        gap: 6px !important;
+        flex-shrink: 1 !important;
+      }
+      .topbar .btn {
+        padding: 6px 10px !important;
+        font-size: 11.5px !important;
+        gap: 4px !important;
+      }
+      .topbar .btn-util {
+        width: 30px !important;
+        height: 30px !important;
+        padding: 0 !important;
+        font-size: 13px !important;
+      }
+      .topbar .btn-bag-main {
+        padding: 6px 11px !important;
+        margin-left: auto;
+      }
+      .topbar .lang-btn {
+        padding: 4px 8px !important;
+        font-size: 11.5px !important;
+      }
+
+      /* Hero TV Banner */
+      .hero-tv-wrap {
+        padding: 10px 12px 4px !important;
+      }
+      .hero-tv-frame {
+        min-height: 200px !important;
+        border-radius: 18px !important;
+      }
+      .hero-tv-content {
+        padding: 16px !important;
+      }
+      .hero-tv-headline {
+        font-size: 19px !important;
+        line-height: 1.25 !important;
+      }
+      .hero-tv-sub {
+        font-size: 12px !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .hero-tv-badge-right {
+        display: none !important;
+      }
+
+      /* Story Brand Circles */
+      .story-cat-wrap {
+        padding: 8px 12px !important;
+      }
+      .story-cat-list {
+        gap: 10px !important;
+        touch-action: pan-x !important;
+      }
+      .story-ring {
+        width: 66px !important;
+        height: 66px !important;
+      }
+      .story-label {
+        font-size: 11px !important;
+        max-width: 72px !important;
+      }
+
+      /* Catalog Bar, Arc Stage, Promo & Grid */
+      .arc-editorial-bar {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 8px !important;
+      }
+      .arc-editorial-kicker {
+        font-size: 12px !important;
+        flex-wrap: wrap !important;
+      }
+      .arc-stage-card {
+        padding: 14px 10px 16px !important;
+        border-radius: 20px !important;
+        overflow: hidden !important;
+      }
+      .arc-nav-arrow {
+        width: 34px !important;
+        height: 34px !important;
+        font-size: 18px !important;
+      }
+      .arc-dock-name {
+        font-size: 18px !important;
+      }
+      .arc-dock-desc {
+        font-size: 12.5px !important;
+      }
+      .promo-strip {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+      }
+      .promo-card {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 14px !important;
+      }
+      .promo-thumb {
+        width: 100% !important;
+        height: 150px !important;
+        object-fit: contain !important;
+      }
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+      }
+
+      /* Product Detail View: Fix right-edge overflow & stuck scrolling */
+      .detail-view {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: clip !important;
+        height: auto !important;
+      }
+      .back-bar {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 8px !important;
+        margin-bottom: 12px !important;
+      }
+      #detailSwipeHint {
+        font-size: 11.5px !important;
+      }
+      .detail-layout {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 14px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .gallery-card,
+      .info-card {
+        min-width: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 12px !important;
+        border-radius: 18px !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+        height: auto !important;
+        max-height: none !important;
+      }
+      .carousel-stage {
+        width: 100% !important;
+        max-width: 100% !important;
+        border-radius: 14px !important;
+        overflow: hidden !important;
+      }
+      .carousel-track {
+        width: 100% !important;
+        max-width: 100% !important;
+        touch-action: pan-x pan-y !important;
+      }
+      .carousel-slide {
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        min-width: 100% !important;
+        max-width: 100% !important;
+        aspect-ratio: 4 / 3 !important;
+        height: auto !important;
+      }
+      .carousel-slide img {
+        width: 100% !important;
+        height: 100% !important;
+        max-width: 100% !important;
+        object-fit: contain !important;
+      }
+      .thumb-strip {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        touch-action: pan-x !important;
+        gap: 8px !important;
+        padding-bottom: 4px !important;
+      }
+      .detail-title {
+        font-size: 20px !important;
+        line-height: 1.3 !important;
+      }
+      .detail-price-row {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 10px !important;
+      }
+      .detail-cta {
+        flex-direction: column !important;
+        gap: 8px !important;
+      }
+      .detail-cta .btn {
+        width: 100% !important;
+        justify-content: center !important;
+      }
+
+      /* Modals, Usage Guide & Bag Drawer */
+      .bag-drawer {
+        width: 100vw !important;
+        max-width: 100vw !important;
+      }
+      .modal-card {
+        width: calc(100vw - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+        max-height: 88vh !important;
+        overflow-y: auto !important;
+        padding: 16px !important;
+        border-radius: 20px !important;
+      }
+
+      /* Skin Consultation Overlay */
+      .consult-header {
+        height: auto !important;
+        padding: 10px 12px !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+      }
+      .consult-steps-bar {
+        display: none !important;
+      }
+      .consult-body {
+        padding: 14px 12px !important;
+        align-items: flex-start !important;
+      }
+      .consult-stage {
+        max-height: none !important;
+        height: auto !important;
+        justify-content: flex-start !important;
+      }
+      .consult-gender-grid,
+      .consult-split,
+      .consult-report-grid {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+      }
+      .consult-portrait-box {
+        max-height: 260px !important;
+      }
+    }
+
+  
+    /* Invisible Manager Reorder Mode (店長隱形自由調位模式) */
+    .manager-sort-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      margin: 8px 0 4px;
+      border-radius: 12px;
+      background: rgba(24, 24, 28, 0.92);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #f6e7c1;
+      font-size: 12px;
+      font-weight: 600;
+      flex-wrap: wrap;
+    }
+    .manager-sort-bar.active { display: flex; }
+    .manager-sort-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .manager-sort-btn {
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      background: rgba(212, 175, 55, 0.14);
+      color: #f6e7c1;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .manager-sort-btn.primary {
+      background: linear-gradient(135deg, #d4af37, #b8912a);
+      color: #141416;
+      border-color: transparent;
+    }
+    .thumb-sort-controls {
+      display: none;
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      right: 4px;
+      justify-content: space-between;
+      z-index: 6;
+      pointer-events: auto;
+    }
+    .gallery-card.sort-mode .thumb-item { position: relative; }
+    .gallery-card.sort-mode .thumb-sort-controls { display: flex; }
+    .thumb-move-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.45);
+      background: rgba(18, 18, 22, 0.86);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .thumb-move-btn:hover { background: #d4af37; color: #111; }
+
   </style>
 </head>
 <body>
@@ -3934,6 +4331,14 @@
             <button class="nav-arrow prev" onclick="stepSlide(-1)">‹</button>
             <button class="nav-arrow next" onclick="stepSlide(1)">›</button>
             <div class="carousel-track" id="carouselTrack"></div>
+          </div>
+          <div class="manager-sort-bar" id="managerSortBar">
+            <span>🔐 店長排序模式（點縮圖左右箭咀自由調位，即時儲存）</span>
+            <div class="manager-sort-actions">
+              <button class="manager-sort-btn primary" onclick="copyManagerSlideOrder()">📋 複製同步設定</button>
+              <button class="manager-sort-btn" onclick="resetManagerSlideOrder()">↺ 重設預設</button>
+              <button class="manager-sort-btn" onclick="toggleManagerSortMode(false)">✓ 完成退出</button>
+            </div>
           </div>
           <div class="thumb-strip" id="thumbStrip"></div>
         </div>
@@ -4208,17 +4613,19 @@
         desc: "韓國專利雙層超聲波 HIFU＋RF 射頻＋微電流 7 合 1 旗艦美容儀，一機直達筋膜層提拉緊緻。",
         highlights: ["雙層 HIFU 專利技術：同時照顧真皮層與 SMAS 筋膜層", "7 合 1 全能模式：提拉、收毛孔、淡紋、導入精華", "免換機頭設計：屋企 10 分鐘做到美容院級療程"],
         slides: [
-          { type: "image", src: "./assets/clean/ds-maximum-alpha.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/clean/ds-maximum-alpha.png", label: "產品主圖" },
           { type: "image", src: "./assets/consult/tc/consult-hifu-rf-depth.png", label: "3D 解構 · 雙層 HIFU 分層深度" },
-          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/01.jpg", label: "02 韓國雙星代言" },
-          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/02.jpg", label: "03 7 合 1 全能科技" },
-          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/03.jpg", label: "04 6 大智能模式" },
-          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/04.jpg", label: "05 無限發數免換頭" },
-          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/05.jpg", label: "06 深層皮膚結構" },
-          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/06.jpg", label: "07 HIFU 聚焦原理" },
-          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/07.jpg", label: "08 韓歐美專利雙層" },
-          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/08.jpg", label: "09 國際安全認證" },
-          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/09.jpg", label: "10 專櫃禮遇與支付" }
+          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/01.jpg", label: "韓國雙星代言" },
+          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/02.jpg", label: "7 合 1 全能科技" },
+          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/03.jpg", label: "6 大智能模式" },
+          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/04.jpg", label: "無限發數免換頭" },
+          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/05.jpg", label: "深層皮膚結構" },
+          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/06.jpg", label: "HIFU 聚焦原理" },
+          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/07.jpg", label: "韓歐美專利雙層" },
+          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/08.jpg", label: "國際安全認證" },
+          { type: "image", src: "./assets/demo-ba/ba-hix-nasolabial-3.jpg", label: "前後對比 · 法令紋提拉緊緻" },
+          { type: "image", src: "./assets/demo-ba/ba-hix-nasolabial-5.jpg", label: "前後對比 · 男士法令紋減淡" },
+          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/09.jpg", label: "專櫃禮遇與支付" }
         ]
       },
       {
@@ -4227,16 +4634,17 @@
         desc: "高能量院線級雙層 HIFU，配備面頭＋眼頭，專攻深層鬆弛、雙下巴同眼周細紋。",
         highlights: ["雙重深度精準聚焦：3.0mm＋4.5mm 同步輸出", "專屬眼周機頭：針對眼袋、眼尾下垂與魚尾紋", "每兩星期做一次，高效抗老神器"],
         slides: [
-          { type: "image", src: "./assets/clean/ds-professional-alpha.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/clean/ds-professional-alpha.png", label: "產品主圖" },
           { type: "image", src: "./assets/consult/tc/consult-hifu-rf-depth.png", label: "3D 解構 · 雙層 HIFU 分層深度" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/01.jpg", label: "02 專櫃圖解 · 01" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/02.jpg", label: "03 專櫃圖解 · 02" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/03.jpg", label: "04 專櫃圖解 · 03" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/04.jpg", label: "05 專櫃圖解 · 04" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/05.jpg", label: "06 專櫃圖解 · 05" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/06.jpg", label: "07 專櫃圖解 · 06" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/07.jpg", label: "08 專櫃圖解 · 07" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/08.jpg", label: "09 專櫃圖解 · 08" }
+          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/01.jpg", label: "韓國雙星代言" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/02.jpg", label: "頂級 HIFU 旗艦規格" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/03.jpg", label: "旗艦機專屬規格" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/04.jpg", label: "深層皮膚結構" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/05.jpg", label: "HIFU 聚焦原理" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/06.jpg", label: "韓歐美專利雙層" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/07.jpg", label: "國際安全認證" },
+          { type: "image", src: "./assets/demo-ba/ba-hix-nasolabial-4.jpg", label: "前後對比 · 深層法令紋淡化" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/08.jpg", label: "專櫃禮遇與支付" }
         ]
       },
       {
@@ -4245,16 +4653,16 @@
         desc: "經典院線級雙層 HIFU 美容儀，深層提拉蘋果肌、收緊下顎線與眼周輪廓。",
         highlights: ["雙層超聲波直達 3.0mm 與 4.5mm 筋膜層", "配備面部與眼部專屬探頭", "高性價比專業 HIFU 之選"],
         slides: [
-          { type: "image", src: "./assets/clean/ds-professional.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/clean/ds-professional.png", label: "產品主圖" },
           { type: "image", src: "./assets/consult/tc/consult-hifu-rf-depth.png", label: "3D 解構 · 雙層 HIFU 分層深度" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/01.jpg", label: "02 專櫃圖解 · 01" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/02.jpg", label: "03 專櫃圖解 · 02" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/03.jpg", label: "04 專櫃圖解 · 03" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/04.jpg", label: "05 專櫃圖解 · 04" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/05.jpg", label: "06 專櫃圖解 · 05" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/06.jpg", label: "07 專櫃圖解 · 06" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/07.jpg", label: "08 專櫃圖解 · 07" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/08.jpg", label: "09 專櫃圖解 · 08" }
+          { type: "image", src: "./assets/ipad-demo/devices/pro/01.jpg", label: "韓國雙星代言" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro/02.jpg", label: "專業 HIFU 機頭規格" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro/03.jpg", label: "專業機專屬規格" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro/04.jpg", label: "深層皮膚結構" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro/05.jpg", label: "HIFU 聚焦原理" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro/06.jpg", label: "韓歐美專利雙層" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro/07.jpg", label: "國際安全認證" },
+          { type: "image", src: "./assets/ipad-demo/devices/pro/08.jpg", label: "專櫃禮遇與支付" }
         ]
       },
       {
@@ -4262,7 +4670,7 @@
         name: "DUALSONIC Maximum (White)", price: 10500, officialUsd: 1450,
         desc: "經典白色 Maximum 多功能拉提儀，日常提拉緊緻與精華導入一部搞掂。",
         highlights: ["集 HIFU、射頻與微電流於一身", "機身輕巧易上手，適合日常居家護理"],
-        slides: [{ type: "image", src: "./assets/clean/ds-maximum-white.png", label: "01 產品主圖" },
+        slides: [{ type: "image", src: "./assets/clean/ds-maximum-white.png", label: "產品主圖" },
           { type: "image", src: "./assets/consult/tc/consult-hifu-rf-depth.png", label: "3D 解構 · 雙層 HIFU 分層深度" }]
       },
       {
@@ -4271,15 +4679,15 @@
         desc: "7 重不同頻率射頻均勻加熱真皮層，喚醒膠原蛋白自生，改善暗沉與鬆弛。",
         highlights: ["溫熱舒適零痛感，初次接觸美容儀最易接受", "配搭 DO-ENA 或專用凝膠，5 分鐘即見水光飽滿"],
         slides: [
-          { type: "image", src: "./assets/clean/ds-alto.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/clean/ds-alto.png", label: "產品主圖" },
           { type: "image", src: "./assets/consult/tc/consult-hifu-rf-depth.png", label: "3D 解構 · 雙層 HIFU 分層深度" },
-          { type: "image", src: "./assets/ipad-demo/devices/alto/01.jpg", label: "02 專櫃圖解 · 01" },
-          { type: "image", src: "./assets/ipad-demo/devices/alto/02.jpg", label: "03 專櫃圖解 · 02" },
-          { type: "image", src: "./assets/ipad-demo/devices/alto/03.jpg", label: "04 專櫃圖解 · 03" },
-          { type: "image", src: "./assets/ipad-demo/devices/alto/04.jpg", label: "05 專櫃圖解 · 04" },
-          { type: "image", src: "./assets/ipad-demo/devices/alto/05.jpg", label: "06 專櫃圖解 · 05" },
-          { type: "image", src: "./assets/ipad-demo/devices/alto/06.jpg", label: "07 專櫃圖解 · 06" },
-          { type: "image", src: "./assets/ipad-demo/devices/alto/07.jpg", label: "08 專櫃圖解 · 07" }
+          { type: "image", src: "./assets/ipad-demo/devices/alto/01.jpg", label: "韓國雙星代言" },
+          { type: "image", src: "./assets/ipad-demo/devices/alto/02.jpg", label: "6 大部位改善模式" },
+          { type: "image", src: "./assets/ipad-demo/devices/alto/03.jpg", label: "7 頻射頻規格" },
+          { type: "image", src: "./assets/ipad-demo/devices/alto/04.jpg", label: "深層皮膚結構" },
+          { type: "image", src: "./assets/ipad-demo/devices/alto/05.jpg", label: "RF 射頻溫熱原理" },
+          { type: "image", src: "./assets/ipad-demo/devices/alto/06.jpg", label: "國際安全認證" },
+          { type: "image", src: "./assets/ipad-demo/devices/alto/07.jpg", label: "專櫃禮遇與支付" }
         ]
       },
       {
@@ -4287,14 +4695,14 @@
         name: "DUALSONIC Fit Up Belt (Peach)", price: 2260, officialUsd: 300,
         desc: "EMS 微電流塑形腰帶，居家輕鬆鍛鍊核心與舒緩疲勞。",
         highlights: ["無線輕便設計，屋企睇電視都用得", "多段強度自由調節"],
-        slides: [{ type: "image", src: "./assets/clean/fitup-belt.png", label: "01 產品主圖" }]
+        slides: [{ type: "image", src: "./assets/clean/fitup-belt.png", label: "產品主圖" }]
       },
       {
         id: "ds-firming-gel", brand: "DUALSONIC", tag: "儀器必備凝膠",
         name: "DUALSONIC Firming Collagen Gel 緊緻膠原凝膠", price: 280, officialUsd: 40,
         desc: "專為 Dualsonic 美容儀設計嘅高傳導緊緻膠原凝膠，提升導入效果並保護肌膚。",
         highlights: ["儀器專用傳導媒介，一枝約用 5 個月", "溫和補水不黏膩"],
-        slides: [{ type: "image", src: "./assets/clean/ds-firming-gel.png", label: "01 產品主圖" }]
+        slides: [{ type: "image", src: "./assets/clean/ds-firming-gel.png", label: "產品主圖" }]
       },
 
       // === AVINICHI 全線 ===
@@ -4304,14 +4712,16 @@
         desc: "諾麗果溫和去角質，專櫃 30 秒現場實測即見柔滑亮澤，打開後續精華吸收通道。",
         highlights: ["一星期一次，溫和帶走老廢角質與多餘油脂", "溫和煥膚即見細滑透亮，打開後續精華吸收通道"],
         slides: [
-          { type: "image", src: "./assets/clean/avinichi-noni-peel.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/clean/avinichi-noni-peel.png", label: "產品主圖" },
           { type: "image", src: "./assets/consult/tc/consult-peeling-pore.png", label: "3D 解構 · 毛孔淨化微縮" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/01.jpg", label: "02 專櫃圖解 · 01" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/02.jpg", label: "03 專櫃圖解 · 02" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/03.jpg", label: "04 專櫃圖解 · 03" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/04.jpg", label: "05 專櫃圖解 · 04" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/05.jpg", label: "06 專櫃圖解 · 05" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/06.jpg", label: "07 專櫃圖解 · 06" }
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/01.jpg", label: "產品亮點概覽" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/02.jpg", label: "核心活性成分" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/03.jpg", label: "專櫃三步用法" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/04.jpg", label: "使用頻率與步驟" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/05.jpg", label: "適用膚質與貼士" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/06.jpg", label: "全套配搭方案" },
+          { type: "image", src: "./assets/demo-ba/ba-avinichi-peel-nose.jpg", label: "前後對比 · 清除鼻頭黑頭與淨化毛孔" },
+          { type: "image", src: "./assets/demo-ba/ba-avinichi-peel-redness.jpg", label: "前後對比 · 舒緩泛紅與均勻提亮膚色" }
         ]
       },
       {
@@ -4319,7 +4729,10 @@
         name: "AVINICHI Noni Pore Purifying Toner 爽膚水", price: 980, officialUsd: 130,
         desc: "諾麗果淨膚收毛孔爽膚水，二次清潔兼即時補水，為日夜修護打底。",
         highlights: ["去角質後必配：即時鎮靜兼收細毛孔", "清爽水潤質地，四季適用"],
-        slides: [{ type: "image", src: "./assets/clean/avinichi-toner.png", label: "01 產品主圖" }]
+        slides: [
+          { type: "image", src: "./assets/clean/avinichi-toner.png", label: "產品主圖" },
+          { type: "image", src: "./assets/demo-ba/ba-avinichi-toner.jpg", label: "前後對比 · 水油平衡與收細粗大毛孔" }
+        ]
       },
       {
         id: "avinichi-morning", brand: "AVINICHI", tag: "日間亮澤日霜",
@@ -4327,14 +4740,14 @@
         desc: "諾麗果日間煥采日霜，輕盈保濕兼提亮膚色，上妝更貼服持久。",
         highlights: ["日間長效鎖水防暗沉", "質地絲滑唔笠，配搭晚霜效果倍增"],
         slides: [
-          { type: "image", src: "./assets/clean/avinichi-morning.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/clean/avinichi-morning.png", label: "產品主圖" },
           { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/01.jpg", label: "02 專櫃圖解 · 01" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/02.jpg", label: "03 專櫃圖解 · 02" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/03.jpg", label: "04 專櫃圖解 · 03" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/04.jpg", label: "05 專櫃圖解 · 04" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/05.jpg", label: "06 專櫃圖解 · 05" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/06.jpg", label: "07 專櫃圖解 · 06" }
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/01.jpg", label: "產品亮點概覽" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/02.jpg", label: "核心活性成分" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/03.jpg", label: "專櫃三步用法" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/04.jpg", label: "使用頻率與步驟" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/05.jpg", label: "適用膚質與貼士" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/06.jpg", label: "全套配搭方案" }
         ]
       },
       {
@@ -4343,14 +4756,14 @@
         desc: "諾麗果夜間深層修護晚霜，把握睡眠黃金期密集滋養，第二朝起身水嫩飽滿。",
         highlights: ["深層修護乾燥細紋，強化肌膚屏障", "配搭日霜＋去角質組成皇牌三步曲"],
         slides: [
-          { type: "image", src: "./assets/clean/avinichi-night.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/clean/avinichi-night.png", label: "產品主圖" },
           { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/01.jpg", label: "02 專櫃圖解 · 01" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/02.jpg", label: "03 專櫃圖解 · 02" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/03.jpg", label: "04 專櫃圖解 · 03" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/04.jpg", label: "05 專櫃圖解 · 04" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/05.jpg", label: "06 專櫃圖解 · 05" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/06.jpg", label: "07 專櫃圖解 · 06" }
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/01.jpg", label: "產品亮點概覽" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/02.jpg", label: "核心活性成分" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/03.jpg", label: "專櫃三步用法" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/04.jpg", label: "使用頻率與步驟" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/05.jpg", label: "適用膚質與貼士" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/06.jpg", label: "全套配搭方案" }
         ]
       },
       {
@@ -4359,16 +4772,17 @@
         desc: "專櫃現場 60 秒即時視覺撫平眼袋、淚溝與細紋，重現緊緻年輕明眸。",
         highlights: ["60 秒即時視覺緊緻效果，專櫃現場親眼見證前後對比", "無須注射：重要場合前居家安全撫紋"],
         slides: [
-          { type: "image", src: "./assets/clean/avinichi-filler.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/clean/avinichi-filler.png", label: "產品主圖" },
           { type: "image", src: "./assets/consult/tc/consult-filler-instant-lift.png", label: "3D 解構 · 微網撫紋支撐" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/01_avinichi.jpg", label: "02 眼部輕盈撫紋" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/02_avinichi.jpg", label: "03 核心抗皺成分" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/03_avinichi.jpg", label: "04 三重撫紋作用" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/04_avinichi.jpg", label: "05 眼周重點部位" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/05_avinichi.jpg", label: "06 專櫃用法 5 步" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/06_avinichi.jpg", label: "07 眼袋前後對比" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/14_compare.jpg", label: "08 兩支 Filler 對比" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/15_promo.jpg", label: "09 專櫃禮遇方案" }
+          { type: "image", src: "./assets/ipad-demo/filler/简体/01_avinichi.jpg", label: "眼部輕盈撫紋" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/02_avinichi.jpg", label: "核心抗皺成分" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/03_avinichi.jpg", label: "三重撫紋作用" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/04_avinichi.jpg", label: "眼周重點部位" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/05_avinichi.jpg", label: "專櫃用法 5 步" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/06_avinichi.jpg", label: "眼袋前後對比" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/14_compare.jpg", label: "兩支 Filler 對比" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/15_promo.jpg", label: "專櫃禮遇方案" },
+          { type: "image", src: "./assets/demo-ba/ba-hix-nasolabial-2.jpg", label: "前後對比 · 法令紋即時撫平" }
         ]
       },
 
@@ -4379,14 +4793,16 @@
         desc: "微磨砂去角質 60ml，蘊含神經酰胺 NP 與核桃殼粉，溫和煥亮暗沉膚色。",
         highlights: ["潔淨乾爽皮膚打圈按摩，即刻呈現細緻透亮感", "高回購護膚入門單品"],
         slides: [
-          { type: "image", src: "./assets/clean/napara-peel.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/clean/napara-peel.png", label: "產品主圖" },
           { type: "image", src: "./assets/consult/tc/consult-peeling-pore.png", label: "3D 解構 · 毛孔淨化微縮" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/01.jpg", label: "02 專櫃圖解 · 01" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/02.jpg", label: "03 專櫃圖解 · 02" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/03.jpg", label: "04 專櫃圖解 · 03" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/04.jpg", label: "05 專櫃圖解 · 04" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/05.jpg", label: "06 專櫃圖解 · 05" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/06.jpg", label: "07 專櫃圖解 · 06" }
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/01.jpg", label: "產品亮點概覽" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/02.jpg", label: "核心活性成分" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/03.jpg", label: "專櫃三步用法" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/04.jpg", label: "使用頻率與步驟" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/05.jpg", label: "適用膚質與貼士" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/06.jpg", label: "全套配搭方案" },
+          { type: "image", src: "./assets/demo-ba/ba-napara-peel-texture.jpg", label: "前後對比 · 撫平粗糙凹凸肌與細緻毛孔" },
+          { type: "image", src: "./assets/demo-ba/ba-napara-peel-nose.jpg", label: "前後對比 · 深層溶解黑頭死皮與平滑鼻翼" }
         ]
       },
       {
@@ -4395,14 +4811,14 @@
         desc: "日間抗氧保濕精華日霜，抵禦環境壓力與暗沉，全日保持水潤光澤。",
         highlights: ["輕盈易吸收，日間長效抗氧", "配搭 Napara 去角質與晚霜效果更完整"],
         slides: [
-          { type: "image", src: "./assets/clean/napara-am.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/clean/napara-am.png", label: "產品主圖" },
           { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/01.jpg", label: "02 專櫃圖解 · 01" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/02.jpg", label: "03 專櫃圖解 · 02" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/03.jpg", label: "04 專櫃圖解 · 03" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/04.jpg", label: "05 專櫃圖解 · 04" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/05.jpg", label: "06 專櫃圖解 · 05" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/06.jpg", label: "07 專櫃圖解 · 06" }
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/01.jpg", label: "產品亮點概覽" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/02.jpg", label: "核心活性成分" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/03.jpg", label: "專櫃三步用法" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/04.jpg", label: "使用頻率與步驟" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/05.jpg", label: "適用膚質與貼士" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/06.jpg", label: "全套配搭方案" }
         ]
       },
       {
@@ -4411,14 +4827,14 @@
         desc: "高活性維他命 C 夜間修護晚霜，針對暗沉疲倦肌密集提亮滋潤。",
         highlights: ["夜間均勻膚色、淡化疲態", "滋潤不厚重，一覺醒來透亮有神"],
         slides: [
-          { type: "image", src: "./assets/clean/napara-night.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/clean/napara-night.png", label: "產品主圖" },
           { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/01.jpg", label: "02 專櫃圖解 · 01" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/02.jpg", label: "03 專櫃圖解 · 02" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/03.jpg", label: "04 專櫃圖解 · 03" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/04.jpg", label: "05 專櫃圖解 · 04" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/05.jpg", label: "06 專櫃圖解 · 05" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/06.jpg", label: "07 專櫃圖解 · 06" }
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/01.jpg", label: "產品亮點概覽" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/02.jpg", label: "核心活性成分" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/03.jpg", label: "專櫃三步用法" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/04.jpg", label: "使用頻率與步驟" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/05.jpg", label: "適用膚質與貼士" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/06.jpg", label: "全套配搭方案" }
         ]
       },
       {
@@ -4427,14 +4843,14 @@
         desc: "高濃度活性維 C 亮白精華，直擊暗啞蠟黃，打造透亮水光肌。",
         highlights: ["快速滲透肌底，提亮均勻膚色", "配搭日夜霜使用效果更顯著"],
         slides: [
-          { type: "image", src: "./assets/clean/napara-vc.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/clean/napara-vc.png", label: "產品主圖" },
           { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/01.jpg", label: "02 專櫃圖解 · 01" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/02.jpg", label: "03 專櫃圖解 · 02" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/03.jpg", label: "04 專櫃圖解 · 03" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/04.jpg", label: "05 專櫃圖解 · 04" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/05.jpg", label: "06 專櫃圖解 · 05" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/06.jpg", label: "07 專櫃圖解 · 06" }
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/01.jpg", label: "產品亮點概覽" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/02.jpg", label: "核心活性成分" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/03.jpg", label: "專櫃三步用法" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/04.jpg", label: "使用頻率與步驟" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/05.jpg", label: "適用膚質與貼士" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/06.jpg", label: "全套配搭方案" }
         ]
       },
 
@@ -4445,14 +4861,14 @@
         desc: "專為配搭 DUALSONIC 儀器後黃金修護期而設，深層補水鎖緊膠原。",
         highlights: ["儀器後黃金吸收期必配：即時舒緩兼倍大光澤感", "質地輕盈絲滑，清爽唔笠"],
         slides: [
-          { type: "image", src: "./assets/clean/elesq-ab-cream.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/clean/elesq-ab-cream.png", label: "產品主圖" },
           { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/01.jpg", label: "02 專櫃圖解 · 01" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/02.jpg", label: "03 專櫃圖解 · 02" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/03.jpg", label: "04 專櫃圖解 · 03" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/04.jpg", label: "05 專櫃圖解 · 04" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/05.jpg", label: "06 專櫃圖解 · 05" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/06.jpg", label: "07 專櫃圖解 · 06" }
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/01.jpg", label: "產品亮點概覽" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/02.jpg", label: "核心活性成分" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/03.jpg", label: "專櫃三步用法" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/04.jpg", label: "使用頻率與步驟" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/05.jpg", label: "適用膚質與貼士" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/06.jpg", label: "全套配搭方案" }
         ]
       },
       {
@@ -4461,13 +4877,13 @@
         desc: "水感保濕眼部精華，針對乾燥乾紋與浮腫，輕盈好吸收唔起油脂粒。",
         highlights: ["專為眼周幼嫩肌膚設計，補水淡乾紋", "配搭儀器眼部模式效果更出眾"],
         slides: [
-          { type: "image", src: "./assets/clean/elesq-ab-eye.png", label: "01 產品主圖" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/01.jpg", label: "02 專櫃圖解 · 01" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/02.jpg", label: "03 專櫃圖解 · 02" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/03.jpg", label: "04 專櫃圖解 · 03" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/04.jpg", label: "05 專櫃圖解 · 04" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/05.jpg", label: "06 專櫃圖解 · 05" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/06.jpg", label: "07 專櫃圖解 · 06" }
+          { type: "image", src: "./assets/clean/elesq-ab-eye.png", label: "產品主圖" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/01.jpg", label: "產品亮點概覽" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/02.jpg", label: "核心活性成分" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/03.jpg", label: "專櫃三步用法" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/04.jpg", label: "使用頻率與步驟" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/05.jpg", label: "適用膚質與貼士" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/06.jpg", label: "全套配搭方案" }
         ]
       },
       {
@@ -4476,13 +4892,13 @@
         desc: "水油平衡保濕爽膚水，洗完面第一步迅速補水軟化角質。",
         highlights: ["即時解渴保濕，提升後續面霜吸收", "敏弱乾燥肌皆適用"],
         slides: [
-          { type: "image", src: "./assets/clean/elesq-ab-toner.png", label: "01 產品主圖" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/01.jpg", label: "02 專櫃圖解 · 01" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/02.jpg", label: "03 專櫃圖解 · 02" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/03.jpg", label: "04 專櫃圖解 · 03" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/04.jpg", label: "05 專櫃圖解 · 04" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/05.jpg", label: "06 專櫃圖解 · 05" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/06.jpg", label: "07 專櫃圖解 · 06" }
+          { type: "image", src: "./assets/clean/elesq-ab-toner.png", label: "產品主圖" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/01.jpg", label: "產品亮點概覽" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/02.jpg", label: "核心活性成分" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/03.jpg", label: "專櫃三步用法" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/04.jpg", label: "使用頻率與步驟" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/05.jpg", label: "適用膚質與貼士" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/06.jpg", label: "全套配搭方案" }
         ]
       },
       {
@@ -4491,14 +4907,14 @@
         desc: "抗老緊緻拉提面霜，重點改善輪廓鬆弛與彈性流失，鎖緊 HIFU 提拉效果。",
         highlights: ["專攻緊緻彈性，延長儀器拉提效果", "豐潤細滑，熟齡肌最愛"],
         slides: [
-          { type: "image", src: "./assets/clean/elesq-lc-cream.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/clean/elesq-lc-cream.png", label: "產品主圖" },
           { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/01.jpg", label: "02 專櫃圖解 · 01" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/02.jpg", label: "03 專櫃圖解 · 02" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/03.jpg", label: "04 專櫃圖解 · 03" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/04.jpg", label: "05 專櫃圖解 · 04" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/05.jpg", label: "06 專櫃圖解 · 05" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/06.jpg", label: "07 專櫃圖解 · 06" }
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/01.jpg", label: "產品亮點概覽" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/02.jpg", label: "核心活性成分" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/03.jpg", label: "專櫃三步用法" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/04.jpg", label: "使用頻率與步驟" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/05.jpg", label: "適用膚質與貼士" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/06.jpg", label: "全套配搭方案" }
         ]
       },
       {
@@ -4507,13 +4923,13 @@
         desc: "緊緻抗皺眼霜，針對眼尾細紋與下垂，重塑緊實明眸。",
         highlights: ["密集滋潤眼周，撫平乾紋細紋", "早晚輕點按壓，緊緻提亮"],
         slides: [
-          { type: "image", src: "./assets/clean/elesq-lc-eye.png", label: "01 產品主圖" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/01.jpg", label: "02 專櫃圖解 · 01" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/02.jpg", label: "03 專櫃圖解 · 02" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/03.jpg", label: "04 專櫃圖解 · 03" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/04.jpg", label: "05 專櫃圖解 · 04" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/05.jpg", label: "06 專櫃圖解 · 05" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/06.jpg", label: "07 專櫃圖解 · 06" }
+          { type: "image", src: "./assets/clean/elesq-lc-eye.png", label: "產品主圖" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/01.jpg", label: "產品亮點概覽" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/02.jpg", label: "核心活性成分" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/03.jpg", label: "專櫃三步用法" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/04.jpg", label: "使用頻率與步驟" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/05.jpg", label: "適用膚質與貼士" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/06.jpg", label: "全套配搭方案" }
         ]
       },
       {
@@ -4522,13 +4938,13 @@
         desc: "緊緻彈潤爽膚水，潔面後即時喚醒肌膚彈性，為抗老護理打好基礎。",
         highlights: ["保濕同時注入緊緻能量", "配搭 Lifting Control 面霜眼霜組成全套"],
         slides: [
-          { type: "image", src: "./assets/clean/elesq-lc-toner.png", label: "01 產品主圖" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/01.jpg", label: "02 專櫃圖解 · 01" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/02.jpg", label: "03 專櫃圖解 · 02" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/03.jpg", label: "04 專櫃圖解 · 03" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/04.jpg", label: "05 專櫃圖解 · 04" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/05.jpg", label: "06 專櫃圖解 · 05" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/06.jpg", label: "07 專櫃圖解 · 06" }
+          { type: "image", src: "./assets/clean/elesq-lc-toner.png", label: "產品主圖" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/01.jpg", label: "產品亮點概覽" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/02.jpg", label: "核心活性成分" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/03.jpg", label: "專櫃三步用法" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/04.jpg", label: "使用頻率與步驟" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/05.jpg", label: "適用膚質與貼士" },
+          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/06.jpg", label: "全套配搭方案" }
         ]
       },
 
@@ -4538,7 +4954,7 @@
         name: "DO-ENA Lifting Collagen Ampoule 膠原安瓶", price: 550, officialUsd: 80,
         desc: "高濃度活性膠原安瓶直達肌底，為乾燥缺水肌迅速注入光澤彈性。",
         highlights: ["高濃膠原迅速滲透，一抹即見水潤透亮光澤", "配搭 Alto 美容儀導入吸收加倍"],
-        slides: [{ type: "image", src: "./assets/clean/doena-ampoule.png", label: "01 產品主圖" },
+        slides: [{ type: "image", src: "./assets/clean/doena-ampoule.png", label: "產品主圖" },
           { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" }]
       },
       {
@@ -4546,14 +4962,17 @@
         name: "DO-ENA Lifting Collagen Toner 膠原爽膚水", price: 430, officialUsd: 62,
         desc: "膠原蛋白爽膚水，溫和補水緊緻，高性價比日常打底之選。",
         highlights: ["清爽保濕，提升肌膚水潤彈性", "極適合配搭安瓶與面霜做入門套裝"],
-        slides: [{ type: "image", src: "./assets/clean/doena-toner.png", label: "01 產品主圖" }]
+        slides: [
+          { type: "image", src: "./assets/clean/doena-toner.png", label: "產品主圖" },
+          { type: "image", src: "./assets/demo-ba/ba-doena-toner.jpg", label: "前後對比 · 急救乾紋與膠原彈潤飽滿" }
+        ]
       },
       {
         id: "doena-cream", brand: "DO-ENA", tag: "膠原面霜",
         name: "DO-ENA Lifting Collagen Cream 膠原面霜", price: 630, officialUsd: 90,
         desc: "膠原緊緻修護面霜，長效鎖水彈潤，完成日常抗初老最後一步。",
         highlights: ["鎖住安瓶養分，令肌膚持久飽滿", "深層鎖水修護，令肌膚持久飽滿彈潤"],
-        slides: [{ type: "image", src: "./assets/clean/doena-cream.png", label: "01 產品主圖" },
+        slides: [{ type: "image", src: "./assets/clean/doena-cream.png", label: "產品主圖" },
           { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" }]
       },
 
@@ -4563,7 +4982,7 @@
         name: "LIONESSE White Pearl Day Moisturizer 白珍珠日霜", price: 2350, officialUsd: 320,
         desc: "奢華白珍珠亮白保濕日霜，日間提亮防暗沉，重現通透陶瓷肌。",
         highlights: ["專櫃人氣白珍珠亮白系列，送禮自用極具高級感", "絲滑易推，全日水潤透亮"],
-        slides: [{ type: "image", src: "./assets/clean/lio-wp-day.png", label: "01 產品主圖" },
+        slides: [{ type: "image", src: "./assets/clean/lio-wp-day.png", label: "產品主圖" },
           { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" }]
       },
       {
@@ -4571,7 +4990,7 @@
         name: "LIONESSE White Pearl Night Cream 白珍珠晚霜", price: 2350, officialUsd: 320,
         desc: "白珍珠夜間密集修護晚霜，睡眠中深層滋養亮白，改善疲態。",
         highlights: ["與白珍珠日霜日夜接力，均勻提亮膚色", "豐潤不油膩"],
-        slides: [{ type: "image", src: "./assets/clean/lio-wp-night.png", label: "01 產品主圖" },
+        slides: [{ type: "image", src: "./assets/clean/lio-wp-night.png", label: "產品主圖" },
           { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" }]
       },
       {
@@ -4579,14 +4998,14 @@
         name: "LIONESSE White Pearl Vitamin C Serum 維C精華", price: 3000, officialUsd: 400,
         desc: "高濃度維他命 C 亮白精華，重點提亮暗沉與色斑，倍大日夜霜效果。",
         highlights: ["光澤感即時提升", "白珍珠系列核心精華"],
-        slides: [{ type: "image", src: "./assets/clean/lio-wp-vc.png", label: "01 產品主圖" }]
+        slides: [{ type: "image", src: "./assets/clean/lio-wp-vc.png", label: "產品主圖" }]
       },
       {
         id: "lio-wp-cleanser", brand: "LIONESSE", tag: "白珍珠潔面",
         name: "LIONESSE White Pearl Facial Cleanser 潔面乳", price: 2350, officialUsd: 315,
         desc: "溫和潔淨同時保濕亮膚，洗完面清爽不緊繃。",
         highlights: ["溫和帶走污垢油脂，保留天然水潤屏障"],
-        slides: [{ type: "image", src: "./assets/clean/lio-wp-cleanser.png", label: "01 產品主圖" },
+        slides: [{ type: "image", src: "./assets/clean/lio-wp-cleanser.png", label: "產品主圖" },
           { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" }]
       },
       {
@@ -4594,28 +5013,31 @@
         name: "LIONESSE Amber Eye Serum 琥珀眼精華", price: 3100, officialUsd: 415,
         desc: "奢華琥珀眼部精華，集中修護眼周細紋與疲倦暗沉。",
         highlights: ["輕盈精華質地，直達眼周肌底", "配搭琥珀眼霜雙重抗老"],
-        slides: [{ type: "image", src: "./assets/clean/lio-amber-serum.png", label: "01 產品主圖" }]
+        slides: [{ type: "image", src: "./assets/clean/lio-amber-serum.png", label: "產品主圖" }]
       },
       {
         id: "lio-amber-cream", brand: "LIONESSE", tag: "琥珀眼霜",
         name: "LIONESSE Amber Dark Circle Eye Cream 琥珀眼霜", price: 3100, officialUsd: 415,
         desc: "針對黑眼圈、眼袋與細紋嘅高效奢華眼霜，令雙眼重現神采。",
         highlights: ["密集淡化黑眼圈與乾紋", "澳門旅客高回購眼部皇牌"],
-        slides: [{ type: "image", src: "./assets/clean/lio-amber-cream.png", label: "01 產品主圖" }]
+        slides: [{ type: "image", src: "./assets/clean/lio-amber-cream.png", label: "產品主圖" }]
       },
       {
         id: "lio-opal-serum", brand: "LIONESSE", tag: "頂級膠原精華",
         name: "LIONESSE Opal Sheer Collagen Serum 膠原精華", price: 7820, officialUsd: 1050,
         desc: "蛋白石高濃膠原緊緻精華，為熟齡肌注入極致彈力與光澤。",
         highlights: ["高端抗老系列核心精華", "配搭 Opal 溶融面膜效果驚艷"],
-        slides: [{ type: "image", src: "./assets/clean/lio-opal-serum.png", label: "01 產品主圖" }]
+        slides: [{ type: "image", src: "./assets/clean/lio-opal-serum.png", label: "產品主圖" }]
       },
       {
         id: "lio-opal-mask", brand: "LIONESSE", tag: "頂級溶融面膜",
         name: "LIONESSE Opal Sheer Melting Mask 溶融面膜", price: 9385, officialUsd: 1250,
         desc: "奢華蛋白石溶融修護面膜，即時深層滋養緊緻，院線級居家享受。",
         highlights: ["敷完即時見到飽滿透亮感", "VIP 高單價禮遇首選"],
-        slides: [{ type: "image", src: "./assets/clean/lio-opal-mask.png", label: "01 產品主圖" }]
+        slides: [
+          { type: "image", src: "./assets/clean/lio-opal-mask.png", label: "產品主圖" },
+          { type: "image", src: "./assets/demo-ba/ba-lio-opal-mask.jpg", label: "前後對比 · 溶融補水透亮與飽滿水光肌" }
+        ]
       },
 
       // === CELESTOLITE 皇牌（含大支 Filler 法令紋前後對比） ===
@@ -4625,17 +5047,19 @@
         desc: "大容量全臉加強版即時撫紋精華，專攻深刻法令紋、木偶紋、額頭紋與眼袋，現場實測前後對比極度震撼。",
         highlights: ["大支裝全臉＋眼袋通用：法令紋即時視覺撫平首選", "專櫃現場 60 秒半臉實測對比，重要場合急救神器"],
         slides: [
-          { type: "image", src: "./assets/clean/cel-age-revive.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/clean/cel-age-revive.png", label: "產品主圖" },
           { type: "image", src: "./assets/consult/tc/consult-filler-instant-lift.png", label: "3D 解構 · 微網撫紋支撐" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/07_celestolite.jpg", label: "02 全臉加強撫紋" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/08_celestolite.jpg", label: "03 核心抗皺成分" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/09_celestolite.jpg", label: "04 三重緊緻作用" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/10_celestolite.jpg", label: "05 法令紋重點部位" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/11_celestolite.jpg", label: "06 專櫃用法 5 步" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/12_celestolite.jpg", label: "07 法令紋前後對比 A" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/13_celestolite.jpg", label: "08 法令紋前後對比 B" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/14_compare.jpg", label: "09 大小兩支點樣揀" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/15_promo.jpg", label: "10 專櫃買大送小禮遇" }
+          { type: "image", src: "./assets/ipad-demo/filler/简体/07_celestolite.jpg", label: "全臉加強撫紋" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/08_celestolite.jpg", label: "核心抗皺成分" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/09_celestolite.jpg", label: "三重緊緻作用" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/10_celestolite.jpg", label: "法令紋重點部位" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/11_celestolite.jpg", label: "專櫃用法 5 步" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/12_celestolite.jpg", label: "法令紋前後對比 A" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/13_celestolite.jpg", label: "法令紋前後對比 B" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/14_compare.jpg", label: "大小兩支點樣揀" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/15_promo.jpg", label: "專櫃買大送小禮遇" },
+          { type: "image", src: "./assets/demo-ba/ba-hix-nasolabial-1.jpg", label: "前後對比 · 法令紋減淡實測" },
+          { type: "image", src: "./assets/demo-ba/ba-hix-nasolabial-6.jpg", label: "前後對比 · 法令紋微距撫平" }
         ]
       },
       {
@@ -4643,7 +5067,7 @@
         name: "CELESTOLITE Estrella Night Cream 晚霜", price: 2405, officialUsd: 325,
         desc: "隕石星曜修護晚霜，夜間密集修護緊緻，重塑細緻嫩滑膚質。",
         highlights: ["溫和滋養，改善乾燥粗糙", "高回購奢華晚霜"],
-        slides: [{ type: "image", src: "./assets/clean/cel-night.png", label: "01 產品主圖" },
+        slides: [{ type: "image", src: "./assets/clean/cel-night.png", label: "產品主圖" },
           { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" }]
       },
       {
@@ -4651,36 +5075,39 @@
         name: "CELESTOLITE Estrella Renewing Vitamin C Serum", price: 2430, officialUsd: 330,
         desc: "星曜煥采維他命 C 精華，提亮暗沉均勻膚色，激發肌膚光采。",
         highlights: ["高活性亮白成分", "早晚皆可使用"],
-        slides: [{ type: "image", src: "./assets/clean/cel-renewing-vc.png", label: "01 產品主圖" }]
+        slides: [{ type: "image", src: "./assets/clean/cel-renewing-vc.png", label: "產品主圖" }]
       },
       {
         id: "cel-nova", brand: "CELESTOLITE", tag: "亮白精華",
         name: "CELESTOLITE Nova Bright Glow-C Serum", price: 3120, officialUsd: 420,
         desc: "進階亮白精華，針對頑固暗啞與不均膚色，打造鑽石光感肌。",
         highlights: ["專攻光澤度與通透感"],
-        slides: [{ type: "image", src: "./assets/clean/cel-nova.png", label: "01 產品主圖" }]
+        slides: [{ type: "image", src: "./assets/clean/cel-nova.png", label: "產品主圖" }]
       },
       {
         id: "cel-luna-touch", brand: "CELESTOLITE", tag: "月光修護",
         name: "CELESTOLITE Luna Luminous Touch", price: 6410, officialUsd: 860,
         desc: "月光煥采重點修護精華，撫紋提亮一步到位。",
         highlights: ["高階抗老亮膚單品"],
-        slides: [{ type: "image", src: "./assets/clean/cel-luna-touch.png", label: "01 產品主圖" }]
+        slides: [{ type: "image", src: "./assets/clean/cel-luna-touch.png", label: "產品主圖" }]
       },
       {
         id: "cel-luna-lava", brand: "CELESTOLITE", tag: "溫熱面膜",
         name: "CELESTOLITE Luna Lava Mask 火山溫熱面膜", price: 6560, officialUsd: 880,
         desc: "獨特溫熱發熱面膜，深層淨化毛孔同時促進微循環，敷完即見紅潤透亮。",
         highlights: ["現場手背溫熱體驗極具記憶點"],
-        slides: [{ type: "image", src: "./assets/clean/cel-luna-lava.png", label: "01 產品主圖" },
-          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" }]
+        slides: [
+          { type: "image", src: "./assets/clean/cel-luna-lava.png", label: "產品主圖" },
+          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" },
+          { type: "image", src: "./assets/demo-ba/ba-cel-luna-lava.jpg", label: "前後對比 · 溫熱排毒收細毛孔與紅潤光澤" }
+        ]
       },
       {
         id: "cel-jade", brand: "CELESTOLITE", tag: "翡翠微珠霜",
         name: "CELESTOLITE Jade Spectra Bead Cream", price: 7000, officialUsd: 940,
         desc: "翡翠微珠抗老面霜，塗抹瞬間釋放鮮活修護能量。",
         highlights: ["微珠鎖鮮科技，緊緻潤澤"],
-        slides: [{ type: "image", src: "./assets/clean/cel-jade.png", label: "01 產品主圖" }]
+        slides: [{ type: "image", src: "./assets/clean/cel-jade.png", label: "產品主圖" }]
       },
 
       // === 精選套裝（純白真貨零重疊拼砌 · 親民高轉化禮盒優先 · 不放 Lionesse） ===
@@ -4689,42 +5116,42 @@
         name: "DO-ENA 高濃膠原煥活全套禮盒（爽膚水＋安瓶＋面霜）", price: 1480, officialUsd: 232,
         desc: "韓國 Dualsonic 旗下膠原煥活三步曲：膠原爽膚水＋高濃膠原安瓶＋膠原修護面霜，輕鬆入手全套韓系水光保養。",
         highlights: ["超高性價比全套 3 件禮盒（單買原價 MOP 1,610）", "送禮自用皆宜，配搭美容儀導入吸收效果倍增"],
-        slides: [{ type: "image", src: "./assets/clean/set-doena-trio.png", label: "01 純白專櫃全套禮盒" }]
+        slides: [{ type: "image", src: "./assets/clean/set-doena-trio.png", label: "純白專櫃全套禮盒" }]
       },
       {
         id: "set-elesq-aqua", brand: "精選套裝", tag: "人氣全套禮盒",
         name: "ELESQ 水衡保濕修護全套禮盒（爽膚水＋眼精華＋保濕面霜）", price: 2798, officialUsd: 403,
         desc: "韓國 ELESQ 皇牌水衡保濕全套 3 件：水衡爽膚水＋水感眼部精華＋深層保濕面霜，一站式鎖水亮澤。",
         highlights: ["全套 3 件專櫃禮遇價 MOP 2,798，親民易入手", "美容儀後黃金吸收期必備全套修護"],
-        slides: [{ type: "image", src: "./assets/clean/set-elesq-aqua.png", label: "01 純白專櫃全套禮盒" }]
+        slides: [{ type: "image", src: "./assets/clean/set-elesq-aqua.png", label: "純白專櫃全套禮盒" }]
       },
       {
         id: "set-elesq-lifting", brand: "精選套裝", tag: "緊緻全套禮盒",
         name: "ELESQ 緊緻提拉抗老全套禮盒（緊緻爽膚水＋眼霜＋緊緻面霜）", price: 2798, officialUsd: 403,
         desc: "韓國 ELESQ 黑金緊緻抗老全套 3 件：緊緻爽膚水＋抗皺眼霜＋緊緻拉提面霜，全面鞏固輪廓彈性。",
         highlights: ["全套 3 件黑金尊享價 MOP 2,798，熟齡緊緻首選", "日夜鎖緊膠原，延長超聲波拉提效果"],
-        slides: [{ type: "image", src: "./assets/clean/set-elesq-lifting.png", label: "01 純白專櫃全套禮盒" }]
+        slides: [{ type: "image", src: "./assets/clean/set-elesq-lifting.png", label: "純白專櫃全套禮盒" }]
       },
       {
         id: "set-avinichi-trio", brand: "精選套裝", tag: "限時禮遇套裝",
         name: "AVINICHI 煥采修護全效套裝（去角質＋日霜＋晚霜）", price: 4940, officialUsd: 660,
         desc: "全方位日夜修護三步曲：Noni Polishing Peel ＋ Morning Glow 日霜 ＋ Night Repair 晚霜。",
         highlights: ["三件純白專櫃皇牌一次齊備", "同日選購單品即可於禮遇袋直接抵扣升級"],
-        slides: [{ type: "image", src: "./assets/clean/set-avinichi.png", label: "01 純白專櫃套裝圖" }]
+        slides: [{ type: "image", src: "./assets/clean/set-avinichi.png", label: "純白專櫃套裝圖" }]
       },
       {
         id: "set-alto-doena", brand: "精選套裝", tag: "輕奢美容儀套裝",
         name: "DUALSONIC Alto ＋ DO-ENA 膠原全效套裝", price: 7973, officialUsd: 1120,
         desc: "Alto 7 頻射頻儀配搭 DO-ENA 膠原爽膚水、安瓶與面霜，輕鬆開啟居家拉提。",
         highlights: ["高性價比美容儀＋全套護膚組合，新手最易入手"],
-        slides: [{ type: "image", src: "./assets/clean/set-alto-doena.png", label: "01 純白專櫃套裝圖" }]
+        slides: [{ type: "image", src: "./assets/clean/set-alto-doena.png", label: "純白專櫃套裝圖" }]
       },
       {
         id: "macau-vip-set", brand: "精選套裝", tag: "VIP 皇牌組合",
         name: "DUALSONIC 旗艦拉提＋ELESQ 尊享套裝", price: 13388, officialUsd: 1980,
         desc: "DUALSONIC Maximum Alpha 配搭 ELESQ 爽膚水＋皇牌保濕面霜，買機送護膚一步到位。",
         highlights: ["一機配齊專屬修護保養，居家拉提鎖水一步到位", "聖誕專櫃尊享旗艦拉提與深層修護完整禮盒"],
-        slides: [{ type: "image", src: "./assets/clean/set-maxalpha-elesq.png", label: "01 純白專櫃套裝圖" }]
+        slides: [{ type: "image", src: "./assets/clean/set-maxalpha-elesq.png", label: "純白專櫃套裝圖" }]
       }
     ];
 
@@ -5660,9 +6087,15 @@
             </div>
           `;
         }
+        const isSplitBa = resolvedSrc.includes("/demo-ba/");
         return `
           <div class="carousel-slide" onclick="openZoomLightbox('${resolvedSrc}', ${idx})" style="cursor:zoom-in;">
             <button class="zoom-pill-btn" onclick="event.stopPropagation(); openZoomLightbox('${resolvedSrc}', ${idx})">🔍 ${tr("放大")}</button>
+            ${isSplitBa ? `
+              <div class="ba-split-divider"></div>
+              <div class="ba-split-badge before"><span class="ba-en">BEFORE</span><span class="ba-sep">·</span><span>${tr("使用前")}</span></div>
+              <div class="ba-split-badge after"><span class="ba-en">AFTER</span><span class="ba-sep">·</span><span>${tr("使用後")}</span></div>
+            ` : ""}
             <img loading="lazy" decoding="async" src="${resolvedSrc}" alt="${slideLabel}" />
             <div class="slide-caption-bar">
               <span class="slide-pill">${slideLabel}</span>
@@ -5676,6 +6109,10 @@
       strip.scrollLeft = 0;
       strip.innerHTML = currentProduct.slides.map((s, idx) => `
         <div class="thumb-item ${idx === 0 ? 'active' : ''}" data-slide-idx="${idx}" onclick="onThumbTap(event, ${idx})" id="thumb-${idx}">
+          <div class="thumb-sort-controls">
+            <button class="thumb-move-btn" title="左移" onclick="event.stopPropagation(); moveSlideItem(${idx}, -1)">◀</button>
+            <button class="thumb-move-btn" title="右移" onclick="event.stopPropagation(); moveSlideItem(${idx}, 1)">▶</button>
+          </div>
           <img loading="lazy" decoding="async" src="${resolveDemoSrc(s.type === 'ba' ? s.afterImg : s.src)}" alt="${tr(s.label)}" draggable="false" />
           <div class="thumb-label">${tr(s.label)}</div>
         </div>
@@ -6573,7 +7010,7 @@
         });
         slides.push({ type: "image", src: dataUrl, label: `0${i+1} 自訂圖片` });
       }
-      if (!slides.length) slides.push({ type: "image", src: "./assets/ds-maximum-alpha.webp", label: "01 產品主圖" });
+      if (!slides.length) slides.push({ type: "image", src: "./assets/ds-maximum-alpha.webp", label: "產品主圖" });
 
       products.unshift({
         id: "custom-" + Date.now(),
@@ -7523,6 +7960,105 @@
         autoTranslateSubtree(stage);
       }
     }
+
+  
+    // === Invisible Manager Slide Reorder Mode (店長隱形自由調位模式) ===
+    const SLIDE_ORDER_STORAGE_KEY = "shopper_slide_order_v1";
+    let _managerSortMode = false;
+    const _defaultSlidesBackup = {};
+
+    function _loadSavedSlideOrders() {
+      try {
+        return JSON.parse(localStorage.getItem(SLIDE_ORDER_STORAGE_KEY) || "{}") || {};
+      } catch (e) { return {}; }
+    }
+
+    function applySavedSlideOrders() {
+      const saved = _loadSavedSlideOrders();
+      if (!Array.isArray(PRODUCTS)) return;
+      PRODUCTS.forEach(p => {
+        if (!_defaultSlidesBackup[p.id]) {
+          _defaultSlidesBackup[p.id] = p.slides.slice();
+        }
+        const order = saved[p.id];
+        if (!Array.isArray(order) || !order.length) return;
+        const bySrc = new Map();
+        _defaultSlidesBackup[p.id].forEach(s => bySrc.set(s.src || s.afterImg || s.label, s));
+        const reordered = [];
+        order.forEach(key => {
+          if (bySrc.has(key)) {
+            reordered.push(bySrc.get(key));
+            bySrc.delete(key);
+          }
+        });
+        bySrc.forEach(s => reordered.push(s));
+        p.slides = reordered;
+      });
+    }
+
+    function toggleManagerSortMode(forceState) {
+      _managerSortMode = typeof forceState === "boolean" ? forceState : !_managerSortMode;
+      const bar = document.getElementById("managerSortBar");
+      const card = document.querySelector(".gallery-card");
+      if (bar) bar.classList.toggle("active", _managerSortMode);
+      if (card) card.classList.toggle("sort-mode", _managerSortMode);
+    }
+
+    function moveSlideItem(idx, delta) {
+      if (!currentProduct || !Array.isArray(currentProduct.slides)) return;
+      const nextIdx = idx + delta;
+      if (nextIdx < 0 || nextIdx >= currentProduct.slides.length) return;
+      const arr = currentProduct.slides;
+      const tmp = arr[idx];
+      arr[idx] = arr[nextIdx];
+      arr[nextIdx] = tmp;
+      const saved = _loadSavedSlideOrders();
+      saved[currentProduct.id] = arr.map(s => s.src || s.afterImg || s.label);
+      try { localStorage.setItem(SLIDE_ORDER_STORAGE_KEY, JSON.stringify(saved)); } catch (e) {}
+      const keepActive = currentSlideIdx === idx ? nextIdx : (currentSlideIdx === nextIdx ? idx : currentSlideIdx);
+      openProduct(currentProduct.id);
+      goToSlide(keepActive, true);
+    }
+
+    function resetManagerSlideOrder() {
+      if (!currentProduct || !_defaultSlidesBackup[currentProduct.id]) return;
+      currentProduct.slides = _defaultSlidesBackup[currentProduct.id].slice();
+      const saved = _loadSavedSlideOrders();
+      delete saved[currentProduct.id];
+      try { localStorage.setItem(SLIDE_ORDER_STORAGE_KEY, JSON.stringify(saved)); } catch (e) {}
+      openProduct(currentProduct.id);
+    }
+
+    function copyManagerSlideOrder() {
+      const saved = _loadSavedSlideOrders();
+      const payload = JSON.stringify(saved);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(payload).then(() => {
+          alert("已複製排序設定！貼返俾 KAZE 就可以同步落全舖平板。");
+        }).catch(() => {
+          prompt("複製以下排序設定貼俾 KAZE：", payload);
+        });
+      } else {
+        prompt("複製以下排序設定貼俾 KAZE：", payload);
+      }
+    }
+
+    (function initManagerSortTrigger() {
+      applySavedSlideOrders();
+      const titleEl = document.getElementById("dName");
+      if (!titleEl) return;
+      let taps = 0, lastTap = 0;
+      titleEl.addEventListener("click", () => {
+        const now = Date.now();
+        if (now - lastTap < 600) taps += 1;
+        else taps = 1;
+        lastTap = now;
+        if (taps >= 3) {
+          taps = 0;
+          toggleManagerSortMode();
+        }
+      });
+    })();
 
   </script>
 
