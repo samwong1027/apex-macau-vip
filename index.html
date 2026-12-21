@@ -3287,6 +3287,473 @@
     .arc-card img, .detail-hero-img {
       filter: none !important;
     }
+  
+    /* === 專屬膚況評估 (Sam Taste 玫瑰香檳 × 膠囊手感 × Higgsfield 運鏡) === */
+    .btn-consult {
+      background: linear-gradient(135deg, #F8EFEA 0%, #F1DFD6 100%) !important;
+      border: 1px solid rgba(196, 146, 126, 0.42) !important;
+      color: #6B3E2E !important;
+      font-weight: 700 !important;
+      box-shadow: 0 2px 10px rgba(186, 134, 114, 0.14);
+    }
+    .btn-consult:hover {
+      background: linear-gradient(135deg, #F3E4DC 0%, #EBD2C5 100%) !important;
+      transform: translateY(-1px);
+    }
+    .consult-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background: #FAF7F4;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      color: #2B2420;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+    .consult-overlay.open { display: flex; }
+    .consult-header {
+      height: 64px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFFFF;
+      border-bottom: 1px solid rgba(196, 146, 126, 0.16);
+      flex-shrink: 0;
+    }
+    .consult-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.06em;
+      color: #3A2C26;
+    }
+    .consult-brand-badge {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #F6EBE5;
+      color: #8C5A47;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+    .consult-steps-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .consult-step-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #9A8B82;
+      background: #F3EFEA;
+      transition: all 0.28s ease;
+      white-space: nowrap;
+    }
+    .consult-step-pill.active {
+      background: linear-gradient(135deg, #C7927E 0%, #A9725E 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(169, 114, 94, 0.28);
+    }
+    .consult-step-pill.done {
+      background: #EFE3DC;
+      color: #7A4D3B;
+    }
+    .consult-close-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(58, 44, 38, 0.14);
+      background: #FFFFFF;
+      color: #3A2C26;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .consult-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .consult-stage {
+      width: 100%;
+      max-width: 1160px;
+      height: 100%;
+      max-height: 680px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    /* Step 0: Gender Select */
+    .consult-intro-title {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .consult-intro-title h2 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #2B2420;
+      margin: 0 0 8px;
+      letter-spacing: 0.04em;
+    }
+    .consult-intro-title p {
+      font-size: 15px;
+      color: #7A6B63;
+      margin: 0;
+    }
+    .consult-gender-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      max-width: 820px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .consult-gender-card {
+      background: #FFFFFF;
+      border-radius: 28px;
+      padding: 16px 16px 20px;
+      border: 1.5px solid rgba(196, 146, 126, 0.18);
+      box-shadow: 0 12px 32px rgba(58, 44, 38, 0.06);
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      text-align: center;
+    }
+    .consult-gender-card:hover {
+      transform: translateY(-4px);
+      border-color: #C7927E;
+      box-shadow: 0 18px 40px rgba(169, 114, 94, 0.14);
+    }
+    .consult-gender-video-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 360px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #F4EFEA;
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .consult-gender-video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .consult-gender-label {
+      font-size: 20px;
+      font-weight: 700;
+      color: #2B2420;
+      margin-bottom: 4px;
+    }
+    .consult-gender-sub {
+      font-size: 13px;
+      color: #8C7B72;
+    }
+    /* Steps 1-3: Split Stage (Left Higgsfield Portrait + Zoom, Right Choices) */
+    .consult-split {
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 36px;
+      align-items: center;
+      height: 100%;
+    }
+    .consult-portrait-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 520px;
+      border-radius: 32px;
+      overflow: hidden;
+      position: relative;
+      background: #F2ECE6;
+      box-shadow: 0 20px 50px rgba(58, 44, 38, 0.1);
+      border: 2px solid #FFFFFF;
+    }
+    .consult-portrait-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center center;
+      will-change: transform;
+    }
+    .consult-portrait-video.zoom-eyes { transform: scale(1.38) translate(0%, 10%); }
+    .consult-portrait-video.zoom-contour { transform: scale(1.32) translate(0%, -12%); }
+    .consult-portrait-video.zoom-pores { transform: scale(1.42) translate(0%, 2%); }
+    .consult-portrait-video.zoom-dry { transform: scale(1.26) translate(-6%, -2%); }
+    .consult-portrait-video.zoom-step2 { transform: scale(1.14) translate(2%, -3%); }
+    .consult-portrait-video.zoom-step3 { transform: scale(1.06) translate(0%, 0%); }
+    .consult-focus-ring {
+      position: absolute;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 0 8px rgba(199, 146, 126, 0.22), inset 0 0 18px rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.8);
+      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      top: 48%;
+      left: 50%;
+    }
+    .consult-focus-ring.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .consult-portrait-tag {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #5C4338;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+    .consult-q-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .consult-q-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #B07B67;
+      text-transform: uppercase;
+    }
+    .consult-q-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: #2B2420;
+      margin: 0 0 6px;
+      line-height: 1.3;
+    }
+    .consult-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .consult-opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 18px 22px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(196, 146, 126, 0.2);
+      box-shadow: 0 6px 18px rgba(58, 44, 38, 0.04);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: all 0.22s ease;
+    }
+    .consult-opt-btn:hover, .consult-opt-btn.selected {
+      border-color: #C7927E;
+      background: #FDF8F5;
+      transform: translateX(4px);
+      box-shadow: 0 10px 24px rgba(169, 114, 94, 0.12);
+    }
+    .consult-opt-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: #F6ECE6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .consult-opt-text strong {
+      display: block;
+      font-size: 16px;
+      color: #2B2420;
+      margin-bottom: 3px;
+    }
+    .consult-opt-text span {
+      display: block;
+      font-size: 13px;
+      color: #7E6F67;
+    }
+    /* Step 4: Higgsfield Circular Scan */
+    .consult-scan-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 20px;
+    }
+    .consult-scan-ring-box {
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(199, 146, 126, 0.24);
+      border: 3px solid #FFFFFF;
+      background: #FAF7F4;
+    }
+    .consult-scan-ring-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .consult-scan-status {
+      font-size: 20px;
+      font-weight: 700;
+      color: #3A2C26;
+      letter-spacing: 0.04em;
+    }
+    .consult-scan-sub {
+      font-size: 14px;
+      color: #8C7B72;
+    }
+    /* Step 5: Report */
+    .consult-report-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .consult-report-left, .consult-report-right {
+      background: #FFFFFF;
+      border-radius: 28px;
+      padding: 24px;
+      border: 1px solid rgba(196, 146, 126, 0.18);
+      box-shadow: 0 12px 32px rgba(58, 44, 38, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .consult-report-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #F6EBE5;
+      color: #8C5A47;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .consult-report-h3 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #2B2420;
+      margin: 0 0 8px;
+    }
+    .consult-report-desc {
+      font-size: 14px;
+      color: #6B5C54;
+      line-height: 1.6;
+      margin: 0 0 16px;
+    }
+    .consult-diagram-wrap {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #FAF7F4;
+      border: 1px solid rgba(196, 146, 126, 0.16);
+    }
+    .consult-diagram-wrap img {
+      width: 100%;
+      height: auto;
+      max-height: 290px;
+      object-fit: contain;
+      display: block;
+    }
+    .consult-rec-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 12px 0 18px;
+    }
+    .consult-rec-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px;
+      border-radius: 20px;
+      background: #FAF7F4;
+      border: 1px solid rgba(196, 146, 126, 0.16);
+    }
+    .consult-rec-card img {
+      width: 78px;
+      height: 78px;
+      object-fit: contain;
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 6px;
+      flex-shrink: 0;
+    }
+    .consult-rec-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .consult-rec-info h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #2B2420;
+      margin: 0 0 4px;
+    }
+    .consult-rec-info p {
+      font-size: 12px;
+      color: #7A6B63;
+      margin: 0 0 6px;
+    }
+    .consult-rec-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: #9C624D;
+    }
+    .consult-rec-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .consult-rec-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      white-space: nowrap;
+    }
+    .consult-rec-btn.primary {
+      background: #2B2420;
+      color: #FFFFFF;
+    }
+    .consult-rec-btn.secondary {
+      background: #EFE4DD;
+      color: #6B3E2E;
+    }
+    .consult-report-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(196, 146, 126, 0.14);
+    }
+    @media (max-width: 1120px) {
+      .consult-split { grid-template-columns: 340px 1fr; gap: 24px; }
+      .consult-body { padding: 18px 24px; }
+    }
+
   </style>
 </head>
 <body>
@@ -3313,6 +3780,7 @@
         <button class="btn btn-util" id="topFsBtn" onclick="toggleFullscreenKiosk()" title="全屏專櫃模式（隱藏瀏覽器網址列）"><span>⛶</span><span class="util-label" id="topFsLabel">全屏</span></button>
         <button class="btn btn-util" id="topStandbyBtn" onclick="enterStandbyShowcase(true)" title="即時進入專櫃廣告待機櫥窗"><span>📺</span><span class="util-label" id="topStandbyLabel">待機</span></button>
       </div>
+      <button class="btn btn-consult" id="topConsultBtn" onclick="openConsultApp()">✨ 膚況評估</button>
       <button class="btn" id="topBrandBtn" onclick="openBrandScale()">🏛️ 品牌實力</button>
       <button class="btn" id="topResetBtn" onclick="resetForNextClient()" title="清空上一位客人紀錄">✨ 新客重置</button>
       <button class="btn btn-dark btn-bag-main" onclick="openBag()">
@@ -3625,15 +4093,15 @@
   </div>
 
   <!-- Stealth Boutique Privilege Adjustment Modal (Replaces Browser prompt()) -->
-  <div class="modal-backdrop" id="adjustModal" onclick="if(event.target===this) closeModal('adjustModal')">
-    <div class="modal-box" style="width:min(480px,94vw);padding:26px 28px;">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+  <div class="modal-backdrop" id="adjustModal" style="z-index:240;" onclick="if(event.target===this) closeModal('adjustModal')">
+    <div class="modal-box" style="width:min(480px,94vw);max-height:84vh;overflow-y:auto;padding:22px 24px;" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;background:var(--surface);padding-bottom:10px;z-index:2;">
         <div>
           <div class="detail-brand" id="adjKicker">SHOPPER · VIP PRIVILEGE</div>
           <h3 id="adjTitle" style="margin:4px 0 0;font-size:20px;font-weight:800;">專屬禮遇調整</h3>
           <div id="adjSub" style="font-size:13px;color:var(--text-2);margin-top:4px;"></div>
         </div>
-        <button class="btn" style="padding:7px 14px;font-size:13px;" onclick="closeModal('adjustModal')" id="adjCloseBtn">關閉</button>
+        <button class="btn" style="padding:10px 18px;font-size:14px;font-weight:700;min-height:42px;flex-shrink:0;" onclick="event.stopPropagation(); closeModal('adjustModal')" id="adjCloseBtn">✕ 返回購物車</button>
       </div>
 
       <div class="priv-chip-grid" id="adjPctChips"></div>
@@ -3741,6 +4209,7 @@
         highlights: ["雙層 HIFU 專利技術：同時照顧真皮層與 SMAS 筋膜層", "7 合 1 全能模式：提拉、收毛孔、淡紋、導入精華", "免換機頭設計：屋企 10 分鐘做到美容院級療程"],
         slides: [
           { type: "image", src: "./assets/clean/ds-maximum-alpha.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/consult/tc/consult-hifu-rf-depth.png", label: "3D 解構 · 雙層 HIFU 分層深度" },
           { type: "image", src: "./assets/ipad-demo/devices/max-alpha/01.jpg", label: "02 韓國雙星代言" },
           { type: "image", src: "./assets/ipad-demo/devices/max-alpha/02.jpg", label: "03 7 合 1 全能科技" },
           { type: "image", src: "./assets/ipad-demo/devices/max-alpha/03.jpg", label: "04 6 大智能模式" },
@@ -3759,6 +4228,7 @@
         highlights: ["雙重深度精準聚焦：3.0mm＋4.5mm 同步輸出", "專屬眼周機頭：針對眼袋、眼尾下垂與魚尾紋", "每兩星期做一次，高效抗老神器"],
         slides: [
           { type: "image", src: "./assets/clean/ds-professional-alpha.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/consult/tc/consult-hifu-rf-depth.png", label: "3D 解構 · 雙層 HIFU 分層深度" },
           { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/01.jpg", label: "02 專櫃圖解 · 01" },
           { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/02.jpg", label: "03 專櫃圖解 · 02" },
           { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/03.jpg", label: "04 專櫃圖解 · 03" },
@@ -3776,6 +4246,7 @@
         highlights: ["雙層超聲波直達 3.0mm 與 4.5mm 筋膜層", "配備面部與眼部專屬探頭", "高性價比專業 HIFU 之選"],
         slides: [
           { type: "image", src: "./assets/clean/ds-professional.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/consult/tc/consult-hifu-rf-depth.png", label: "3D 解構 · 雙層 HIFU 分層深度" },
           { type: "image", src: "./assets/ipad-demo/devices/pro/01.jpg", label: "02 專櫃圖解 · 01" },
           { type: "image", src: "./assets/ipad-demo/devices/pro/02.jpg", label: "03 專櫃圖解 · 02" },
           { type: "image", src: "./assets/ipad-demo/devices/pro/03.jpg", label: "04 專櫃圖解 · 03" },
@@ -3791,7 +4262,8 @@
         name: "DUALSONIC Maximum (White)", price: 10500, officialUsd: 1450,
         desc: "經典白色 Maximum 多功能拉提儀，日常提拉緊緻與精華導入一部搞掂。",
         highlights: ["集 HIFU、射頻與微電流於一身", "機身輕巧易上手，適合日常居家護理"],
-        slides: [{ type: "image", src: "./assets/clean/ds-maximum-white.png", label: "01 產品主圖" }]
+        slides: [{ type: "image", src: "./assets/clean/ds-maximum-white.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/consult/tc/consult-hifu-rf-depth.png", label: "3D 解構 · 雙層 HIFU 分層深度" }]
       },
       {
         id: "ds-alto", brand: "DUALSONIC", tag: "輕奢入門機",
@@ -3800,6 +4272,7 @@
         highlights: ["溫熱舒適零痛感，初次接觸美容儀最易接受", "配搭 DO-ENA 或專用凝膠，5 分鐘即見水光飽滿"],
         slides: [
           { type: "image", src: "./assets/clean/ds-alto.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/consult/tc/consult-hifu-rf-depth.png", label: "3D 解構 · 雙層 HIFU 分層深度" },
           { type: "image", src: "./assets/ipad-demo/devices/alto/01.jpg", label: "02 專櫃圖解 · 01" },
           { type: "image", src: "./assets/ipad-demo/devices/alto/02.jpg", label: "03 專櫃圖解 · 02" },
           { type: "image", src: "./assets/ipad-demo/devices/alto/03.jpg", label: "04 專櫃圖解 · 03" },
@@ -3832,6 +4305,7 @@
         highlights: ["一星期一次，溫和帶走老廢角質與多餘油脂", "溫和煥膚即見細滑透亮，打開後續精華吸收通道"],
         slides: [
           { type: "image", src: "./assets/clean/avinichi-noni-peel.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/consult/tc/consult-peeling-pore.png", label: "3D 解構 · 毛孔淨化微縮" },
           { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/01.jpg", label: "02 專櫃圖解 · 01" },
           { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/02.jpg", label: "03 專櫃圖解 · 02" },
           { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/03.jpg", label: "04 專櫃圖解 · 03" },
@@ -3854,6 +4328,7 @@
         highlights: ["日間長效鎖水防暗沉", "質地絲滑唔笠，配搭晚霜效果倍增"],
         slides: [
           { type: "image", src: "./assets/clean/avinichi-morning.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" },
           { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/01.jpg", label: "02 專櫃圖解 · 01" },
           { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/02.jpg", label: "03 專櫃圖解 · 02" },
           { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/03.jpg", label: "04 專櫃圖解 · 03" },
@@ -3869,6 +4344,7 @@
         highlights: ["深層修護乾燥細紋，強化肌膚屏障", "配搭日霜＋去角質組成皇牌三步曲"],
         slides: [
           { type: "image", src: "./assets/clean/avinichi-night.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" },
           { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/01.jpg", label: "02 專櫃圖解 · 01" },
           { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/02.jpg", label: "03 專櫃圖解 · 02" },
           { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/03.jpg", label: "04 專櫃圖解 · 03" },
@@ -3884,6 +4360,7 @@
         highlights: ["60 秒即時視覺緊緻效果，專櫃現場親眼見證前後對比", "無須注射：重要場合前居家安全撫紋"],
         slides: [
           { type: "image", src: "./assets/clean/avinichi-filler.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/consult/tc/consult-filler-instant-lift.png", label: "3D 解構 · 微網撫紋支撐" },
           { type: "image", src: "./assets/ipad-demo/filler/简体/01_avinichi.jpg", label: "02 眼部輕盈撫紋" },
           { type: "image", src: "./assets/ipad-demo/filler/简体/02_avinichi.jpg", label: "03 核心抗皺成分" },
           { type: "image", src: "./assets/ipad-demo/filler/简体/03_avinichi.jpg", label: "04 三重撫紋作用" },
@@ -3903,6 +4380,7 @@
         highlights: ["潔淨乾爽皮膚打圈按摩，即刻呈現細緻透亮感", "高回購護膚入門單品"],
         slides: [
           { type: "image", src: "./assets/clean/napara-peel.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/consult/tc/consult-peeling-pore.png", label: "3D 解構 · 毛孔淨化微縮" },
           { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/01.jpg", label: "02 專櫃圖解 · 01" },
           { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/02.jpg", label: "03 專櫃圖解 · 02" },
           { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/03.jpg", label: "04 專櫃圖解 · 03" },
@@ -3918,6 +4396,7 @@
         highlights: ["輕盈易吸收，日間長效抗氧", "配搭 Napara 去角質與晚霜效果更完整"],
         slides: [
           { type: "image", src: "./assets/clean/napara-am.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" },
           { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/01.jpg", label: "02 專櫃圖解 · 01" },
           { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/02.jpg", label: "03 專櫃圖解 · 02" },
           { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/03.jpg", label: "04 專櫃圖解 · 03" },
@@ -3933,6 +4412,7 @@
         highlights: ["夜間均勻膚色、淡化疲態", "滋潤不厚重，一覺醒來透亮有神"],
         slides: [
           { type: "image", src: "./assets/clean/napara-night.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" },
           { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/01.jpg", label: "02 專櫃圖解 · 01" },
           { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/02.jpg", label: "03 專櫃圖解 · 02" },
           { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/03.jpg", label: "04 專櫃圖解 · 03" },
@@ -3948,6 +4428,7 @@
         highlights: ["快速滲透肌底，提亮均勻膚色", "配搭日夜霜使用效果更顯著"],
         slides: [
           { type: "image", src: "./assets/clean/napara-vc.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" },
           { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/01.jpg", label: "02 專櫃圖解 · 01" },
           { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/02.jpg", label: "03 專櫃圖解 · 02" },
           { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/03.jpg", label: "04 專櫃圖解 · 03" },
@@ -3965,6 +4446,7 @@
         highlights: ["儀器後黃金吸收期必配：即時舒緩兼倍大光澤感", "質地輕盈絲滑，清爽唔笠"],
         slides: [
           { type: "image", src: "./assets/clean/elesq-ab-cream.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" },
           { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/01.jpg", label: "02 專櫃圖解 · 01" },
           { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/02.jpg", label: "03 專櫃圖解 · 02" },
           { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/03.jpg", label: "04 專櫃圖解 · 03" },
@@ -4010,6 +4492,7 @@
         highlights: ["專攻緊緻彈性，延長儀器拉提效果", "豐潤細滑，熟齡肌最愛"],
         slides: [
           { type: "image", src: "./assets/clean/elesq-lc-cream.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" },
           { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/01.jpg", label: "02 專櫃圖解 · 01" },
           { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/02.jpg", label: "03 專櫃圖解 · 02" },
           { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/03.jpg", label: "04 專櫃圖解 · 03" },
@@ -4055,7 +4538,8 @@
         name: "DO-ENA Lifting Collagen Ampoule 膠原安瓶", price: 550, officialUsd: 80,
         desc: "高濃度活性膠原安瓶直達肌底，為乾燥缺水肌迅速注入光澤彈性。",
         highlights: ["高濃膠原迅速滲透，一抹即見水潤透亮光澤", "配搭 Alto 美容儀導入吸收加倍"],
-        slides: [{ type: "image", src: "./assets/clean/doena-ampoule.png", label: "01 產品主圖" }]
+        slides: [{ type: "image", src: "./assets/clean/doena-ampoule.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" }]
       },
       {
         id: "doena-toner", brand: "DO-ENA", tag: "膠原爽膚水",
@@ -4069,7 +4553,8 @@
         name: "DO-ENA Lifting Collagen Cream 膠原面霜", price: 630, officialUsd: 90,
         desc: "膠原緊緻修護面霜，長效鎖水彈潤，完成日常抗初老最後一步。",
         highlights: ["鎖住安瓶養分，令肌膚持久飽滿", "深層鎖水修護，令肌膚持久飽滿彈潤"],
-        slides: [{ type: "image", src: "./assets/clean/doena-cream.png", label: "01 產品主圖" }]
+        slides: [{ type: "image", src: "./assets/clean/doena-cream.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" }]
       },
 
       // === LIONESSE 全線 ===
@@ -4078,14 +4563,16 @@
         name: "LIONESSE White Pearl Day Moisturizer 白珍珠日霜", price: 2350, officialUsd: 320,
         desc: "奢華白珍珠亮白保濕日霜，日間提亮防暗沉，重現通透陶瓷肌。",
         highlights: ["專櫃人氣白珍珠亮白系列，送禮自用極具高級感", "絲滑易推，全日水潤透亮"],
-        slides: [{ type: "image", src: "./assets/clean/lio-wp-day.png", label: "01 產品主圖" }]
+        slides: [{ type: "image", src: "./assets/clean/lio-wp-day.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" }]
       },
       {
         id: "lio-wp-night", brand: "LIONESSE", tag: "白珍珠晚霜",
         name: "LIONESSE White Pearl Night Cream 白珍珠晚霜", price: 2350, officialUsd: 320,
         desc: "白珍珠夜間密集修護晚霜，睡眠中深層滋養亮白，改善疲態。",
         highlights: ["與白珍珠日霜日夜接力，均勻提亮膚色", "豐潤不油膩"],
-        slides: [{ type: "image", src: "./assets/clean/lio-wp-night.png", label: "01 產品主圖" }]
+        slides: [{ type: "image", src: "./assets/clean/lio-wp-night.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" }]
       },
       {
         id: "lio-wp-vc", brand: "LIONESSE", tag: "白珍珠維C精華",
@@ -4099,7 +4586,8 @@
         name: "LIONESSE White Pearl Facial Cleanser 潔面乳", price: 2350, officialUsd: 315,
         desc: "溫和潔淨同時保濕亮膚，洗完面清爽不緊繃。",
         highlights: ["溫和帶走污垢油脂，保留天然水潤屏障"],
-        slides: [{ type: "image", src: "./assets/clean/lio-wp-cleanser.png", label: "01 產品主圖" }]
+        slides: [{ type: "image", src: "./assets/clean/lio-wp-cleanser.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" }]
       },
       {
         id: "lio-amber-serum", brand: "LIONESSE", tag: "琥珀眼精華",
@@ -4138,6 +4626,7 @@
         highlights: ["大支裝全臉＋眼袋通用：法令紋即時視覺撫平首選", "專櫃現場 60 秒半臉實測對比，重要場合急救神器"],
         slides: [
           { type: "image", src: "./assets/clean/cel-age-revive.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/consult/tc/consult-filler-instant-lift.png", label: "3D 解構 · 微網撫紋支撐" },
           { type: "image", src: "./assets/ipad-demo/filler/简体/07_celestolite.jpg", label: "02 全臉加強撫紋" },
           { type: "image", src: "./assets/ipad-demo/filler/简体/08_celestolite.jpg", label: "03 核心抗皺成分" },
           { type: "image", src: "./assets/ipad-demo/filler/简体/09_celestolite.jpg", label: "04 三重緊緻作用" },
@@ -4154,7 +4643,8 @@
         name: "CELESTOLITE Estrella Night Cream 晚霜", price: 2405, officialUsd: 325,
         desc: "隕石星曜修護晚霜，夜間密集修護緊緻，重塑細緻嫩滑膚質。",
         highlights: ["溫和滋養，改善乾燥粗糙", "高回購奢華晚霜"],
-        slides: [{ type: "image", src: "./assets/clean/cel-night.png", label: "01 產品主圖" }]
+        slides: [{ type: "image", src: "./assets/clean/cel-night.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" }]
       },
       {
         id: "cel-vc", brand: "CELESTOLITE", tag: "煥采維C精華",
@@ -4182,7 +4672,8 @@
         name: "CELESTOLITE Luna Lava Mask 火山溫熱面膜", price: 6560, officialUsd: 880,
         desc: "獨特溫熱發熱面膜，深層淨化毛孔同時促進微循環，敷完即見紅潤透亮。",
         highlights: ["現場手背溫熱體驗極具記憶點"],
-        slides: [{ type: "image", src: "./assets/clean/cel-luna-lava.png", label: "01 產品主圖" }]
+        slides: [{ type: "image", src: "./assets/clean/cel-luna-lava.png", label: "01 產品主圖" },
+          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" }]
       },
       {
         id: "cel-jade", brand: "CELESTOLITE", tag: "翡翠微珠霜",
@@ -4358,7 +4849,8 @@
       ["/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/", "/简体/03 Dualsonic/简 Dualsonic 03 Aqua 面霜/"],
       ["/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/", "/简体/03 Dualsonic/简 Dualsonic 04 Lifting 爽肤水/"],
       ["/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/", "/简体/03 Dualsonic/简 Dualsonic 05 Lifting 眼霜/"],
-      ["/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/", "/简体/03 Dualsonic/简 Dualsonic 06 Lifting 面霜/"]
+      ["/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/", "/简体/03 Dualsonic/简 Dualsonic 06 Lifting 面霜/"],
+      ["/assets/consult/tc/", "/assets/consult/sc/"]
     ];
     function resolveDemoSrc(src) {
       if (!src || typeof src !== "string") return src;
@@ -4585,7 +5077,7 @@
       }, 500);
     })();
 
-    let products = JSON.parse(localStorage.getItem("shopper_v13_products") || "null") || DEFAULT_PRODUCTS;
+    let products = JSON.parse(localStorage.getItem("shopper_v20_products") || "null") || DEFAULT_PRODUCTS;
     let activeBrand = "全部澳門精選";
     let currentProduct = null;
     let currentSlideIdx = 0;
@@ -4905,7 +5397,13 @@
       const p = arcFilteredList[idx];
       if (!p) return;
       pauseAllArcVideos();
-      arcIndex = idx;
+      // If tapping a side product, smoothly glide it to center first instead of immediately popping detail!
+      if (idx !== arcIndex) {
+        arcIndex = idx;
+        updateArcDock();
+        animateArcSpring();
+        return;
+      }
       arcVisualPos = idx;
       updateArcDock();
       renderArcAtPosition(arcIndex);
@@ -6083,13 +6581,13 @@
         officialUsd: Math.round(price / 7.5),
         desc, highlights: [desc], slides
       });
-      localStorage.setItem("shopper_v13_products", JSON.stringify(products));
+      localStorage.setItem("shopper_v20_products", JSON.stringify(products));
       closeModal("adminModal");
       renderCatalog();
     }
 
     function resetDemoData() {
-      localStorage.removeItem("shopper_v13_products");
+      localStorage.removeItem("shopper_v20_products");
       products = DEFAULT_PRODUCTS;
       closeModal("adminModal");
       renderCatalog();
@@ -6270,53 +6768,101 @@
       let lastX = 0;
       let startT = 0;
       let moved = false;
+      let activeSource = null; // 'touch' | 'pointer'
 
-      lb.addEventListener("pointerdown", (e) => {
-        if (!lb.classList.contains("open")) return;
-        if (e.target.closest("button")) return;
-        if (e.pointerType === "mouse" && e.button !== 0) return;
+      const beginSwipe = (x, y, source) => {
         dragging = true;
+        activeSource = source;
         moved = false;
-        startX = e.clientX;
-        startY = e.clientY;
-        lastX = e.clientX;
+        startX = x;
+        startY = y;
+        lastX = x;
         startT = performance.now();
         img.classList.add("is-swiping");
-      });
+      };
 
-      lb.addEventListener("pointermove", (e) => {
+      const moveSwipe = (x, y, e) => {
         if (!dragging) return;
-        const dx = e.clientX - startX;
-        const dy = e.clientY - startY;
-        lastX = e.clientX;
-        if (Math.abs(dx) > 10 && Math.abs(dx) >= Math.abs(dy) * 0.7) {
+        const dx = x - startX;
+        const dy = y - startY;
+        lastX = x;
+        if (Math.abs(dx) > 8 && Math.abs(dx) >= Math.abs(dy) * 0.65) {
           moved = true;
+          if (e && e.cancelable) e.preventDefault();
           if (_zoomSlides.length > 1) {
-            img.style.transform = `translate3d(${dx * 0.65}px, 0, 0)`;
+            img.style.transform = `translate3d(${dx * 0.68}px, 0, 0)`;
           }
         }
-      });
+      };
 
-      const endSwipe = (e) => {
+      const endSwipe = (endX) => {
         if (!dragging) return;
         dragging = false;
+        activeSource = null;
         img.classList.remove("is-swiping");
-        const endX = e ? e.clientX : lastX;
-        const dx = endX - startX;
+        const finalX = typeof endX === "number" ? endX : lastX;
+        const dx = finalX - startX;
         const dt = Math.max(16, performance.now() - startT);
-        const vel = dx / dt; // px/ms
-        if (moved || Math.abs(dx) > 12) {
-          _zoomSuppressCloseUntil = Date.now() + 260;
+        const vel = dx / dt;
+        if (moved || Math.abs(dx) > 10) {
+          _zoomSuppressCloseUntil = Date.now() + 280;
         }
-        if (_zoomSlides.length > 1 && (Math.abs(dx) > 48 || (Math.abs(vel) > 0.35 && Math.abs(dx) > 20))) {
+        if (_zoomSlides.length > 1 && (Math.abs(dx) > 42 || (Math.abs(vel) > 0.3 && Math.abs(dx) > 18))) {
           stepZoomLightbox(dx < 0 ? 1 : -1);
         } else {
           img.style.transform = "translate3d(0, 0, 0)";
         }
       };
 
-      lb.addEventListener("pointerup", endSwipe);
-      lb.addEventListener("pointercancel", endSwipe);
+      // Native Touch Events (100% reliable on Android / Redmi Pad Chrome & WebView)
+      lb.addEventListener("touchstart", (e) => {
+        if (!lb.classList.contains("open")) return;
+        if (e.target.closest("button")) return;
+        if (e.touches.length !== 1) return;
+        const t = e.touches[0];
+        beginSwipe(t.clientX, t.clientY, "touch");
+      }, { passive: true });
+
+      lb.addEventListener("touchmove", (e) => {
+        if (!dragging || activeSource !== "touch" || !e.touches.length) return;
+        const t = e.touches[0];
+        moveSwipe(t.clientX, t.clientY, e);
+      }, { passive: false });
+
+      lb.addEventListener("touchend", (e) => {
+        if (!dragging || activeSource !== "touch") return;
+        const t = e.changedTouches && e.changedTouches[0];
+        endSwipe(t ? t.clientX : lastX);
+      }, { passive: true });
+
+      lb.addEventListener("touchcancel", () => {
+        if (!dragging || activeSource !== "touch") return;
+        endSwipe(lastX);
+      }, { passive: true });
+
+      // Pointer Events for Mouse / Stylus (ignore touch to avoid double-firing)
+      lb.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "touch") return;
+        if (!lb.classList.contains("open")) return;
+        if (e.target.closest("button")) return;
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        beginSwipe(e.clientX, e.clientY, "pointer");
+      });
+
+      lb.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "touch" || !dragging || activeSource !== "pointer") return;
+        moveSwipe(e.clientX, e.clientY, e);
+      });
+
+      lb.addEventListener("pointerup", (e) => {
+        if (e.pointerType === "touch" || !dragging || activeSource !== "pointer") return;
+        endSwipe(e.clientX);
+      });
+
+      lb.addEventListener("pointercancel", (e) => {
+        if (e.pointerType === "touch" || !dragging || activeSource !== "pointer") return;
+        endSwipe(lastX);
+      });
 
       window.addEventListener("keydown", (e) => {
         if (!lb.classList.contains("open")) return;
@@ -6664,6 +7210,342 @@
       syncCommercialChapter(0, true);
       renderStoryCats();
       renderCatalog();
+  
+    // === 專屬膚況評估 App（Higgsfield 真人運鏡＋圓環過場＋3D 解構報告） ===
+    const consultState = {
+      step: 0,
+      gender: 'female',
+      concern: null,
+      feel: null,
+      pace: null,
+      scanTimer: null
+    };
+
+    const CONSULT_PROFILES = {
+      eyes: {
+        badge: '眼周與紋路重點修護',
+        title: '精準撫平眼周細紋與法令紋',
+        desc: '評估顯示您目前最在意表情紋、眼周凹陷或法令紋鬆弛。建議先以微網支撐技術即時視覺撫平，再配搭日常緊緻修護維持彈潤狀態。',
+        diagram: './assets/consult/tc/consult-filler-instant-lift.png',
+        products: ['avinichi-filler', 'cel-beta-filler']
+      },
+      contour: {
+        badge: '立體輪廓深層提拉',
+        title: '分層聚焦激活膠原與筋膜提拉',
+        desc: '評估顯示輪廓線條與肌膚承托力是首要關鍵。建議透過 1.5 / 3.0 / 4.5mm 分層超聲波及射頻居家護理，配搭緊緻面霜鎖住彈力。',
+        diagram: './assets/consult/tc/consult-hifu-rf-depth.png',
+        products: ['ds-max-alpha', 'elesq-lc-cream']
+      },
+      pores: {
+        badge: '毛孔淨化與煥亮更新',
+        title: '溫和抽走老廢角質・重現細緻透亮',
+        desc: '評估顯示表層角質與多餘油脂容易阻塞毛孔並令膚色暗沉。建議先每週一次溫和去角質打開吸收通道，再配合日夜抗氧修護。',
+        diagram: './assets/consult/tc/consult-peeling-pore.png',
+        products: ['avinichi-peel', 'napara-peel']
+      },
+      dry: {
+        badge: '肌底補水與屏障修護',
+        title: '深層補水撫平乾紋・回復水光彈潤',
+        desc: '評估顯示表皮缺水容易引發細小乾紋與暗啞感。建議以高濃膠原安瓶及保濕面霜重建鎖水屏障，令肌膚全日維持柔嫩光澤。',
+        diagram: './assets/consult/tc/consult-skin-layers-aging.png',
+        products: ['doena-ampoule', 'elesq-ab-cream']
+      }
+    };
+
+    function openConsultApp() {
+      const ov = document.getElementById('consultOverlay');
+      if (!ov) return;
+      consultState.step = 0;
+      consultState.concern = null;
+      consultState.feel = null;
+      consultState.pace = null;
+      if (consultState.scanTimer) { clearTimeout(consultState.scanTimer); consultState.scanTimer = null; }
+      ov.classList.add('open');
+      renderConsultStage();
+    }
+
+    function closeConsultApp() {
+      const ov = document.getElementById('consultOverlay');
+      if (ov) ov.classList.remove('open');
+      if (consultState.scanTimer) { clearTimeout(consultState.scanTimer); consultState.scanTimer = null; }
+      // Pause any playing consultation videos to save tablet GPU
+      document.querySelectorAll('#consultOverlay video').forEach(v => { try { v.pause(); } catch(e) {} });
+    }
+
+    function updateConsultPills() {
+      const pills = document.querySelectorAll('#consultStepsBar .consult-step-pill');
+      pills.forEach(p => {
+        const s = Number(p.dataset.cstep);
+        p.classList.remove('active', 'done');
+        if (consultState.step === s || (consultState.step === 4 && s === 5)) {
+          p.classList.add('active');
+        } else if (consultState.step > s) {
+          p.classList.add('done');
+        }
+      });
+    }
+
+    function selectConsultGender(g) {
+      consultState.gender = g;
+      consultState.step = 1;
+      renderConsultStage();
+    }
+
+    function selectConsultConcern(key, zoomClass, ringTop, ringLeft) {
+      consultState.concern = key;
+      const vid = document.getElementById('consultPortraitVid');
+      const ring = document.getElementById('consultFocusRing');
+      if (vid) {
+        vid.className = 'consult-portrait-video ' + zoomClass;
+      }
+      if (ring) {
+        ring.style.top = ringTop;
+        ring.style.left = ringLeft;
+        ring.classList.add('show');
+      }
+      setTimeout(() => {
+        consultState.step = 2;
+        renderConsultStage();
+      }, 520);
+    }
+
+    function selectConsultFeel(val) {
+      consultState.feel = val;
+      consultState.step = 3;
+      renderConsultStage();
+    }
+
+    function selectConsultPace(val) {
+      consultState.pace = val;
+      consultState.step = 4;
+      renderConsultStage();
+    }
+
+    function openConsultProductDetail(pid) {
+      closeConsultApp();
+      if (typeof openDetail === 'function') openDetail(pid);
+    }
+
+    function addConsultProductToBag(pid) {
+      if (typeof addToBag === 'function') addToBag(pid);
+      closeConsultApp();
+      if (typeof openBag === 'function') openBag();
+    }
+
+    function renderConsultStage() {
+      updateConsultPills();
+      const stage = document.getElementById('consultStage');
+      if (!stage) return;
+      const vidSrc = consultState.gender === 'male'
+        ? './assets/consult/video/consult-male.mp4'
+        : './assets/consult/video/consult-female.mp4';
+
+      if (consultState.step === 0) {
+        stage.innerHTML = `
+          <div class="consult-intro-title">
+            <h2>30 秒・探索您的專屬肌膚方案</h2>
+            <p>無須拍照、零私隱顧慮｜選擇身份後，點選 3 個簡單問題即刻生成巴黎專櫃膚況報告</p>
+          </div>
+          <div class="consult-gender-grid">
+            <div class="consult-gender-card" onclick="selectConsultGender('female')">
+              <div class="consult-gender-video-wrap">
+                <video src="./assets/consult/video/consult-female.mp4" autoplay muted loop playsinline></video>
+              </div>
+              <div class="consult-gender-label">女士專屬評估</div>
+              <div class="consult-gender-sub">For Her · 細紋 / 輪廓 / 毛孔 / 水光修護</div>
+            </div>
+            <div class="consult-gender-card" onclick="selectConsultGender('male')">
+              <div class="consult-gender-video-wrap">
+                <video src="./assets/consult/video/consult-male.mp4" autoplay muted loop playsinline></video>
+              </div>
+              <div class="consult-gender-label">男士專屬評估</div>
+              <div class="consult-gender-sub">For Him · 淨化毛孔 / 緊緻下顎線 / 清爽保濕</div>
+            </div>
+          </div>
+        `;
+      } else if (consultState.step === 1) {
+        stage.innerHTML = `
+          <div class="consult-split">
+            <div class="consult-portrait-box">
+              <video id="consultPortraitVid" class="consult-portrait-video" src="${vidSrc}" autoplay muted loop playsinline></video>
+              <div id="consultFocusRing" class="consult-focus-ring"></div>
+              <div class="consult-portrait-tag">STEP 1 / 3 · 點選部位即刻聚焦</div>
+            </div>
+            <div class="consult-q-panel">
+              <div class="consult-q-kicker">QUESTION 01</div>
+              <h3 class="consult-q-title">您最想優先改善哪一個部位？</h3>
+              <div class="consult-options">
+                <button class="consult-opt-btn" onclick="selectConsultConcern('eyes','zoom-eyes','41%','50%')">
+                  <div class="consult-opt-icon">👁️</div>
+                  <div class="consult-opt-text"><strong>眼周細紋・眼袋・法令紋</strong><span>希望即時視覺撫平紋路、重現年輕神采</span></div>
+                </button>
+                <button class="consult-opt-btn" onclick="selectConsultConcern('contour','zoom-contour','66%','50%')">
+                  <div class="consult-opt-icon">💎</div>
+                  <div class="consult-opt-text"><strong>輪廓鬆弛・雙下巴・蘋果肌下垂</strong><span>希望深層提拉緊緻，重塑立體輪廓線</span></div>
+                </button>
+                <button class="consult-opt-btn" onclick="selectConsultConcern('pores','zoom-pores','50%','50%')">
+                  <div class="consult-opt-icon">🫧</div>
+                  <div class="consult-opt-text"><strong>毛孔粗大・油脂暗沉・角質堆積</strong><span>希望溫和淨化毛孔，回復細緻透亮膚質</span></div>
+                </button>
+                <button class="consult-opt-btn" onclick="selectConsultConcern('dry','zoom-dry','54%','56%')">
+                  <div class="consult-opt-icon">💧</div>
+                  <div class="consult-opt-text"><strong>乾燥缺水・乾紋粗糙・缺乏光澤</strong><span>希望深層鎖水修護，令肌膚飽滿彈潤</span></div>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (consultState.step === 2) {
+        stage.innerHTML = `
+          <div class="consult-split">
+            <div class="consult-portrait-box">
+              <video id="consultPortraitVid" class="consult-portrait-video zoom-step2" src="${vidSrc}" autoplay muted loop playsinline></video>
+              <div class="consult-portrait-tag">STEP 2 / 3 · 肌膚日常狀態</div>
+            </div>
+            <div class="consult-q-panel">
+              <div class="consult-q-kicker">QUESTION 02</div>
+              <h3 class="consult-q-title">平時肌膚最常出現哪一種感覺？</h3>
+              <div class="consult-options">
+                <button class="consult-opt-btn" onclick="selectConsultFeel('tight')">
+                  <div class="consult-opt-icon">🏜️</div>
+                  <div class="consult-opt-text"><strong>容易繃緊乾燥・上妝容易卡粉</strong><span>表層水分流失較快，需要密集鎖水滋養</span></div>
+                </button>
+                <button class="consult-opt-btn" onclick="selectConsultFeel('oily')">
+                  <div class="consult-opt-icon">✨</div>
+                  <div class="consult-opt-text"><strong>T 字位易出油・毛孔較明顯</strong><span>油脂與老廢角質容易積聚，影響吸收力</span></div>
+                </button>
+                <button class="consult-opt-btn" onclick="selectConsultFeel('tired')">
+                  <div class="consult-opt-icon">🌙</div>
+                  <div class="consult-opt-text"><strong>感覺彈性下降・容易顯露疲態</strong><span>真皮層承托力減弱，需要膠原激活與提拉</span></div>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (consultState.step === 3) {
+        stage.innerHTML = `
+          <div class="consult-split">
+            <div class="consult-portrait-box">
+              <video id="consultPortraitVid" class="consult-portrait-video zoom-step3" src="${vidSrc}" autoplay muted loop playsinline></video>
+              <div class="consult-portrait-tag">STEP 3 / 3 · 居家護理節奏</div>
+            </div>
+            <div class="consult-q-panel">
+              <div class="consult-q-kicker">QUESTION 03</div>
+              <h3 class="consult-q-title">您希望每日花多少時間做居家護理？</h3>
+              <div class="consult-options">
+                <button class="consult-opt-btn" onclick="selectConsultPace('fast')">
+                  <div class="consult-opt-icon">⚡</div>
+                  <div class="consult-opt-text"><strong>60 秒極速見效</strong><span>出門前或重要場合快速撫紋提亮</span></div>
+                </button>
+                <button class="consult-opt-btn" onclick="selectConsultPace('simple')">
+                  <div class="consult-opt-icon">🌿</div>
+                  <div class="consult-opt-text"><strong>3 分鐘精簡保養</strong><span>潔淨去角質＋補水修護，輕鬆維持好狀態</span></div>
+                </button>
+                <button class="consult-opt-btn" onclick="selectConsultPace('pro')">
+                  <div class="consult-opt-icon">👑</div>
+                  <div class="consult-opt-text"><strong>10 分鐘院線級居家療程</strong><span>配搭雙層超聲波／射頻儀器，深層抗老提拉</span></div>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (consultState.step === 4) {
+        stage.innerHTML = `
+          <div class="consult-scan-stage">
+            <div class="consult-scan-ring-box">
+              <video src="./assets/consult/video/consult-scan.mp4" autoplay muted loop playsinline></video>
+            </div>
+            <div class="consult-scan-status" id="consultScanStatus">正在分析您的肌膚層結構…</div>
+            <div class="consult-scan-sub">PARISIAN SKIN LAB · 為您匹配最適合的澳門專櫃護理組合</div>
+          </div>
+        `;
+        consultState.scanTimer = setTimeout(() => {
+          const st = document.getElementById('consultScanStatus');
+          if (st) st.textContent = '專屬膚況報告已完成 ✨';
+          consultState.scanTimer = setTimeout(() => {
+            consultState.step = 5;
+            renderConsultStage();
+          }, 650);
+        }, 1650);
+      } else if (consultState.step === 5) {
+        const profile = CONSULT_PROFILES[consultState.concern] || CONSULT_PROFILES.contour;
+        const diagSrc = (typeof currentLang !== 'undefined' && currentLang === 'sc')
+          ? profile.diagram.replace('/tc/', '/sc/')
+          : profile.diagram;
+        const recHtml = profile.products.map(pid => {
+          const p = (typeof products !== 'undefined' ? products : DEFAULT_PRODUCTS).find(x => x.id === pid);
+          if (!p) return '';
+          const thumb = (p.slides && p.slides[0] && p.slides[0].src) ? p.slides[0].src : '';
+          return `
+            <div class="consult-rec-card">
+              <img src="${thumb}" alt="${p.name}" loading="lazy" decoding="async" />
+              <div class="consult-rec-info">
+                <h4>${p.name}</h4>
+                <p>${p.tag || p.brand}</p>
+                <div class="consult-rec-price">MOP ${Number(p.price).toLocaleString()}</div>
+              </div>
+              <div class="consult-rec-actions">
+                <button class="consult-rec-btn primary" onclick="openConsultProductDetail('${p.id}')">查看詳情</button>
+                <button class="consult-rec-btn secondary" onclick="addConsultProductToBag('${p.id}')">加入禮遇袋</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        stage.innerHTML = `
+          <div class="consult-report-grid">
+            <div class="consult-report-left">
+              <div>
+                <span class="consult-report-badge">${profile.badge}</span>
+                <h3 class="consult-report-h3">${profile.title}</h3>
+                <p class="consult-report-desc">${profile.desc}</p>
+              </div>
+              <div class="consult-diagram-wrap">
+                <img src="${diagSrc}" alt="3D 皮膚解構圖" />
+              </div>
+            </div>
+            <div class="consult-report-right">
+              <div>
+                <span class="consult-report-badge">澳門專櫃對症建議</span>
+                <h3 class="consult-report-h3">為您精選的皇牌護理組合</h3>
+                <div class="consult-rec-list">${recHtml}</div>
+              </div>
+              <div class="consult-report-foot">
+                <button class="consult-close-btn" onclick="openConsultApp()">🔄 重新評估</button>
+                <button class="consult-rec-btn primary" style="padding:10px 22px;font-size:13px;" onclick="closeConsultApp()">返回專櫃陳列館</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (typeof currentLang !== 'undefined' && currentLang === 'sc' && typeof autoTranslateSubtree === 'function') {
+        autoTranslateSubtree(stage);
+      }
+    }
+
   </script>
+
+  <!-- 專屬膚況評估 App (Sam Taste 玫瑰香檳 × Higgsfield 運鏡) -->
+  <div class="consult-overlay" id="consultOverlay" role="dialog" aria-modal="true" aria-label="專屬膚況評估">
+    <div class="consult-header">
+      <div class="consult-brand">
+        <span>✨ SHOPPER 專屬膚況評估</span>
+        <span class="consult-brand-badge">PARISIAN SKIN LAB</span>
+      </div>
+      <div class="consult-steps-bar" id="consultStepsBar">
+        <span class="consult-step-pill active" data-cstep="0">01 選擇身份</span>
+        <span class="consult-step-pill" data-cstep="1">02 重點關注</span>
+        <span class="consult-step-pill" data-cstep="2">03 肌膚狀態</span>
+        <span class="consult-step-pill" data-cstep="3">04 護理節奏</span>
+        <span class="consult-step-pill" data-cstep="5">05 專屬報告</span>
+      </div>
+      <button class="consult-close-btn" onclick="closeConsultApp()">✕ 返回專櫃</button>
+    </div>
+    <div class="consult-body">
+      <div class="consult-stage" id="consultStage"></div>
+    </div>
+  </div>
+
 </body>
 </html>
