@@ -523,6 +523,22 @@
       opacity: 0.6;
       font-weight: 400;
     }
+    .ba-disclaimer {
+      position: absolute;
+      right: 14px;
+      bottom: 56px;
+      z-index: 4;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      background: rgba(24, 24, 27, 0.58);
+      color: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      pointer-events: none;
+    }
 
     .swipe-hint {
       background: rgba(24, 24, 27, 0.72);
@@ -4719,9 +4735,10 @@
           { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/03.jpg", label: "專櫃三步用法" },
           { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/04.jpg", label: "使用頻率與步驟" },
           { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/05.jpg", label: "適用膚質與貼士" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/06.jpg", label: "全套配搭方案" },
-          { type: "image", src: "./assets/demo-ba/ba-avinichi-peel-nose.jpg", label: "前後對比 · 清除鼻頭黑頭與淨化毛孔" },
-          { type: "image", src: "./assets/demo-ba/ba-avinichi-peel-redness.jpg", label: "前後對比 · 舒緩泛紅與均勻提亮膚色" }
+          { type: "image", src: "./assets/demo-ba/ba-hix-peel-gentle.jpg", label: "前後對比 · 使用 4 週毛孔淨化實測", afterBadge: "使用 4 週" },
+          { type: "image", src: "./assets/demo-ba/ba-avinichi-peel-nose.jpg", label: "前後對比 · 清除鼻頭黑頭與淨化毛孔", afterBadge: "使用 4 週" },
+          { type: "image", src: "./assets/demo-ba/ba-avinichi-peel-redness.jpg", label: "前後對比 · 舒緩泛紅與均勻提亮膚色", afterBadge: "使用 4 週" },
+          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/06.jpg", label: "全套配搭方案" }
         ]
       },
       {
@@ -4731,7 +4748,7 @@
         highlights: ["去角質後必配：即時鎮靜兼收細毛孔", "清爽水潤質地，四季適用"],
         slides: [
           { type: "image", src: "./assets/clean/avinichi-toner.png", label: "產品主圖" },
-          { type: "image", src: "./assets/demo-ba/ba-avinichi-toner.jpg", label: "前後對比 · 水油平衡與收細粗大毛孔" }
+          { type: "image", src: "./assets/demo-ba/ba-avinichi-toner.jpg", label: "前後對比 · 水油平衡與收細粗大毛孔", afterBadge: "使用 4 週" }
         ]
       },
       {
@@ -4747,6 +4764,7 @@
           { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/03.jpg", label: "專櫃三步用法" },
           { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/04.jpg", label: "使用頻率與步驟" },
           { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/05.jpg", label: "適用膚質與貼士" },
+          { type: "image", src: "./assets/demo-ba/ba-hix-day-cream.jpg", label: "前後對比 · 使用 4 週水潤提亮實測", afterBadge: "使用 4 週" },
           { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/06.jpg", label: "全套配搭方案" }
         ]
       },
@@ -4763,6 +4781,7 @@
           { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/03.jpg", label: "專櫃三步用法" },
           { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/04.jpg", label: "使用頻率與步驟" },
           { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/05.jpg", label: "適用膚質與貼士" },
+          { type: "image", src: "./assets/demo-ba/ba-hix-night-cream.jpg", label: "前後對比 · 使用 6 週夜間修護實測", afterBadge: "使用 6 週" },
           { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/06.jpg", label: "全套配搭方案" }
         ]
       },
@@ -4800,9 +4819,10 @@
           { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/03.jpg", label: "專櫃三步用法" },
           { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/04.jpg", label: "使用頻率與步驟" },
           { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/05.jpg", label: "適用膚質與貼士" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/06.jpg", label: "全套配搭方案" },
-          { type: "image", src: "./assets/demo-ba/ba-napara-peel-texture.jpg", label: "前後對比 · 撫平粗糙凹凸肌與細緻毛孔" },
-          { type: "image", src: "./assets/demo-ba/ba-napara-peel-nose.jpg", label: "前後對比 · 深層溶解黑頭死皮與平滑鼻翼" }
+          { type: "image", src: "./assets/demo-ba/ba-hix-peel-gentle.jpg", label: "前後對比 · 使用 4 週毛孔淨化實測", afterBadge: "使用 4 週" },
+          { type: "image", src: "./assets/demo-ba/ba-napara-peel-texture.jpg", label: "前後對比 · 撫平粗糙凹凸肌與細緻毛孔", afterBadge: "使用 4 週" },
+          { type: "image", src: "./assets/demo-ba/ba-napara-peel-nose.jpg", label: "前後對比 · 深層溶解黑頭死皮與平滑鼻翼", afterBadge: "使用 4 週" },
+          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/06.jpg", label: "全套配搭方案" }
         ]
       },
       {
@@ -4818,6 +4838,7 @@
           { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/03.jpg", label: "專櫃三步用法" },
           { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/04.jpg", label: "使用頻率與步驟" },
           { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/05.jpg", label: "適用膚質與貼士" },
+          { type: "image", src: "./assets/demo-ba/ba-hix-day-cream.jpg", label: "前後對比 · 使用 4 週水潤提亮實測", afterBadge: "使用 4 週" },
           { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/06.jpg", label: "全套配搭方案" }
         ]
       },
@@ -4834,6 +4855,7 @@
           { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/03.jpg", label: "專櫃三步用法" },
           { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/04.jpg", label: "使用頻率與步驟" },
           { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/05.jpg", label: "適用膚質與貼士" },
+          { type: "image", src: "./assets/demo-ba/ba-hix-night-cream.jpg", label: "前後對比 · 使用 6 週夜間修護實測", afterBadge: "使用 6 週" },
           { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/06.jpg", label: "全套配搭方案" }
         ]
       },
@@ -4898,6 +4920,7 @@
           { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/03.jpg", label: "專櫃三步用法" },
           { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/04.jpg", label: "使用頻率與步驟" },
           { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/05.jpg", label: "適用膚質與貼士" },
+          { type: "image", src: "./assets/demo-ba/ba-hix-toner-glow.jpg", label: "前後對比 · 使用 4 週水油平衡實測", afterBadge: "使用 4 週" },
           { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/06.jpg", label: "全套配搭方案" }
         ]
       },
@@ -4944,6 +4967,7 @@
           { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/03.jpg", label: "專櫃三步用法" },
           { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/04.jpg", label: "使用頻率與步驟" },
           { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/05.jpg", label: "適用膚質與貼士" },
+          { type: "image", src: "./assets/demo-ba/ba-hix-toner-glow.jpg", label: "前後對比 · 使用 4 週水油平衡實測", afterBadge: "使用 4 週" },
           { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/06.jpg", label: "全套配搭方案" }
         ]
       },
@@ -4964,7 +4988,7 @@
         highlights: ["清爽保濕，提升肌膚水潤彈性", "極適合配搭安瓶與面霜做入門套裝"],
         slides: [
           { type: "image", src: "./assets/clean/doena-toner.png", label: "產品主圖" },
-          { type: "image", src: "./assets/demo-ba/ba-doena-toner.jpg", label: "前後對比 · 急救乾紋與膠原彈潤飽滿" }
+          { type: "image", src: "./assets/demo-ba/ba-doena-toner.jpg", label: "前後對比 · 急救乾紋與膠原彈潤飽滿", afterBadge: "使用 4 週" }
         ]
       },
       {
@@ -4982,16 +5006,22 @@
         name: "LIONESSE White Pearl Day Moisturizer 白珍珠日霜", price: 2350, officialUsd: 320,
         desc: "奢華白珍珠亮白保濕日霜，日間提亮防暗沉，重現通透陶瓷肌。",
         highlights: ["專櫃人氣白珍珠亮白系列，送禮自用極具高級感", "絲滑易推，全日水潤透亮"],
-        slides: [{ type: "image", src: "./assets/clean/lio-wp-day.png", label: "產品主圖" },
-          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" }]
+        slides: [
+          { type: "image", src: "./assets/clean/lio-wp-day.png", label: "產品主圖" },
+          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" },
+          { type: "image", src: "./assets/demo-ba/ba-hix-day-cream.jpg", label: "前後對比 · 使用 4 週水潤提亮實測", afterBadge: "使用 4 週" }
+        ]
       },
       {
         id: "lio-wp-night", brand: "LIONESSE", tag: "白珍珠晚霜",
         name: "LIONESSE White Pearl Night Cream 白珍珠晚霜", price: 2350, officialUsd: 320,
         desc: "白珍珠夜間密集修護晚霜，睡眠中深層滋養亮白，改善疲態。",
         highlights: ["與白珍珠日霜日夜接力，均勻提亮膚色", "豐潤不油膩"],
-        slides: [{ type: "image", src: "./assets/clean/lio-wp-night.png", label: "產品主圖" },
-          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" }]
+        slides: [
+          { type: "image", src: "./assets/clean/lio-wp-night.png", label: "產品主圖" },
+          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" },
+          { type: "image", src: "./assets/demo-ba/ba-hix-night-cream.jpg", label: "前後對比 · 使用 6 週夜間修護實測", afterBadge: "使用 6 週" }
+        ]
       },
       {
         id: "lio-wp-vc", brand: "LIONESSE", tag: "白珍珠維C精華",
@@ -5048,18 +5078,17 @@
         highlights: ["大支裝全臉＋眼袋通用：法令紋即時視覺撫平首選", "專櫃現場 60 秒半臉實測對比，重要場合急救神器"],
         slides: [
           { type: "image", src: "./assets/clean/cel-age-revive.png", label: "產品主圖" },
-          { type: "image", src: "./assets/consult/tc/consult-filler-instant-lift.png", label: "3D 解構 · 微網撫紋支撐" },
           { type: "image", src: "./assets/ipad-demo/filler/简体/07_celestolite.jpg", label: "全臉加強撫紋" },
+          { type: "image", src: "./assets/consult/tc/consult-filler-instant-lift.png", label: "3D 解構 · 微網撫紋支撐" },
           { type: "image", src: "./assets/ipad-demo/filler/简体/08_celestolite.jpg", label: "核心抗皺成分" },
           { type: "image", src: "./assets/ipad-demo/filler/简体/09_celestolite.jpg", label: "三重緊緻作用" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/10_celestolite.jpg", label: "法令紋重點部位" },
+          { type: "image", src: "./assets/ipad-demo/filler/简体/10_celestolite.jpg", label: "法令紋＋眼袋手法" },
           { type: "image", src: "./assets/ipad-demo/filler/简体/11_celestolite.jpg", label: "專櫃用法 5 步" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/12_celestolite.jpg", label: "法令紋前後對比 A" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/13_celestolite.jpg", label: "法令紋前後對比 B" },
+          { type: "image", src: "./assets/demo-ba/ba-hix-nasolabial-1.jpg", label: "前後對比 · 使用 1 個月實測", afterBadge: "使用 1 個月" },
+          { type: "image", src: "./assets/demo-ba/ba-hix-filler-3m.jpg", label: "前後對比 · 使用 3 個月實測", afterBadge: "使用 3 個月" },
+          { type: "image", src: "./assets/demo-ba/ba-hix-filler-6m.jpg", label: "前後對比 · 6 個月 Full Treatment", afterBadge: "6 個月 Full Treatment" },
           { type: "image", src: "./assets/ipad-demo/filler/简体/14_compare.jpg", label: "大小兩支點樣揀" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/15_promo.jpg", label: "專櫃買大送小禮遇" },
-          { type: "image", src: "./assets/demo-ba/ba-hix-nasolabial-1.jpg", label: "前後對比 · 法令紋減淡實測" },
-          { type: "image", src: "./assets/demo-ba/ba-hix-nasolabial-6.jpg", label: "前後對比 · 法令紋微距撫平" }
+          { type: "image", src: "./assets/ipad-demo/filler/简体/15_promo.jpg", label: "專櫃買大送小禮遇" }
         ]
       },
       {
@@ -5067,8 +5096,11 @@
         name: "CELESTOLITE Estrella Night Cream 晚霜", price: 2405, officialUsd: 325,
         desc: "隕石星曜修護晚霜，夜間密集修護緊緻，重塑細緻嫩滑膚質。",
         highlights: ["溫和滋養，改善乾燥粗糙", "高回購奢華晚霜"],
-        slides: [{ type: "image", src: "./assets/clean/cel-night.png", label: "產品主圖" },
-          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" }]
+        slides: [
+          { type: "image", src: "./assets/clean/cel-night.png", label: "產品主圖" },
+          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" },
+          { type: "image", src: "./assets/demo-ba/ba-hix-night-cream.jpg", label: "前後對比 · 使用 6 週夜間修護實測", afterBadge: "使用 6 週" }
+        ]
       },
       {
         id: "cel-vc", brand: "CELESTOLITE", tag: "煥采維C精華",
@@ -6088,13 +6120,15 @@
           `;
         }
         const isSplitBa = resolvedSrc.includes("/demo-ba/");
+        const afterBadgeText = tr(s.afterBadge || "使用後");
         return `
           <div class="carousel-slide" onclick="openZoomLightbox('${resolvedSrc}', ${idx})" style="cursor:zoom-in;">
             <button class="zoom-pill-btn" onclick="event.stopPropagation(); openZoomLightbox('${resolvedSrc}', ${idx})">🔍 ${tr("放大")}</button>
             ${isSplitBa ? `
               <div class="ba-split-divider"></div>
               <div class="ba-split-badge before"><span class="ba-en">BEFORE</span><span class="ba-sep">·</span><span>${tr("使用前")}</span></div>
-              <div class="ba-split-badge after"><span class="ba-en">AFTER</span><span class="ba-sep">·</span><span>${tr("使用後")}</span></div>
+              <div class="ba-split-badge after"><span class="ba-en">AFTER</span><span class="ba-sep">·</span><span>${afterBadgeText}</span></div>
+              <div class="ba-disclaimer">※ ${tr("效果因人而異")}</div>
             ` : ""}
             <img loading="lazy" decoding="async" src="${resolvedSrc}" alt="${slideLabel}" />
             <div class="slide-caption-bar">
