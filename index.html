@@ -3113,25 +3113,38 @@
       z-index: 220;
       background: rgba(9, 9, 12, 0.94);
       backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 24px 72px 64px;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
     }
     #zoomLightbox.open {
       display: flex;
     }
     #zoomLightbox img {
-      max-width: 94vw;
-      max-height: 88vh;
+      max-width: 88vw;
+      max-height: 82vh;
       object-fit: contain;
       border-radius: 14px;
       box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      will-change: transform, opacity;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    #zoomLightbox img.is-swiping {
+      transition: none;
     }
     #zoomLightboxClose {
       position: absolute;
       top: 20px;
       right: 24px;
+      z-index: 4;
       background: rgba(255,255,255,0.14);
       color: #FFFFFF;
       border: 1px solid rgba(255,255,255,0.25);
@@ -3140,6 +3153,172 @@
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
+    }
+    .zoom-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+      font-size: 28px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+    }
+    .zoom-nav-btn:hover { background: rgba(255, 255, 255, 0.26); }
+    .zoom-nav-btn:active { transform: translateY(-50%) scale(0.92); }
+    #zoomLightboxPrev { left: 20px; }
+    #zoomLightboxNext { right: 20px; }
+    .zoom-nav-btn.hidden { display: none; }
+    #zoomLightboxMeta {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(20, 20, 24, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: rgba(255, 255, 255, 0.92);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    #zoomLightboxCounter {
+      color: #E7C88B;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    /* ==========================================================================
+       v17 · TOPBAR TABLET NO-WRAP & SLEEK BOUTIQUE SPACING (1024px–1280px+)
+       ========================================================================== */
+    .topbar {
+      padding: 6px 22px;
+      gap: 12px;
+      flex-wrap: nowrap;
+    }
+    .brand-lockup {
+      gap: 12px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .brand-logo-v10 {
+      height: 46px;
+      flex-shrink: 0;
+    }
+    .brand-divider {
+      flex-shrink: 0;
+      height: 22px;
+    }
+    .brand-sub {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .holiday-crest-pill {
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-left: 2px;
+      padding: 4px 10px;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+    }
+    .top-actions {
+      gap: 8px;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+    .topbar .btn,
+    .topbar .lang-switch,
+    .topbar .lang-btn {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .topbar .btn {
+      padding: 8px 13px;
+      font-size: 13px;
+      gap: 6px;
+      line-height: 1.2;
+    }
+    .top-utility-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(24, 24, 27, 0.045);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .topbar .btn-util {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-2);
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: none;
+      border-radius: 999px;
+      gap: 5px;
+    }
+    .topbar .btn-util:hover {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text);
+      transform: none;
+      box-shadow: 0 2px 6px rgba(24, 24, 27, 0.06);
+    }
+    .topbar .btn-util.btn-snow-toggle.active {
+      background: linear-gradient(135deg, #162820 0%, #243D32 100%);
+      color: #F3DFB9;
+      border-color: rgba(212, 174, 106, 0.45);
+    }
+    .topbar .btn-bag-main {
+      padding: 8px 14px;
+      gap: 7px;
+    }
+
+    /* Compact Luxury Tablet (<= 1240px): Utility buttons become sleek circular icon pills */
+    @media (max-width: 1240px) {
+      .topbar { padding: 6px 18px; gap: 10px; }
+      .brand-logo-v10 { height: 42px; }
+      .brand-lockup { gap: 10px; }
+      .top-actions { gap: 7px; }
+      .topbar .btn { padding: 8px 12px; font-size: 12.5px; }
+      .topbar .btn-util {
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        justify-content: center;
+        font-size: 14px;
+      }
+      .topbar .btn-util .util-label { display: none; }
+    }
+
+    /* Redmi Pad & 1024px Landscape (<= 1120px): Hide secondary English subtitle for airy spacing */
+    @media (max-width: 1120px) {
+      .topbar { padding: 6px 16px; gap: 8px; }
+      .brand-sub, .brand-divider { display: none; }
+      .brand-logo-v10 { height: 40px; }
+      .top-actions { gap: 6px; }
+      .topbar .btn { padding: 7px 11px; font-size: 12.5px; gap: 5px; }
+      .topbar .btn-bag-main { padding: 7px 12px; }
+      .topbar .lang-btn { padding: 5px 9px; font-size: 12px; }
     }
 
   </style>
@@ -3163,12 +3342,14 @@
         <button class="lang-btn active" id="langTcBtn" onclick="setLang('tc')">繁</button>
         <button class="lang-btn" id="langScBtn" onclick="setLang('sc')">简</button>
       </div>
-      <button class="btn btn-snow-toggle active" id="topSnowBtn" onclick="toggleHolidaySnow()" title="切換聖誕飄雪氣氛">❄️ 飄雪</button>
-      <button class="btn btn-standby-quiet" id="topFsBtn" onclick="toggleFullscreenKiosk()" title="全屏專櫃模式（隱藏瀏覽器網址列）">⛶ 全屏</button>
-      <button class="btn btn-standby-quiet" id="topStandbyBtn" onclick="enterStandbyShowcase(true)" title="即時進入專櫃廣告待機櫥窗">📺 待機</button>
+      <div class="top-utility-group" role="group" aria-label="專櫃輔助模式">
+        <button class="btn btn-util btn-snow-toggle active" id="topSnowBtn" onclick="toggleHolidaySnow()" title="切換聖誕飄雪氣氛"><span>❄️</span><span class="util-label" id="topSnowLabel">飄雪</span></button>
+        <button class="btn btn-util" id="topFsBtn" onclick="toggleFullscreenKiosk()" title="全屏專櫃模式（隱藏瀏覽器網址列）"><span>⛶</span><span class="util-label" id="topFsLabel">全屏</span></button>
+        <button class="btn btn-util" id="topStandbyBtn" onclick="enterStandbyShowcase(true)" title="即時進入專櫃廣告待機櫥窗"><span>📺</span><span class="util-label" id="topStandbyLabel">待機</span></button>
+      </div>
       <button class="btn" id="topBrandBtn" onclick="openBrandScale()">🏛️ 品牌實力</button>
       <button class="btn" id="topResetBtn" onclick="resetForNextClient()" title="清空上一位客人紀錄">✨ 新客重置</button>
-      <button class="btn btn-dark" onclick="openBag()">
+      <button class="btn btn-dark btn-bag-main" onclick="openBag()">
         <span id="topBagLabel">🛍️ 尊享禮遇袋</span> <span class="bag-badge" id="bagCount">0</span>
       </button>
     </div>
@@ -3514,9 +3695,16 @@
   </div>
 
   <!-- Fullscreen Zoom Lightbox for Before/After & Product Detail Slides -->
-  <div id="zoomLightbox" onclick="closeZoomLightbox()">
+  <div id="zoomLightbox" onclick="onZoomBackdropClick(event)">
     <button id="zoomLightboxClose" onclick="event.stopPropagation(); closeZoomLightbox()">✕ 關閉放大</button>
-    <img id="zoomLightboxImg" src="" alt="Zoom" onclick="event.stopPropagation()" />
+    <button id="zoomLightboxPrev" class="zoom-nav-btn" aria-label="上一張" onclick="event.stopPropagation(); stepZoomLightbox(-1)">‹</button>
+    <img id="zoomLightboxImg" src="" alt="Zoom" draggable="false" />
+    <button id="zoomLightboxNext" class="zoom-nav-btn" aria-label="下一張" onclick="event.stopPropagation(); stepZoomLightbox(1)">›</button>
+    <div id="zoomLightboxMeta">
+      <span id="zoomLightboxCounter">1 / 1</span>
+      <span id="zoomLightboxLabel"></span>
+      <span id="zoomLightboxHint" style="opacity:0.72;">← 左右掃切換 →</span>
+    </div>
   </div>
 
   <!-- 30s Fullscreen Luxury Commercial Standby Showcase (ZERO PRICE · Street Stopping Hook) -->
@@ -4254,9 +4442,9 @@
     function applyStaticTranslations() {
       const setTxt = (id, tcText) => { const el = document.getElementById(id); if (el) el.textContent = tr(tcText); };
       setTxt("holidayCrestPill", "🎄 聖誕禮遇季");
-      setTxt("topSnowBtn", holidaySnowOn ? "❄️ 飄雪" : "❄️ 靜止");
-      setTxt("topFsBtn", document.fullscreenElement ? "⛶ 退出全屏" : "⛶ 全屏");
-      setTxt("topStandbyBtn", "📺 待機");
+      setTxt("topSnowLabel", holidaySnowOn ? "飄雪" : "靜止");
+      setTxt("topFsLabel", document.fullscreenElement ? "退出" : "全屏");
+      setTxt("topStandbyLabel", "待機");
       setTxt("topBrandBtn", "🏛️ 品牌實力");
       setTxt("topResetBtn", "✨ 新客重置");
       setTxt("topBagLabel", "🛍️ 尊享禮遇袋");
@@ -5009,8 +5197,8 @@
           `;
         }
         return `
-          <div class="carousel-slide" onclick="openZoomLightbox('${resolvedSrc}')" style="cursor:zoom-in;">
-            <button class="zoom-pill-btn" onclick="event.stopPropagation(); openZoomLightbox('${resolvedSrc}')">🔍 ${tr("放大")}</button>
+          <div class="carousel-slide" onclick="openZoomLightbox('${resolvedSrc}', ${idx})" style="cursor:zoom-in;">
+            <button class="zoom-pill-btn" onclick="event.stopPropagation(); openZoomLightbox('${resolvedSrc}', ${idx})">🔍 ${tr("放大")}</button>
             <img src="${resolvedSrc}" alt="${slideLabel}" />
             <div class="slide-caption-bar">
               <span class="slide-pill">${slideLabel}</span>
@@ -5276,7 +5464,7 @@
       return { originalTotal, paidCount, giftCount, giftValue, subTotal, afterOrderDisc, finalTotal, saved, savedPct, invoiceLines };
     }
 
-    const MOP_TO_RMB = 0.89;
+    const MOP_TO_RMB = 0.815;
     function fmtRmb(mopVal) {
       const rmb = Math.round((Number(mopVal) || 0) * MOP_TO_RMB);
       return "¥" + rmb.toLocaleString("en-US");
@@ -5817,8 +6005,8 @@
       }
     }
     document.addEventListener("fullscreenchange", () => {
-      const btn = document.getElementById("topFsBtn");
-      if (btn) btn.textContent = tr(document.fullscreenElement ? "⛶ 退出全屏" : "⛶ 全屏");
+      const lbl = document.getElementById("topFsLabel");
+      if (lbl) lbl.textContent = tr(document.fullscreenElement ? "退出" : "全屏");
     });
 
     function openClientQuote() {
@@ -6023,14 +6211,154 @@
     // === v13 · 60fps Silky Luxury Holiday Falling Snow + Sibling Switcher + Fullscreen Zoom ===
     let holidaySnowOn = localStorage.getItem("shopper_holiday_snow") !== "off";
 
-    function openZoomLightbox(src) {
+    let _zoomSlides = [];
+    let _zoomIdx = 0;
+    let _zoomSuppressCloseUntil = 0;
+
+    function openZoomLightbox(src, idx) {
       if (Date.now() < _suppressStripClickUntil) return;
       if (!src) return;
+      if (currentProduct && Array.isArray(currentProduct.slides) && currentProduct.slides.length) {
+        _zoomSlides = currentProduct.slides.map((s, i) => ({
+          src: resolveDemoSrc(s.type === "ba" ? s.afterImg : s.src),
+          label: tr(s.label || ""),
+          slideIdx: i
+        }));
+        if (typeof idx === "number" && idx >= 0 && idx < _zoomSlides.length) {
+          _zoomIdx = idx;
+        } else {
+          const found = _zoomSlides.findIndex(item => item.src === src);
+          _zoomIdx = found >= 0 ? found : 0;
+        }
+      } else {
+        _zoomSlides = [{ src, label: "", slideIdx: 0 }];
+        _zoomIdx = 0;
+      }
+      renderZoomLightbox(0);
       const lb = document.getElementById("zoomLightbox");
-      const img = document.getElementById("zoomLightboxImg");
-      if (img) img.src = src;
       if (lb) lb.classList.add("open");
     }
+
+    function renderZoomLightbox(animDir) {
+      const item = _zoomSlides[_zoomIdx];
+      if (!item) return;
+      const img = document.getElementById("zoomLightboxImg");
+      const counter = document.getElementById("zoomLightboxCounter");
+      const label = document.getElementById("zoomLightboxLabel");
+      const hint = document.getElementById("zoomLightboxHint");
+      const prevBtn = document.getElementById("zoomLightboxPrev");
+      const nextBtn = document.getElementById("zoomLightboxNext");
+      const multi = _zoomSlides.length > 1;
+      if (prevBtn) prevBtn.classList.toggle("hidden", !multi);
+      if (nextBtn) nextBtn.classList.toggle("hidden", !multi);
+      if (hint) {
+        hint.style.display = multi ? "" : "none";
+        hint.textContent = tr("← 左右掃切換 →");
+      }
+      if (counter) counter.textContent = `${_zoomIdx + 1} / ${_zoomSlides.length}`;
+      if (label) label.textContent = item.label || "";
+      if (img) {
+        img.classList.remove("is-swiping");
+        if (animDir) {
+          img.style.transition = "none";
+          img.style.opacity = "0.25";
+          img.style.transform = `translate3d(${animDir > 0 ? 48 : -48}px, 0, 0)`;
+          img.src = item.src;
+          requestAnimationFrame(() => {
+            img.style.transition = "";
+            img.style.opacity = "1";
+            img.style.transform = "translate3d(0, 0, 0)";
+          });
+        } else {
+          img.style.opacity = "1";
+          img.style.transform = "translate3d(0, 0, 0)";
+          img.src = item.src;
+        }
+      }
+      if (typeof item.slideIdx === "number" && typeof goToSlide === "function" && currentProduct) {
+        goToSlide(item.slideIdx);
+      }
+    }
+
+    function stepZoomLightbox(delta) {
+      if (_zoomSlides.length <= 1) return;
+      _zoomIdx = (_zoomIdx + delta + _zoomSlides.length) % _zoomSlides.length;
+      renderZoomLightbox(delta);
+    }
+
+    function onZoomBackdropClick(e) {
+      if (Date.now() < _zoomSuppressCloseUntil) return;
+      if (e && e.target && e.target.id === "zoomLightbox") {
+        closeZoomLightbox();
+      }
+    }
+
+    // Touch + Pointer Swipe Engine for Fullscreen Zoom Lightbox (Redmi Tablet / iPad / Mouse)
+    (function initZoomLightboxSwipe() {
+      const lb = document.getElementById("zoomLightbox");
+      const img = document.getElementById("zoomLightboxImg");
+      if (!lb || !img) return;
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+      let lastX = 0;
+      let startT = 0;
+      let moved = false;
+
+      lb.addEventListener("pointerdown", (e) => {
+        if (!lb.classList.contains("open")) return;
+        if (e.target.closest("button")) return;
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        dragging = true;
+        moved = false;
+        startX = e.clientX;
+        startY = e.clientY;
+        lastX = e.clientX;
+        startT = performance.now();
+        img.classList.add("is-swiping");
+      });
+
+      lb.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        lastX = e.clientX;
+        if (Math.abs(dx) > 10 && Math.abs(dx) >= Math.abs(dy) * 0.7) {
+          moved = true;
+          if (_zoomSlides.length > 1) {
+            img.style.transform = `translate3d(${dx * 0.65}px, 0, 0)`;
+          }
+        }
+      });
+
+      const endSwipe = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        img.classList.remove("is-swiping");
+        const endX = e ? e.clientX : lastX;
+        const dx = endX - startX;
+        const dt = Math.max(16, performance.now() - startT);
+        const vel = dx / dt; // px/ms
+        if (moved || Math.abs(dx) > 12) {
+          _zoomSuppressCloseUntil = Date.now() + 260;
+        }
+        if (_zoomSlides.length > 1 && (Math.abs(dx) > 48 || (Math.abs(vel) > 0.35 && Math.abs(dx) > 20))) {
+          stepZoomLightbox(dx < 0 ? 1 : -1);
+        } else {
+          img.style.transform = "translate3d(0, 0, 0)";
+        }
+      };
+
+      lb.addEventListener("pointerup", endSwipe);
+      lb.addEventListener("pointercancel", endSwipe);
+
+      window.addEventListener("keydown", (e) => {
+        if (!lb.classList.contains("open")) return;
+        if (e.key === "ArrowRight") { e.preventDefault(); stepZoomLightbox(1); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); stepZoomLightbox(-1); }
+        else if (e.key === "Escape") { e.preventDefault(); closeZoomLightbox(); }
+      });
+    })();
 
     // Universal 60fps Drag-to-Scroll + Inertia for #thumbStrip, #carouselTrack, and #storyCatList (Mouse + Stylus + Touch!)
     (function initAllHorizontalDragStrips() {
@@ -6177,8 +6505,9 @@
       if (cvs) cvs.classList.toggle("off", !holidaySnowOn);
       if (btn) {
         btn.classList.toggle("active", holidaySnowOn);
-        btn.textContent = tr(holidaySnowOn ? "❄️ 飄雪" : "❄️ 靜止");
       }
+      const lbl = document.getElementById("topSnowLabel");
+      if (lbl) lbl.textContent = tr(holidaySnowOn ? "飄雪" : "靜止");
       showToast(tr(holidaySnowOn ? "🎄 已開啟聖誕飄雪氣氛" : "已暫停飄雪效果"));
     }
 
