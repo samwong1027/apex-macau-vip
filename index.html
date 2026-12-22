@@ -608,6 +608,54 @@
       margin-top: 7px;
       flex-shrink: 0;
     }
+    .lux-ing-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin: 4px 0 2px;
+      padding: 0;
+      list-style: none;
+    }
+    .lux-ing-row {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(184, 147, 90, 0.28);
+      border-left: 3px solid #B8935A;
+      border-radius: 10px;
+      padding: 8px 12px;
+      box-shadow: 0 2px 10px rgba(30, 27, 24, 0.04);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .lux-ing-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+    .lux-ing-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #1E1B18;
+      letter-spacing: 0.01em;
+    }
+    .lux-ing-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #8A6530;
+      background: rgba(184, 147, 90, 0.14);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .lux-ing-desc {
+      font-size: 12.2px;
+      line-height: 1.42;
+      color: #463E36;
+      margin: 0;
+    }
+    .lux-ing-desc strong {
+      color: #8A6530;
+      font-weight: 700;
+    }
     .lux-card-badge {
       align-self: flex-start;
       margin-top: 6px;
@@ -5044,6 +5092,36 @@
         "type": "image",
         "src": "./assets/clean/ds-firming-gel.png",
         "label": "產品主圖"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "高濃膠原彈力成分\n由底層撐起飽滿輪廓",
+          "ingredients": [
+            {
+              "name": "小分子水解膠原蛋白",
+              "tag": "深層彈力",
+              "fn": "細分子更易滲透補充肌底支撐",
+              "eff": "提升蘋果肌飽滿度與肌膚回彈力"
+            },
+            {
+              "name": "多重緊緻勝肽",
+              "tag": "輪廓提拉",
+              "fn": "協同強化彈性纖維網狀結構",
+              "eff": "改善鬆弛下垂，下顎線更清晰"
+            },
+            {
+              "name": "透明質酸 ＋ 泛醇 B5",
+              "tag": "水潤傳導",
+              "fn": "長效鎖水並提升儀器／吸收滑度",
+              "eff": "肌膚即刻水亮緊緻，彈性肉眼可見"
+            }
+          ],
+          "badge": "高濃縮精華 · 單用或配 DUALSONIC 儀器效果倍增"
+        }
       }
     ]
   },
@@ -5078,6 +5156,36 @@
             "打開後續吸收通道，令精華面霜吸收力倍增"
           ],
           "badge": "專櫃手背 30 秒實測即時見效"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "溫和淨化角質成分\n去黃提亮唔傷皮膚",
+          "ingredients": [
+            {
+              "name": "諾麗果酵素萃取",
+              "tag": "溫和代謝",
+              "fn": "軟化並吸附老廢角質與油脂",
+              "eff": "清走暗沉粗糙，毛孔即時清爽"
+            },
+            {
+              "name": "蘆薈 ＋ 洋甘菊精華",
+              "tag": "舒緩鎮靜",
+              "fn": "去角質同時安撫肌膚表層",
+              "eff": "唔繃緊唔泛紅，敏弱肌亦適用"
+            },
+            {
+              "name": "小分子保濕甘油",
+              "tag": "導入打底",
+              "fn": "打開後續吸收通道並補水",
+              "eff": "用後搽精華同面霜吸收倍增"
+            }
+          ],
+          "badge": "每週 1–2 次 · 幫後續護膚品打開吸收大門"
         }
       },
       {
@@ -5165,6 +5273,36 @@
       },
       {
         "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "微米補水調理成分\n先濕潤再放大吸收",
+          "ingredients": [
+            {
+              "name": "多重透明質酸",
+              "tag": "深層補水",
+              "fn": "微米分子迅速滲透角質層",
+              "eff": "即時舒緩乾燥繃緊，肌膚水潤飽滿"
+            },
+            {
+              "name": "諾麗果淨化精萃",
+              "tag": "收斂調理",
+              "fn": "平衡水油分泌、細緻毛孔紋理",
+              "eff": "膚質更平滑清透，減少出油暗粒"
+            },
+            {
+              "name": "維他命 B5（泛醇）",
+              "tag": "強化屏障",
+              "fn": "軟化角質並鎖住表層水分",
+              "eff": "提升後續精華與面霜滲透效率"
+            }
+          ],
+          "badge": "潔面後第一步 · 輕拍 2 層即時打造水光肌底"
+        }
+      },
+      {
+        "type": "image",
         "src": "./assets/demo-cards/demo-skincare-technique.jpg",
         "label": "專櫃 Demo 手法",
         "cardOverlay": {
@@ -5232,6 +5370,36 @@
             "質地絲滑秒吸收，搽完即刻透出自然健康光澤"
           ],
           "badge": "日間保濕＋妝前打底首選"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "日間水光防護成分\n全日保濕唔笠唔暗沉",
+          "ingredients": [
+            {
+              "name": "諾麗果抗氧精萃",
+              "tag": "日間防護",
+              "fn": "於肌表形成透氣抗氧保護膜",
+              "eff": "抵禦冷氣乾燥與日間暗沉黃氣"
+            },
+            {
+              "name": "神經醯胺 ＋ 角鯊烷",
+              "tag": "鎖水修護",
+              "fn": "填補角質間隙減少水分流失",
+              "eff": "全日維持柔軟彈嫩，上妝更貼服"
+            },
+            {
+              "name": "小分子透明質酸",
+              "tag": "清透保濕",
+              "fn": "長效抓水唔厚重唔黏膩",
+              "eff": "清爽水潤，男女四季都啱用"
+            }
+          ],
+          "badge": "日間必備 · 鎖水＋防護一步完成"
         }
       },
       {
@@ -5307,6 +5475,36 @@
       },
       {
         "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "夜間深層修護成分\n瞓住覺幫肌底充膠原",
+          "ingredients": [
+            {
+              "name": "活性勝肽 ＋ 膠原精萃",
+              "tag": "緊緻彈力",
+              "fn": "把握夜間黃金修護期支撐肌底",
+              "eff": "改善鬆弛細紋，翌朝輪廓更緊緻"
+            },
+            {
+              "name": "乳木果油 ＋ 植物角鯊烷",
+              "tag": "深層滋養",
+              "fn": "形成豐潤鎖水膜修補日間損耗",
+              "eff": "起身摸落軟滑飽滿，告別乾紋"
+            },
+            {
+              "name": "維他命 E ＋ 煙醯胺",
+              "tag": "提亮修護",
+              "fn": "改善疲態暗啞與膚色不均",
+              "eff": "一覺醒來氣色透亮有光澤"
+            }
+          ],
+          "badge": "晚間黃金修護 · 配合向上提拉手法效果加倍"
+        }
+      },
+      {
+        "type": "image",
         "src": "./assets/demo-cards/demo-skincare-technique.jpg",
         "label": "專櫃 Demo 手法",
         "cardOverlay": {
@@ -5378,6 +5576,36 @@
       },
       {
         "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "3 大填充抗皺成分\n一望即明點解撐得起",
+          "ingredients": [
+            {
+              "name": "微球透明質酸",
+              "tag": "即時填充",
+              "fn": "滲入紋理遇水膨脹成微網",
+              "eff": "即時撐起法令紋、眼袋及乾紋"
+            },
+            {
+              "name": "六胜肽複合物",
+              "tag": "撫平動態紋",
+              "fn": "溫和放鬆肌肉微張力",
+              "eff": "柔化表情紋，緊緻同時唔僵硬"
+            },
+            {
+              "name": "維他命 E ＋ 角鯊烷",
+              "tag": "鎖水打底",
+              "fn": "修護表層屏障鎖住水分",
+              "eff": "長效滋潤唔卡粉，妝前更貼服"
+            }
+          ],
+          "badge": "無需背書 · 照住同客逐個成分講解即明"
+        }
+      },
+      {
+        "type": "image",
         "src": "./assets/demo-cards/filler-card-3-technique.jpg",
         "label": "專櫃 Demo 手法",
         "cardOverlay": {
@@ -5444,6 +5672,36 @@
             "打開後續吸收通道，令精華面霜吸收力倍增"
           ],
           "badge": "專櫃手背 30 秒實測即時見效"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "溫和淨化角質成分\n去黃提亮唔傷皮膚",
+          "ingredients": [
+            {
+              "name": "微米植物纖維酵素",
+              "tag": "溫和代謝",
+              "fn": "軟化並吸附老廢角質與油脂",
+              "eff": "清走暗沉粗糙，毛孔即時清爽"
+            },
+            {
+              "name": "蘆薈 ＋ 洋甘菊精華",
+              "tag": "舒緩鎮靜",
+              "fn": "去角質同時安撫肌膚表層",
+              "eff": "唔繃緊唔泛紅，敏弱肌亦適用"
+            },
+            {
+              "name": "小分子保濕甘油",
+              "tag": "導入打底",
+              "fn": "打開後續吸收通道並補水",
+              "eff": "用後搽精華同面霜吸收倍增"
+            }
+          ],
+          "badge": "每週 1–2 次 · 幫後續護膚品打開吸收大門"
         }
       },
       {
@@ -5531,6 +5789,36 @@
       },
       {
         "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "日間水光防護成分\n全日保濕唔笠唔暗沉",
+          "ingredients": [
+            {
+              "name": "植物抗氧複合物",
+              "tag": "日間防護",
+              "fn": "於肌表形成透氣抗氧保護膜",
+              "eff": "抵禦冷氣乾燥與日間暗沉黃氣"
+            },
+            {
+              "name": "神經醯胺 ＋ 角鯊烷",
+              "tag": "鎖水修護",
+              "fn": "填補角質間隙減少水分流失",
+              "eff": "全日維持柔軟彈嫩，上妝更貼服"
+            },
+            {
+              "name": "小分子透明質酸",
+              "tag": "清透保濕",
+              "fn": "長效抓水唔厚重唔黏膩",
+              "eff": "清爽水潤，男女四季都啱用"
+            }
+          ],
+          "badge": "日間必備 · 鎖水＋防護一步完成"
+        }
+      },
+      {
+        "type": "image",
         "src": "./assets/demo-cards/demo-skincare-technique.jpg",
         "label": "專櫃 Demo 手法",
         "cardOverlay": {
@@ -5598,6 +5886,36 @@
             "第二朝起身摸落軟滑有光澤，上妝更貼服"
           ],
           "badge": "晚間密集抗老修護核心"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "夜間深層修護成分\n瞓住覺幫肌底充膠原",
+          "ingredients": [
+            {
+              "name": "活性勝肽 ＋ 膠原精萃",
+              "tag": "緊緻彈力",
+              "fn": "把握夜間黃金修護期支撐肌底",
+              "eff": "改善鬆弛細紋，翌朝輪廓更緊緻"
+            },
+            {
+              "name": "乳木果油 ＋ 植物角鯊烷",
+              "tag": "深層滋養",
+              "fn": "形成豐潤鎖水膜修補日間損耗",
+              "eff": "起身摸落軟滑飽滿，告別乾紋"
+            },
+            {
+              "name": "維他命 E ＋ 煙醯胺",
+              "tag": "提亮修護",
+              "fn": "改善疲態暗啞與膚色不均",
+              "eff": "一覺醒來氣色透亮有光澤"
+            }
+          ],
+          "badge": "晚間黃金修護 · 配合向上提拉手法效果加倍"
         }
       },
       {
@@ -5673,6 +5991,36 @@
       },
       {
         "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "高活性亮白抗氧成分\n擊退暗沉蠟黃",
+          "ingredients": [
+            {
+              "name": "高純度穩定維他命 C",
+              "tag": "抗氧提亮",
+              "fn": "中和自由基、抑制暗沉形成",
+              "eff": "均勻膚色，肌膚重現透亮光澤"
+            },
+            {
+              "name": "維他命 E ＋ 阿魏酸",
+              "tag": "協同防護",
+              "fn": "穩定維 C 活性並加強抗氧網",
+              "eff": "全日抵禦紫外線與環境氧化"
+            },
+            {
+              "name": "透明質酸保濕因子",
+              "tag": "水潤不刺激",
+              "fn": "深層補水緩衝高活性成分",
+              "eff": "透亮同時保持水嫩柔滑唔拔乾"
+            }
+          ],
+          "badge": "早晚適用 · 日間配防曬亮白效果更顯著"
+        }
+      },
+      {
+        "type": "image",
         "src": "./assets/demo-cards/demo-skincare-technique.jpg",
         "label": "專櫃 Demo 手法",
         "cardOverlay": {
@@ -5734,6 +6082,36 @@
             "質地絲滑秒吸收，搽完即刻透出自然健康光澤"
           ],
           "badge": "日間保濕＋妝前打底首選"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "日間水光防護成分\n全日保濕唔笠唔暗沉",
+          "ingredients": [
+            {
+              "name": "植物抗氧複合物",
+              "tag": "日間防護",
+              "fn": "於肌表形成透氣抗氧保護膜",
+              "eff": "抵禦冷氣乾燥與日間暗沉黃氣"
+            },
+            {
+              "name": "神經醯胺 ＋ 角鯊烷",
+              "tag": "鎖水修護",
+              "fn": "填補角質間隙減少水分流失",
+              "eff": "全日維持柔軟彈嫩，上妝更貼服"
+            },
+            {
+              "name": "小分子透明質酸",
+              "tag": "清透保濕",
+              "fn": "長效抓水唔厚重唔黏膩",
+              "eff": "清爽水潤，男女四季都啱用"
+            }
+          ],
+          "badge": "日間必備 · 鎖水＋防護一步完成"
         }
       },
       {
@@ -5803,6 +6181,36 @@
       },
       {
         "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "眼周微循環緊緻成分\n專攻黑眼圈、眼袋細紋",
+          "ingredients": [
+            {
+              "name": "眼周緊緻勝肽",
+              "tag": "淡化細紋",
+              "fn": "支撐薄弱眼周肌底彈性結構",
+              "eff": "減淡乾紋魚尾紋，雙眼更有神"
+            },
+            {
+              "name": "咖啡因 ＋ 植物微循環精萃",
+              "tag": "去浮腫黑眼圈",
+              "fn": "促進眼周循環、改善暗沉積聚",
+              "eff": "舒緩熬夜浮腫泡泡眼與熊貓眼"
+            },
+            {
+              "name": "微分子透明質酸",
+              "tag": "輕盈保濕",
+              "fn": "瞬間補水而唔會起油脂粒",
+              "eff": "眼周平滑水潤，遮瑕唔再卡紋"
+            }
+          ],
+          "badge": "無名指輕點眼周 · 早晚使用零負擔"
+        }
+      },
+      {
+        "type": "image",
         "src": "./assets/demo-cards/filler-card-3-technique.jpg",
         "label": "專櫃 Demo 手法",
         "cardOverlay": {
@@ -5864,6 +6272,36 @@
             "為後續精華同面霜打好底，吸收效果事半功倍"
           ],
           "badge": "每日護膚第 1 步關鍵打底"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "微米補水調理成分\n先濕潤再放大吸收",
+          "ingredients": [
+            {
+              "name": "多重透明質酸",
+              "tag": "深層補水",
+              "fn": "微米分子迅速滲透角質層",
+              "eff": "即時舒緩乾燥繃緊，肌膚水潤飽滿"
+            },
+            {
+              "name": "金縷梅與植物舒緩精華",
+              "tag": "收斂調理",
+              "fn": "平衡水油分泌、細緻毛孔紋理",
+              "eff": "膚質更平滑清透，減少出油暗粒"
+            },
+            {
+              "name": "維他命 B5（泛醇）",
+              "tag": "強化屏障",
+              "fn": "軟化角質並鎖住表層水分",
+              "eff": "提升後續精華與面霜滲透效率"
+            }
+          ],
+          "badge": "潔面後第一步 · 輕拍 2 層即時打造水光肌底"
         }
       },
       {
@@ -5939,6 +6377,36 @@
       },
       {
         "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "日間水光防護成分\n全日保濕唔笠唔暗沉",
+          "ingredients": [
+            {
+              "name": "植物抗氧複合物",
+              "tag": "日間防護",
+              "fn": "於肌表形成透氣抗氧保護膜",
+              "eff": "抵禦冷氣乾燥與日間暗沉黃氣"
+            },
+            {
+              "name": "神經醯胺 ＋ 角鯊烷",
+              "tag": "鎖水修護",
+              "fn": "填補角質間隙減少水分流失",
+              "eff": "全日維持柔軟彈嫩，上妝更貼服"
+            },
+            {
+              "name": "小分子透明質酸",
+              "tag": "清透保濕",
+              "fn": "長效抓水唔厚重唔黏膩",
+              "eff": "清爽水潤，男女四季都啱用"
+            }
+          ],
+          "badge": "日間必備 · 鎖水＋防護一步完成"
+        }
+      },
+      {
+        "type": "image",
         "src": "./assets/demo-cards/demo-skincare-technique.jpg",
         "label": "專櫃 Demo 手法",
         "cardOverlay": {
@@ -6004,6 +6472,36 @@
       },
       {
         "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "眼周微循環緊緻成分\n專攻黑眼圈、眼袋細紋",
+          "ingredients": [
+            {
+              "name": "眼周緊緻勝肽",
+              "tag": "淡化細紋",
+              "fn": "支撐薄弱眼周肌底彈性結構",
+              "eff": "減淡乾紋魚尾紋，雙眼更有神"
+            },
+            {
+              "name": "咖啡因 ＋ 植物微循環精萃",
+              "tag": "去浮腫黑眼圈",
+              "fn": "促進眼周循環、改善暗沉積聚",
+              "eff": "舒緩熬夜浮腫泡泡眼與熊貓眼"
+            },
+            {
+              "name": "微分子透明質酸",
+              "tag": "輕盈保濕",
+              "fn": "瞬間補水而唔會起油脂粒",
+              "eff": "眼周平滑水潤，遮瑕唔再卡紋"
+            }
+          ],
+          "badge": "無名指輕點眼周 · 早晚使用零負擔"
+        }
+      },
+      {
+        "type": "image",
         "src": "./assets/demo-cards/filler-card-3-technique.jpg",
         "label": "專櫃 Demo 手法",
         "cardOverlay": {
@@ -6065,6 +6563,36 @@
             "為後續精華同面霜打好底，吸收效果事半功倍"
           ],
           "badge": "每日護膚第 1 步關鍵打底"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "微米補水調理成分\n先濕潤再放大吸收",
+          "ingredients": [
+            {
+              "name": "多重透明質酸",
+              "tag": "深層補水",
+              "fn": "微米分子迅速滲透角質層",
+              "eff": "即時舒緩乾燥繃緊，肌膚水潤飽滿"
+            },
+            {
+              "name": "金縷梅與植物舒緩精華",
+              "tag": "收斂調理",
+              "fn": "平衡水油分泌、細緻毛孔紋理",
+              "eff": "膚質更平滑清透，減少出油暗粒"
+            },
+            {
+              "name": "維他命 B5（泛醇）",
+              "tag": "強化屏障",
+              "fn": "軟化角質並鎖住表層水分",
+              "eff": "提升後續精華與面霜滲透效率"
+            }
+          ],
+          "badge": "潔面後第一步 · 輕拍 2 層即時打造水光肌底"
         }
       },
       {
@@ -6140,6 +6668,36 @@
       },
       {
         "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "日間水光防護成分\n全日保濕唔笠唔暗沉",
+          "ingredients": [
+            {
+              "name": "植物抗氧複合物",
+              "tag": "日間防護",
+              "fn": "於肌表形成透氣抗氧保護膜",
+              "eff": "抵禦冷氣乾燥與日間暗沉黃氣"
+            },
+            {
+              "name": "神經醯胺 ＋ 角鯊烷",
+              "tag": "鎖水修護",
+              "fn": "填補角質間隙減少水分流失",
+              "eff": "全日維持柔軟彈嫩，上妝更貼服"
+            },
+            {
+              "name": "小分子透明質酸",
+              "tag": "清透保濕",
+              "fn": "長效抓水唔厚重唔黏膩",
+              "eff": "清爽水潤，男女四季都啱用"
+            }
+          ],
+          "badge": "日間必備 · 鎖水＋防護一步完成"
+        }
+      },
+      {
+        "type": "image",
         "src": "./assets/demo-cards/demo-skincare-technique.jpg",
         "label": "專櫃 Demo 手法",
         "cardOverlay": {
@@ -6201,6 +6759,36 @@
             "為後續精華同面霜打好底，吸收效果事半功倍"
           ],
           "badge": "每日護膚第 1 步關鍵打底"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "微米補水調理成分\n先濕潤再放大吸收",
+          "ingredients": [
+            {
+              "name": "多重透明質酸",
+              "tag": "深層補水",
+              "fn": "微米分子迅速滲透角質層",
+              "eff": "即時舒緩乾燥繃緊，肌膚水潤飽滿"
+            },
+            {
+              "name": "水解膠原蛋白",
+              "tag": "收斂調理",
+              "fn": "平衡水油分泌、細緻毛孔紋理",
+              "eff": "膚質更平滑清透，減少出油暗粒"
+            },
+            {
+              "name": "維他命 B5（泛醇）",
+              "tag": "強化屏障",
+              "fn": "軟化角質並鎖住表層水分",
+              "eff": "提升後續精華與面霜滲透效率"
+            }
+          ],
+          "badge": "潔面後第一步 · 輕拍 2 層即時打造水光肌底"
         }
       },
       {
@@ -6276,6 +6864,36 @@
       },
       {
         "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "日間水光防護成分\n全日保濕唔笠唔暗沉",
+          "ingredients": [
+            {
+              "name": "植物抗氧複合物",
+              "tag": "日間防護",
+              "fn": "於肌表形成透氣抗氧保護膜",
+              "eff": "抵禦冷氣乾燥與日間暗沉黃氣"
+            },
+            {
+              "name": "神經醯胺 ＋ 角鯊烷",
+              "tag": "鎖水修護",
+              "fn": "填補角質間隙減少水分流失",
+              "eff": "全日維持柔軟彈嫩，上妝更貼服"
+            },
+            {
+              "name": "小分子透明質酸",
+              "tag": "清透保濕",
+              "fn": "長效抓水唔厚重唔黏膩",
+              "eff": "清爽水潤，男女四季都啱用"
+            }
+          ],
+          "badge": "日間必備 · 鎖水＋防護一步完成"
+        }
+      },
+      {
+        "type": "image",
         "src": "./assets/demo-cards/demo-skincare-technique.jpg",
         "label": "專櫃 Demo 手法",
         "cardOverlay": {
@@ -6337,6 +6955,36 @@
             "質地絲滑秒吸收，搽完即刻透出自然健康光澤"
           ],
           "badge": "日間保濕＋妝前打底首選"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "日間水光防護成分\n全日保濕唔笠唔暗沉",
+          "ingredients": [
+            {
+              "name": "白珍珠煥亮微粉",
+              "tag": "日間防護",
+              "fn": "於肌表形成透氣抗氧保護膜",
+              "eff": "抵禦冷氣乾燥與日間暗沉黃氣"
+            },
+            {
+              "name": "神經醯胺 ＋ 角鯊烷",
+              "tag": "鎖水修護",
+              "fn": "填補角質間隙減少水分流失",
+              "eff": "全日維持柔軟彈嫩，上妝更貼服"
+            },
+            {
+              "name": "小分子透明質酸",
+              "tag": "清透保濕",
+              "fn": "長效抓水唔厚重唔黏膩",
+              "eff": "清爽水潤，男女四季都啱用"
+            }
+          ],
+          "badge": "日間必備 · 鎖水＋防護一步完成"
         }
       },
       {
@@ -6412,6 +7060,36 @@
       },
       {
         "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "夜間深層修護成分\n瞓住覺幫肌底充膠原",
+          "ingredients": [
+            {
+              "name": "活性勝肽 ＋ 膠原精萃",
+              "tag": "緊緻彈力",
+              "fn": "把握夜間黃金修護期支撐肌底",
+              "eff": "改善鬆弛細紋，翌朝輪廓更緊緻"
+            },
+            {
+              "name": "乳木果油 ＋ 植物角鯊烷",
+              "tag": "深層滋養",
+              "fn": "形成豐潤鎖水膜修補日間損耗",
+              "eff": "起身摸落軟滑飽滿，告別乾紋"
+            },
+            {
+              "name": "維他命 E ＋ 煙醯胺",
+              "tag": "提亮修護",
+              "fn": "改善疲態暗啞與膚色不均",
+              "eff": "一覺醒來氣色透亮有光澤"
+            }
+          ],
+          "badge": "晚間黃金修護 · 配合向上提拉手法效果加倍"
+        }
+      },
+      {
+        "type": "image",
         "src": "./assets/demo-cards/demo-skincare-technique.jpg",
         "label": "專櫃 Demo 手法",
         "cardOverlay": {
@@ -6483,6 +7161,36 @@
       },
       {
         "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "高活性亮白抗氧成分\n擊退暗沉蠟黃",
+          "ingredients": [
+            {
+              "name": "高純度穩定維他命 C",
+              "tag": "抗氧提亮",
+              "fn": "中和自由基、抑制暗沉形成",
+              "eff": "均勻膚色，肌膚重現透亮光澤"
+            },
+            {
+              "name": "維他命 E ＋ 阿魏酸",
+              "tag": "協同防護",
+              "fn": "穩定維 C 活性並加強抗氧網",
+              "eff": "全日抵禦紫外線與環境氧化"
+            },
+            {
+              "name": "透明質酸保濕因子",
+              "tag": "水潤不刺激",
+              "fn": "深層補水緩衝高活性成分",
+              "eff": "透亮同時保持水嫩柔滑唔拔乾"
+            }
+          ],
+          "badge": "早晚適用 · 日間配防曬亮白效果更顯著"
+        }
+      },
+      {
+        "type": "image",
         "src": "./assets/demo-cards/demo-skincare-technique.jpg",
         "label": "專櫃 Demo 手法",
         "cardOverlay": {
@@ -6543,6 +7251,36 @@
             "打開後續吸收通道，令精華面霜吸收力倍增"
           ],
           "badge": "專櫃手背 30 秒實測即時見效"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "溫和淨膚煥亮成分\n洗得乾淨又唔會緊繃",
+          "ingredients": [
+            {
+              "name": "胺基酸溫和潔淨因子",
+              "tag": "深層潔淨",
+              "fn": "細緻泡沫帶走油脂污垢與殘妝",
+              "eff": "毛孔乾淨清爽，唔會洗走天然皮脂"
+            },
+            {
+              "name": "白珍珠 ／ 植物亮白精萃",
+              "tag": "洗出透亮",
+              "fn": "潔面同時溫和提亮暗沉角質",
+              "eff": "洗完面唔暗啞，即時白淨有光澤"
+            },
+            {
+              "name": "甘油 ＋ 蘆薈保濕精華",
+              "tag": "水潤舒緩",
+              "fn": "鎖住水分保持肌表柔軟度",
+              "eff": "洗後水嫩唔繃緊，敏弱肌都安心"
+            }
+          ],
+          "badge": "早晚潔面第一步 · 溫和不刺激"
         }
       },
       {
@@ -6612,6 +7350,36 @@
       },
       {
         "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "日間水光防護成分\n全日保濕唔笠唔暗沉",
+          "ingredients": [
+            {
+              "name": "白珍珠煥亮微粉",
+              "tag": "日間防護",
+              "fn": "於肌表形成透氣抗氧保護膜",
+              "eff": "抵禦冷氣乾燥與日間暗沉黃氣"
+            },
+            {
+              "name": "神經醯胺 ＋ 角鯊烷",
+              "tag": "鎖水修護",
+              "fn": "填補角質間隙減少水分流失",
+              "eff": "全日維持柔軟彈嫩，上妝更貼服"
+            },
+            {
+              "name": "小分子透明質酸",
+              "tag": "清透保濕",
+              "fn": "長效抓水唔厚重唔黏膩",
+              "eff": "清爽水潤，男女四季都啱用"
+            }
+          ],
+          "badge": "日間必備 · 鎖水＋防護一步完成"
+        }
+      },
+      {
+        "type": "image",
         "src": "./assets/demo-cards/demo-skincare-technique.jpg",
         "label": "專櫃 Demo 手法",
         "cardOverlay": {
@@ -6673,6 +7441,36 @@
             "質地絲滑秒吸收，搽完即刻透出自然健康光澤"
           ],
           "badge": "日間保濕＋妝前打底首選"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "日間水光防護成分\n全日保濕唔笠唔暗沉",
+          "ingredients": [
+            {
+              "name": "白珍珠煥亮微粉",
+              "tag": "日間防護",
+              "fn": "於肌表形成透氣抗氧保護膜",
+              "eff": "抵禦冷氣乾燥與日間暗沉黃氣"
+            },
+            {
+              "name": "神經醯胺 ＋ 角鯊烷",
+              "tag": "鎖水修護",
+              "fn": "填補角質間隙減少水分流失",
+              "eff": "全日維持柔軟彈嫩，上妝更貼服"
+            },
+            {
+              "name": "小分子透明質酸",
+              "tag": "清透保濕",
+              "fn": "長效抓水唔厚重唔黏膩",
+              "eff": "清爽水潤，男女四季都啱用"
+            }
+          ],
+          "badge": "日間必備 · 鎖水＋防護一步完成"
         }
       },
       {
@@ -6742,6 +7540,36 @@
       },
       {
         "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "高濃膠原彈力成分\n由底層撐起飽滿輪廓",
+          "ingredients": [
+            {
+              "name": "小分子水解膠原蛋白",
+              "tag": "深層彈力",
+              "fn": "細分子更易滲透補充肌底支撐",
+              "eff": "提升蘋果肌飽滿度與肌膚回彈力"
+            },
+            {
+              "name": "多重緊緻勝肽",
+              "tag": "輪廓提拉",
+              "fn": "協同強化彈性纖維網狀結構",
+              "eff": "改善鬆弛下垂，下顎線更清晰"
+            },
+            {
+              "name": "透明質酸 ＋ 泛醇 B5",
+              "tag": "水潤傳導",
+              "fn": "長效鎖水並提升儀器／吸收滑度",
+              "eff": "肌膚即刻水亮緊緻，彈性肉眼可見"
+            }
+          ],
+          "badge": "高濃縮精華 · 單用或配 DUALSONIC 儀器效果倍增"
+        }
+      },
+      {
+        "type": "image",
         "src": "./assets/demo-cards/demo-skincare-technique.jpg",
         "label": "專櫃 Demo 手法",
         "cardOverlay": {
@@ -6803,6 +7631,36 @@
             "敷完 10 分鐘即時呈現專櫃級水光透亮感"
           ],
           "badge": "每週 1–2 次居家奢華 SPA"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "溫熱溶融導入成分\n打開毛孔深層滋養",
+          "ingredients": [
+            {
+              "name": "親膚溫感溶融複合物",
+              "tag": "溫潤開孔",
+              "fn": "接觸肌膚微微發熱軟化毛孔",
+              "eff": "加速循環，令精華成分深入肌底"
+            },
+            {
+              "name": "膠原蛋白 ＋ 植物精萃",
+              "tag": "密集修護",
+              "fn": "於毛孔打開時密集注入養分",
+              "eff": "敷完即刻柔滑透亮，倦容一掃而空"
+            },
+            {
+              "name": "天然礦物舒緩精華",
+              "tag": "細緻毛孔",
+              "fn": "洗淨後收斂平衡水油狀態",
+              "eff": "膚質細滑如做完專櫃 Facial"
+            }
+          ],
+          "badge": "每週 1–2 次 · 屋企 10 分鐘享受專櫃級 Spa"
         }
       },
       {
@@ -6873,6 +7731,36 @@
             "透明質酸微球＋胜肽協同，緊緻同時保持自然表情"
           ],
           "badge": "專櫃現場 60 秒半臉實測首選"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "3 大填充抗皺成分\n一望即明點解撐得起",
+          "ingredients": [
+            {
+              "name": "微球透明質酸",
+              "tag": "即時填充",
+              "fn": "滲入紋理遇水膨脹成微網",
+              "eff": "即時撐起法令紋、眼袋及乾紋"
+            },
+            {
+              "name": "六胜肽複合物",
+              "tag": "撫平動態紋",
+              "fn": "溫和放鬆肌肉微張力",
+              "eff": "柔化表情紋，緊緻同時唔僵硬"
+            },
+            {
+              "name": "維他命 E ＋ 角鯊烷",
+              "tag": "鎖水打底",
+              "fn": "修護表層屏障鎖住水分",
+              "eff": "長效滋潤唔卡粉，妝前更貼服"
+            }
+          ],
+          "badge": "無需背書 · 照住同客逐個成分講解即明"
         }
       },
       {
@@ -6960,6 +7848,36 @@
       },
       {
         "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "夜間深層修護成分\n瞓住覺幫肌底充膠原",
+          "ingredients": [
+            {
+              "name": "活性勝肽 ＋ 膠原精萃",
+              "tag": "緊緻彈力",
+              "fn": "把握夜間黃金修護期支撐肌底",
+              "eff": "改善鬆弛細紋，翌朝輪廓更緊緻"
+            },
+            {
+              "name": "乳木果油 ＋ 植物角鯊烷",
+              "tag": "深層滋養",
+              "fn": "形成豐潤鎖水膜修補日間損耗",
+              "eff": "起身摸落軟滑飽滿，告別乾紋"
+            },
+            {
+              "name": "維他命 E ＋ 煙醯胺",
+              "tag": "提亮修護",
+              "fn": "改善疲態暗啞與膚色不均",
+              "eff": "一覺醒來氣色透亮有光澤"
+            }
+          ],
+          "badge": "晚間黃金修護 · 配合向上提拉手法效果加倍"
+        }
+      },
+      {
+        "type": "image",
         "src": "./assets/demo-cards/demo-skincare-technique.jpg",
         "label": "專櫃 Demo 手法",
         "cardOverlay": {
@@ -7031,6 +7949,36 @@
       },
       {
         "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "高活性亮白抗氧成分\n擊退暗沉蠟黃",
+          "ingredients": [
+            {
+              "name": "高純度穩定維他命 C",
+              "tag": "抗氧提亮",
+              "fn": "中和自由基、抑制暗沉形成",
+              "eff": "均勻膚色，肌膚重現透亮光澤"
+            },
+            {
+              "name": "維他命 E ＋ 阿魏酸",
+              "tag": "協同防護",
+              "fn": "穩定維 C 活性並加強抗氧網",
+              "eff": "全日抵禦紫外線與環境氧化"
+            },
+            {
+              "name": "透明質酸保濕因子",
+              "tag": "水潤不刺激",
+              "fn": "深層補水緩衝高活性成分",
+              "eff": "透亮同時保持水嫩柔滑唔拔乾"
+            }
+          ],
+          "badge": "早晚適用 · 日間配防曬亮白效果更顯著"
+        }
+      },
+      {
+        "type": "image",
         "src": "./assets/demo-cards/demo-skincare-technique.jpg",
         "label": "專櫃 Demo 手法",
         "cardOverlay": {
@@ -7091,6 +8039,36 @@
             "同時促進膠原活力，提亮兼顧彈嫩細緻"
           ],
           "badge": "暗沉蠟黃肌必備提亮精華"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "高活性亮白抗氧成分\n擊退暗沉蠟黃",
+          "ingredients": [
+            {
+              "name": "高純度穩定維他命 C",
+              "tag": "抗氧提亮",
+              "fn": "中和自由基、抑制暗沉形成",
+              "eff": "均勻膚色，肌膚重現透亮光澤"
+            },
+            {
+              "name": "維他命 E ＋ 阿魏酸",
+              "tag": "協同防護",
+              "fn": "穩定維 C 活性並加強抗氧網",
+              "eff": "全日抵禦紫外線與環境氧化"
+            },
+            {
+              "name": "透明質酸保濕因子",
+              "tag": "水潤不刺激",
+              "fn": "深層補水緩衝高活性成分",
+              "eff": "透亮同時保持水嫩柔滑唔拔乾"
+            }
+          ],
+          "badge": "早晚適用 · 日間配防曬亮白效果更顯著"
         }
       },
       {
@@ -7159,6 +8137,36 @@
       },
       {
         "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "溫和淨膚煥亮成分\n洗得乾淨又唔會緊繃",
+          "ingredients": [
+            {
+              "name": "胺基酸溫和潔淨因子",
+              "tag": "深層潔淨",
+              "fn": "細緻泡沫帶走油脂污垢與殘妝",
+              "eff": "毛孔乾淨清爽，唔會洗走天然皮脂"
+            },
+            {
+              "name": "白珍珠 ／ 植物亮白精萃",
+              "tag": "洗出透亮",
+              "fn": "潔面同時溫和提亮暗沉角質",
+              "eff": "洗完面唔暗啞，即時白淨有光澤"
+            },
+            {
+              "name": "甘油 ＋ 蘆薈保濕精華",
+              "tag": "水潤舒緩",
+              "fn": "鎖住水分保持肌表柔軟度",
+              "eff": "洗後水嫩唔繃緊，敏弱肌都安心"
+            }
+          ],
+          "badge": "早晚潔面第一步 · 溫和不刺激"
+        }
+      },
+      {
+        "type": "image",
         "src": "./assets/demo-cards/demo-skincare-technique.jpg",
         "label": "專櫃 Demo 手法",
         "cardOverlay": {
@@ -7219,6 +8227,36 @@
             "敷完 10 分鐘即時呈現專櫃級水光透亮感"
           ],
           "badge": "每週 1–2 次居家奢華 SPA"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "溫熱溶融導入成分\n打開毛孔深層滋養",
+          "ingredients": [
+            {
+              "name": "天然火山礦物溫熱因子",
+              "tag": "溫潤開孔",
+              "fn": "接觸肌膚微微發熱軟化毛孔",
+              "eff": "加速循環，令精華成分深入肌底"
+            },
+            {
+              "name": "膠原蛋白 ＋ 植物精萃",
+              "tag": "密集修護",
+              "fn": "於毛孔打開時密集注入養分",
+              "eff": "敷完即刻柔滑透亮，倦容一掃而空"
+            },
+            {
+              "name": "天然礦物舒緩精華",
+              "tag": "細緻毛孔",
+              "fn": "洗淨後收斂平衡水油狀態",
+              "eff": "膚質細滑如做完專櫃 Facial"
+            }
+          ],
+          "badge": "每週 1–2 次 · 屋企 10 分鐘享受專櫃級 Spa"
         }
       },
       {
@@ -7292,6 +8330,36 @@
       },
       {
         "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "夜間深層修護成分\n瞓住覺幫肌底充膠原",
+          "ingredients": [
+            {
+              "name": "活性勝肽 ＋ 膠原精萃",
+              "tag": "緊緻彈力",
+              "fn": "把握夜間黃金修護期支撐肌底",
+              "eff": "改善鬆弛細紋，翌朝輪廓更緊緻"
+            },
+            {
+              "name": "乳木果油 ＋ 植物角鯊烷",
+              "tag": "深層滋養",
+              "fn": "形成豐潤鎖水膜修補日間損耗",
+              "eff": "起身摸落軟滑飽滿，告別乾紋"
+            },
+            {
+              "name": "維他命 E ＋ 煙醯胺",
+              "tag": "提亮修護",
+              "fn": "改善疲態暗啞與膚色不均",
+              "eff": "一覺醒來氣色透亮有光澤"
+            }
+          ],
+          "badge": "晚間黃金修護 · 配合向上提拉手法效果加倍"
+        }
+      },
+      {
+        "type": "image",
         "src": "./assets/demo-cards/demo-skincare-technique.jpg",
         "label": "專櫃 Demo 手法",
         "cardOverlay": {
@@ -7353,6 +8421,36 @@
             "一套搞掂早晚完整流程，客人返屋企即刻識用"
           ],
           "badge": "專櫃最受歡迎全效配搭方案"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "全套協同核心成分\n1＋1＞2 完整護膚閉環",
+          "ingredients": [
+            {
+              "name": "透明質酸 ＋ B5 導入系統",
+              "tag": "第一步補水",
+              "fn": "先軟化角質、打開肌底吸收通道",
+              "eff": "令後續高濃度精華吸收率大幅提升"
+            },
+            {
+              "name": "活性勝肽 ＋ 膠原複合物",
+              "tag": "核心抗老",
+              "fn": "針對細紋、鬆弛與暗沉精準修護",
+              "eff": "緊緻輪廓、提亮膚色，效果更持久"
+            },
+            {
+              "name": "角鯊烷 ＋ 抗氧鎖水屏障",
+              "tag": "封存養分",
+              "fn": "於表層形成透氣保護膜鎖住精華",
+              "eff": "全天候水嫩飽滿，專櫃組合最抵買"
+            }
+          ],
+          "badge": "全套配搭用齊 · 成分互補唔會打架"
         }
       },
       {
@@ -7422,6 +8520,36 @@
       },
       {
         "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "全套協同核心成分\n1＋1＞2 完整護膚閉環",
+          "ingredients": [
+            {
+              "name": "透明質酸 ＋ B5 導入系統",
+              "tag": "第一步補水",
+              "fn": "先軟化角質、打開肌底吸收通道",
+              "eff": "令後續高濃度精華吸收率大幅提升"
+            },
+            {
+              "name": "活性勝肽 ＋ 膠原複合物",
+              "tag": "核心抗老",
+              "fn": "針對細紋、鬆弛與暗沉精準修護",
+              "eff": "緊緻輪廓、提亮膚色，效果更持久"
+            },
+            {
+              "name": "角鯊烷 ＋ 抗氧鎖水屏障",
+              "tag": "封存養分",
+              "fn": "於表層形成透氣保護膜鎖住精華",
+              "eff": "全天候水嫩飽滿，專櫃組合最抵買"
+            }
+          ],
+          "badge": "全套配搭用齊 · 成分互補唔會打架"
+        }
+      },
+      {
+        "type": "image",
         "src": "./assets/demo-cards/demo-skincare-technique.jpg",
         "label": "專櫃 Demo 手法",
         "cardOverlay": {
@@ -7483,6 +8611,36 @@
             "一套搞掂早晚完整流程，客人返屋企即刻識用"
           ],
           "badge": "專櫃最受歡迎全效配搭方案"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "全套協同核心成分\n1＋1＞2 完整護膚閉環",
+          "ingredients": [
+            {
+              "name": "透明質酸 ＋ B5 導入系統",
+              "tag": "第一步補水",
+              "fn": "先軟化角質、打開肌底吸收通道",
+              "eff": "令後續高濃度精華吸收率大幅提升"
+            },
+            {
+              "name": "活性勝肽 ＋ 膠原複合物",
+              "tag": "核心抗老",
+              "fn": "針對細紋、鬆弛與暗沉精準修護",
+              "eff": "緊緻輪廓、提亮膚色，效果更持久"
+            },
+            {
+              "name": "角鯊烷 ＋ 抗氧鎖水屏障",
+              "tag": "封存養分",
+              "fn": "於表層形成透氣保護膜鎖住精華",
+              "eff": "全天候水嫩飽滿，專櫃組合最抵買"
+            }
+          ],
+          "badge": "全套配搭用齊 · 成分互補唔會打架"
         }
       },
       {
@@ -7552,6 +8710,36 @@
       },
       {
         "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "全套協同核心成分\n1＋1＞2 完整護膚閉環",
+          "ingredients": [
+            {
+              "name": "透明質酸 ＋ B5 導入系統",
+              "tag": "第一步補水",
+              "fn": "先軟化角質、打開肌底吸收通道",
+              "eff": "令後續高濃度精華吸收率大幅提升"
+            },
+            {
+              "name": "活性勝肽 ＋ 膠原複合物",
+              "tag": "核心抗老",
+              "fn": "針對細紋、鬆弛與暗沉精準修護",
+              "eff": "緊緻輪廓、提亮膚色，效果更持久"
+            },
+            {
+              "name": "角鯊烷 ＋ 抗氧鎖水屏障",
+              "tag": "封存養分",
+              "fn": "於表層形成透氣保護膜鎖住精華",
+              "eff": "全天候水嫩飽滿，專櫃組合最抵買"
+            }
+          ],
+          "badge": "全套配搭用齊 · 成分互補唔會打架"
+        }
+      },
+      {
+        "type": "image",
         "src": "./assets/demo-cards/demo-skincare-technique.jpg",
         "label": "專櫃 Demo 手法",
         "cardOverlay": {
@@ -7612,6 +8800,36 @@
             "一套搞掂早晚完整流程，客人返屋企即刻識用"
           ],
           "badge": "專櫃最受歡迎全效配搭方案"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "全套協同核心成分\n1＋1＞2 完整護膚閉環",
+          "ingredients": [
+            {
+              "name": "透明質酸 ＋ B5 導入系統",
+              "tag": "第一步補水",
+              "fn": "先軟化角質、打開肌底吸收通道",
+              "eff": "令後續高濃度精華吸收率大幅提升"
+            },
+            {
+              "name": "活性勝肽 ＋ 膠原複合物",
+              "tag": "核心抗老",
+              "fn": "針對細紋、鬆弛與暗沉精準修護",
+              "eff": "緊緻輪廓、提亮膚色，效果更持久"
+            },
+            {
+              "name": "角鯊烷 ＋ 抗氧鎖水屏障",
+              "tag": "封存養分",
+              "fn": "於表層形成透氣保護膜鎖住精華",
+              "eff": "全天候水嫩飽滿，專櫃組合最抵買"
+            }
+          ],
+          "badge": "全套配搭用齊 · 成分互補唔會打架"
         }
       },
       {
@@ -7677,6 +8895,36 @@
             "一套搞掂早晚完整流程，客人返屋企即刻識用"
           ],
           "badge": "專櫃最受歡迎全效配搭方案"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "label": "核心成分與功效",
+        "cardOverlay": {
+          "kicker": "KEY INGREDIENTS · 核心成分與功效",
+          "title": "全套協同核心成分\n1＋1＞2 完整護膚閉環",
+          "ingredients": [
+            {
+              "name": "透明質酸 ＋ B5 導入系統",
+              "tag": "第一步補水",
+              "fn": "先軟化角質、打開肌底吸收通道",
+              "eff": "令後續高濃度精華吸收率大幅提升"
+            },
+            {
+              "name": "活性勝肽 ＋ 膠原複合物",
+              "tag": "核心抗老",
+              "fn": "針對細紋、鬆弛與暗沉精準修護",
+              "eff": "緊緻輪廓、提亮膚色，效果更持久"
+            },
+            {
+              "name": "角鯊烷 ＋ 抗氧鎖水屏障",
+              "tag": "封存養分",
+              "fn": "於表層形成透氣保護膜鎖住精華",
+              "eff": "全天候水嫩飽滿，專櫃組合最抵買"
+            }
+          ],
+          "badge": "全套配搭用齊 · 成分互補唔會打架"
         }
       },
       {
@@ -8653,6 +9901,7 @@
               <div class="lux-card-kicker">${tr(s.cardOverlay.kicker || "")}</div>
               <h3 class="lux-card-title">${tr(s.cardOverlay.title || "").replace(/\n/g, "<br>")}</h3>
               ${Array.isArray(s.cardOverlay.points) ? `<ul class="lux-card-points">${s.cardOverlay.points.map(pt => `<li><span>${tr(pt)}</span></li>`).join("")}</ul>` : ""}
+              ${Array.isArray(s.cardOverlay.ingredients) ? `<ul class="lux-ing-list">${s.cardOverlay.ingredients.map(ing => `<li class="lux-ing-row"><div class="lux-ing-head"><span class="lux-ing-name">${tr(ing.name)}</span><span class="lux-ing-tag">${tr(ing.tag)}</span></div><p class="lux-ing-desc"><strong>${tr("作用")}：</strong>${tr(ing.fn)}　｜　<strong>${tr("功效")}：</strong>${tr(ing.eff)}</p></li>`).join("")}</ul>` : ""}
               ${s.cardOverlay.badge ? `<div class="lux-card-badge">${tr(s.cardOverlay.badge)}</div>` : ""}
             </div>
           </div>
