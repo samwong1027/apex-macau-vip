@@ -539,6 +539,88 @@
       -webkit-backdrop-filter: blur(8px);
       pointer-events: none;
     }
+    .lux-card-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 28px 28px 64px 60px;
+      background: linear-gradient(90deg, rgba(246, 242, 235, 0.94) 0%, rgba(246, 242, 235, 0.86) 48%, rgba(246, 242, 235, 0.18) 72%, rgba(246, 242, 235, 0) 86%);
+      pointer-events: none;
+      text-align: left;
+    }
+    .lux-card-inner {
+      max-width: 58%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lux-card-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9A7440;
+    }
+    .lux-card-kicker::before {
+      content: "";
+      width: 18px;
+      height: 1.5px;
+      background: #B8935A;
+      display: inline-block;
+    }
+    .lux-card-title {
+      font-size: clamp(20px, 2.2vw, 27px);
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.01em;
+      color: #1E1B18;
+      margin: 0;
+    }
+    .lux-card-points {
+      list-style: none;
+      margin: 4px 0 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .lux-card-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: #3A342D;
+    }
+    .lux-card-points li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #B8935A;
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+    .lux-card-badge {
+      align-self: flex-start;
+      margin-top: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #7D5B2B;
+      background: rgba(255, 252, 246, 0.86);
+      border: 1px solid rgba(184, 147, 90, 0.42);
+      box-shadow: 0 2px 10px rgba(30, 27, 24, 0.05);
+    }
 
     .swipe-hint {
       background: rgba(24, 24, 27, 0.72);
@@ -4621,571 +4703,3015 @@
     const BRANDS = ["全部澳門精選", "DUALSONIC", "AVINICHI", "NAPARA", "ELESQ", "DO-ENA", "LIONESSE", "CELESTOLITE", "精選套裝"];
 
     const DEFAULT_PRODUCTS = [
-      // === DUALSONIC 儀器 & 凝膠 ===
+  {
+    "id": "ds-max-alpha",
+    "brand": "DUALSONIC",
+    "tag": "澳門皇牌主打",
+    "name": "DUALSONIC Maximum Alpha",
+    "price": 11290,
+    "officialUsd": 1890,
+    "heroVideo": "./assets/video/dualsonic-maximum-loop.mp4",
+    "desc": "韓國專利雙層超聲波 HIFU＋RF 射頻＋微電流 7 合 1 旗艦美容儀，一機直達筋膜層提拉緊緻。",
+    "highlights": [
+      "雙層 HIFU 專利技術：同時照顧真皮層與 SMAS 筋膜層",
+      "7 合 1 全能模式：提拉、收毛孔、淡紋、導入精華",
+      "免換機頭設計：屋企 10 分鐘做到美容院級療程"
+    ],
+    "slides": [
       {
-        id: "ds-max-alpha", brand: "DUALSONIC", tag: "澳門皇牌主打",
-        name: "DUALSONIC Maximum Alpha", price: 11290, officialUsd: 1890,
-        heroVideo: "./assets/video/dualsonic-maximum-loop.mp4",
-        desc: "韓國專利雙層超聲波 HIFU＋RF 射頻＋微電流 7 合 1 旗艦美容儀，一機直達筋膜層提拉緊緻。",
-        highlights: ["雙層 HIFU 專利技術：同時照顧真皮層與 SMAS 筋膜層", "7 合 1 全能模式：提拉、收毛孔、淡紋、導入精華", "免換機頭設計：屋企 10 分鐘做到美容院級療程"],
-        slides: [
-          { type: "image", src: "./assets/clean/ds-maximum-alpha.png", label: "產品主圖" },
-          { type: "image", src: "./assets/consult/tc/consult-hifu-rf-depth.png", label: "3D 解構 · 雙層 HIFU 分層深度" },
-          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/01.jpg", label: "韓國雙星代言" },
-          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/02.jpg", label: "7 合 1 全能科技" },
-          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/03.jpg", label: "6 大智能模式" },
-          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/04.jpg", label: "無限發數免換頭" },
-          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/05.jpg", label: "深層皮膚結構" },
-          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/06.jpg", label: "HIFU 聚焦原理" },
-          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/07.jpg", label: "韓歐美專利雙層" },
-          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/08.jpg", label: "國際安全認證" },
-          { type: "image", src: "./assets/demo-ba/ba-hix-nasolabial-3.jpg", label: "前後對比 · 法令紋提拉緊緻" },
-          { type: "image", src: "./assets/demo-ba/ba-hix-nasolabial-5.jpg", label: "前後對比 · 男士法令紋減淡" },
-          { type: "image", src: "./assets/ipad-demo/devices/max-alpha/09.jpg", label: "專櫃禮遇與支付" }
-        ]
+        "type": "image",
+        "src": "./assets/clean/ds-maximum-alpha.png",
+        "label": "產品主圖"
       },
       {
-        id: "ds-pro-alpha", brand: "DUALSONIC", tag: "院線頂級 HIFU",
-        name: "DUALSONIC Professional Alpha", price: 35000, officialUsd: 4500,
-        desc: "高能量院線級雙層 HIFU，配備面頭＋眼頭，專攻深層鬆弛、雙下巴同眼周細紋。",
-        highlights: ["雙重深度精準聚焦：3.0mm＋4.5mm 同步輸出", "專屬眼周機頭：針對眼袋、眼尾下垂與魚尾紋", "每兩星期做一次，高效抗老神器"],
-        slides: [
-          { type: "image", src: "./assets/clean/ds-professional-alpha.png", label: "產品主圖" },
-          { type: "image", src: "./assets/consult/tc/consult-hifu-rf-depth.png", label: "3D 解構 · 雙層 HIFU 分層深度" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/01.jpg", label: "韓國雙星代言" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/02.jpg", label: "頂級 HIFU 旗艦規格" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/03.jpg", label: "旗艦機專屬規格" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/04.jpg", label: "深層皮膚結構" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/05.jpg", label: "HIFU 聚焦原理" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/06.jpg", label: "韓歐美專利雙層" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/07.jpg", label: "國際安全認證" },
-          { type: "image", src: "./assets/demo-ba/ba-hix-nasolabial-4.jpg", label: "前後對比 · 深層法令紋淡化" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro-alpha/08.jpg", label: "專櫃禮遇與支付" }
-        ]
+        "type": "image",
+        "src": "./assets/consult/tc/consult-hifu-rf-depth.png",
+        "label": "3D 解構 · 雙層 HIFU 分層深度"
       },
       {
-        id: "ds-pro", brand: "DUALSONIC", tag: "經典專業 HIFU",
-        name: "DUALSONIC Professional", price: 18700, officialUsd: 2450,
-        desc: "經典院線級雙層 HIFU 美容儀，深層提拉蘋果肌、收緊下顎線與眼周輪廓。",
-        highlights: ["雙層超聲波直達 3.0mm 與 4.5mm 筋膜層", "配備面部與眼部專屬探頭", "高性價比專業 HIFU 之選"],
-        slides: [
-          { type: "image", src: "./assets/clean/ds-professional.png", label: "產品主圖" },
-          { type: "image", src: "./assets/consult/tc/consult-hifu-rf-depth.png", label: "3D 解構 · 雙層 HIFU 分層深度" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/01.jpg", label: "韓國雙星代言" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/02.jpg", label: "專業 HIFU 機頭規格" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/03.jpg", label: "專業機專屬規格" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/04.jpg", label: "深層皮膚結構" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/05.jpg", label: "HIFU 聚焦原理" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/06.jpg", label: "韓歐美專利雙層" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/07.jpg", label: "國際安全認證" },
-          { type: "image", src: "./assets/ipad-demo/devices/pro/08.jpg", label: "專櫃禮遇與支付" }
-        ]
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/max-alpha/01.jpg",
+        "label": "韓國雙星代言"
       },
       {
-        id: "ds-max-white", brand: "DUALSONIC", tag: "人氣美容儀",
-        name: "DUALSONIC Maximum (White)", price: 10500, officialUsd: 1450,
-        desc: "經典白色 Maximum 多功能拉提儀，日常提拉緊緻與精華導入一部搞掂。",
-        highlights: ["集 HIFU、射頻與微電流於一身", "機身輕巧易上手，適合日常居家護理"],
-        slides: [{ type: "image", src: "./assets/clean/ds-maximum-white.png", label: "產品主圖" },
-          { type: "image", src: "./assets/consult/tc/consult-hifu-rf-depth.png", label: "3D 解構 · 雙層 HIFU 分層深度" }]
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/max-alpha/02.jpg",
+        "label": "7 合 1 全能科技"
       },
       {
-        id: "ds-alto", brand: "DUALSONIC", tag: "輕奢入門機",
-        name: "DUALSONIC Alto 7 頻射頻儀", price: 6363, officialUsd: 980,
-        desc: "7 重不同頻率射頻均勻加熱真皮層，喚醒膠原蛋白自生，改善暗沉與鬆弛。",
-        highlights: ["溫熱舒適零痛感，初次接觸美容儀最易接受", "配搭 DO-ENA 或專用凝膠，5 分鐘即見水光飽滿"],
-        slides: [
-          { type: "image", src: "./assets/clean/ds-alto.png", label: "產品主圖" },
-          { type: "image", src: "./assets/consult/tc/consult-hifu-rf-depth.png", label: "3D 解構 · 雙層 HIFU 分層深度" },
-          { type: "image", src: "./assets/ipad-demo/devices/alto/01.jpg", label: "韓國雙星代言" },
-          { type: "image", src: "./assets/ipad-demo/devices/alto/02.jpg", label: "6 大部位改善模式" },
-          { type: "image", src: "./assets/ipad-demo/devices/alto/03.jpg", label: "7 頻射頻規格" },
-          { type: "image", src: "./assets/ipad-demo/devices/alto/04.jpg", label: "深層皮膚結構" },
-          { type: "image", src: "./assets/ipad-demo/devices/alto/05.jpg", label: "RF 射頻溫熱原理" },
-          { type: "image", src: "./assets/ipad-demo/devices/alto/06.jpg", label: "國際安全認證" },
-          { type: "image", src: "./assets/ipad-demo/devices/alto/07.jpg", label: "專櫃禮遇與支付" }
-        ]
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/max-alpha/03.jpg",
+        "label": "6 大智能模式"
       },
       {
-        id: "ds-fitup", brand: "DUALSONIC", tag: "塑形儀器",
-        name: "DUALSONIC Fit Up Belt (Peach)", price: 2260, officialUsd: 300,
-        desc: "EMS 微電流塑形腰帶，居家輕鬆鍛鍊核心與舒緩疲勞。",
-        highlights: ["無線輕便設計，屋企睇電視都用得", "多段強度自由調節"],
-        slides: [{ type: "image", src: "./assets/clean/fitup-belt.png", label: "產品主圖" }]
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/max-alpha/04.jpg",
+        "label": "無限發數免換頭"
       },
       {
-        id: "ds-firming-gel", brand: "DUALSONIC", tag: "儀器必備凝膠",
-        name: "DUALSONIC Firming Collagen Gel 緊緻膠原凝膠", price: 280, officialUsd: 40,
-        desc: "專為 Dualsonic 美容儀設計嘅高傳導緊緻膠原凝膠，提升導入效果並保護肌膚。",
-        highlights: ["儀器專用傳導媒介，一枝約用 5 個月", "溫和補水不黏膩"],
-        slides: [{ type: "image", src: "./assets/clean/ds-firming-gel.png", label: "產品主圖" }]
-      },
-
-      // === AVINICHI 全線 ===
-      {
-        id: "avinichi-peel", brand: "AVINICHI", tag: "專櫃人氣經典",
-        name: "AVINICHI Noni Polishing Peel 去角質", price: 1580, officialUsd: 210,
-        desc: "諾麗果溫和去角質，專櫃 30 秒現場實測即見柔滑亮澤，打開後續精華吸收通道。",
-        highlights: ["一星期一次，溫和帶走老廢角質與多餘油脂", "溫和煥膚即見細滑透亮，打開後續精華吸收通道"],
-        slides: [
-          { type: "image", src: "./assets/clean/avinichi-noni-peel.png", label: "產品主圖" },
-          { type: "image", src: "./assets/consult/tc/consult-peeling-pore.png", label: "3D 解構 · 毛孔淨化微縮" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/01.jpg", label: "產品亮點概覽" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/02.jpg", label: "核心活性成分" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/03.jpg", label: "專櫃三步用法" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/04.jpg", label: "使用頻率與步驟" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/05.jpg", label: "適用膚質與貼士" },
-          { type: "image", src: "./assets/demo-ba/ba-hix-peel-gentle.jpg", label: "前後對比 · 使用 4 週毛孔淨化實測", afterBadge: "使用 4 週" },
-          { type: "image", src: "./assets/demo-ba/ba-avinichi-peel-nose.jpg", label: "前後對比 · 清除鼻頭黑頭與淨化毛孔", afterBadge: "使用 4 週" },
-          { type: "image", src: "./assets/demo-ba/ba-avinichi-peel-redness.jpg", label: "前後對比 · 舒緩泛紅與均勻提亮膚色", afterBadge: "使用 4 週" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 01 Polishing Peel 去角質/06.jpg", label: "全套配搭方案" }
-        ]
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/max-alpha/05.jpg",
+        "label": "深層皮膚結構"
       },
       {
-        id: "avinichi-toner", brand: "AVINICHI", tag: "收毛孔爽膚水",
-        name: "AVINICHI Noni Pore Purifying Toner 爽膚水", price: 980, officialUsd: 130,
-        desc: "諾麗果淨膚收毛孔爽膚水，二次清潔兼即時補水，為日夜修護打底。",
-        highlights: ["去角質後必配：即時鎮靜兼收細毛孔", "清爽水潤質地，四季適用"],
-        slides: [
-          { type: "image", src: "./assets/clean/avinichi-toner.png", label: "產品主圖" },
-          { type: "image", src: "./assets/demo-ba/ba-avinichi-toner.jpg", label: "前後對比 · 水油平衡與收細粗大毛孔", afterBadge: "使用 4 週" }
-        ]
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/max-alpha/06.jpg",
+        "label": "HIFU 聚焦原理"
       },
       {
-        id: "avinichi-morning", brand: "AVINICHI", tag: "日間亮澤日霜",
-        name: "AVINICHI Noni Morning Glow 日霜", price: 1680, officialUsd: 225,
-        desc: "諾麗果日間煥采日霜，輕盈保濕兼提亮膚色，上妝更貼服持久。",
-        highlights: ["日間長效鎖水防暗沉", "質地絲滑唔笠，配搭晚霜效果倍增"],
-        slides: [
-          { type: "image", src: "./assets/clean/avinichi-morning.png", label: "產品主圖" },
-          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/01.jpg", label: "產品亮點概覽" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/02.jpg", label: "核心活性成分" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/03.jpg", label: "專櫃三步用法" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/04.jpg", label: "使用頻率與步驟" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/05.jpg", label: "適用膚質與貼士" },
-          { type: "image", src: "./assets/demo-ba/ba-hix-day-cream.jpg", label: "前後對比 · 使用 4 週水潤提亮實測", afterBadge: "使用 4 週" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 02 Morning Glow 日霜/06.jpg", label: "全套配搭方案" }
-        ]
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/max-alpha/07.jpg",
+        "label": "韓歐美專利雙層"
       },
       {
-        id: "avinichi-night", brand: "AVINICHI", tag: "夜間深層晚霜",
-        name: "AVINICHI Noni Night Repair Cream 晚霜", price: 1680, officialUsd: 225,
-        desc: "諾麗果夜間深層修護晚霜，把握睡眠黃金期密集滋養，第二朝起身水嫩飽滿。",
-        highlights: ["深層修護乾燥細紋，強化肌膚屏障", "配搭日霜＋去角質組成皇牌三步曲"],
-        slides: [
-          { type: "image", src: "./assets/clean/avinichi-night.png", label: "產品主圖" },
-          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/01.jpg", label: "產品亮點概覽" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/02.jpg", label: "核心活性成分" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/03.jpg", label: "專櫃三步用法" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/04.jpg", label: "使用頻率與步驟" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/05.jpg", label: "適用膚質與貼士" },
-          { type: "image", src: "./assets/demo-ba/ba-hix-night-cream.jpg", label: "前後對比 · 使用 6 週夜間修護實測", afterBadge: "使用 6 週" },
-          { type: "image", src: "./assets/ipad-demo/avinichi/繁體/01 Avinichi/繁 Avinichi 03 Night Repair Cream 晚霜/06.jpg", label: "全套配搭方案" }
-        ]
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/max-alpha/08.jpg",
+        "label": "國際安全認證"
       },
       {
-        id: "avinichi-filler", brand: "AVINICHI", tag: "專櫃人氣皇牌",
-        name: "AVINICHI 即時撫紋精華 (Filler)", price: 7880, officialUsd: 1050,
-        desc: "專櫃現場 60 秒即時視覺撫平眼袋、淚溝與細紋，重現緊緻年輕明眸。",
-        highlights: ["60 秒即時視覺緊緻效果，專櫃現場親眼見證前後對比", "無須注射：重要場合前居家安全撫紋"],
-        slides: [
-          { type: "image", src: "./assets/clean/avinichi-filler.png", label: "產品主圖" },
-          { type: "image", src: "./assets/consult/tc/consult-filler-instant-lift.png", label: "3D 解構 · 微網撫紋支撐" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/01_avinichi.jpg", label: "眼部輕盈撫紋" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/02_avinichi.jpg", label: "核心抗皺成分" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/03_avinichi.jpg", label: "三重撫紋作用" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/04_avinichi.jpg", label: "眼周重點部位" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/05_avinichi.jpg", label: "專櫃用法 5 步" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/06_avinichi.jpg", label: "眼袋前後對比" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/14_compare.jpg", label: "兩支 Filler 對比" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/15_promo.jpg", label: "專櫃禮遇方案" },
-          { type: "image", src: "./assets/demo-ba/ba-hix-nasolabial-2.jpg", label: "前後對比 · 法令紋即時撫平" }
-        ]
-      },
-
-      // === NAPARA 全線 ===
-      {
-        id: "napara-peel", brand: "NAPARA", tag: "微磨砂去角質",
-        name: "NAPARA Micro-Resurfacing Facial Peel 去角質", price: 1580, officialUsd: 210,
-        desc: "微磨砂去角質 60ml，蘊含神經酰胺 NP 與核桃殼粉，溫和煥亮暗沉膚色。",
-        highlights: ["潔淨乾爽皮膚打圈按摩，即刻呈現細緻透亮感", "高回購護膚入門單品"],
-        slides: [
-          { type: "image", src: "./assets/clean/napara-peel.png", label: "產品主圖" },
-          { type: "image", src: "./assets/consult/tc/consult-peeling-pore.png", label: "3D 解構 · 毛孔淨化微縮" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/01.jpg", label: "產品亮點概覽" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/02.jpg", label: "核心活性成分" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/03.jpg", label: "專櫃三步用法" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/04.jpg", label: "使用頻率與步驟" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/05.jpg", label: "適用膚質與貼士" },
-          { type: "image", src: "./assets/demo-ba/ba-hix-peel-gentle.jpg", label: "前後對比 · 使用 4 週毛孔淨化實測", afterBadge: "使用 4 週" },
-          { type: "image", src: "./assets/demo-ba/ba-napara-peel-texture.jpg", label: "前後對比 · 撫平粗糙凹凸肌與細緻毛孔", afterBadge: "使用 4 週" },
-          { type: "image", src: "./assets/demo-ba/ba-napara-peel-nose.jpg", label: "前後對比 · 深層溶解黑頭死皮與平滑鼻翼", afterBadge: "使用 4 週" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 01 Facial Peel 去角質/06.jpg", label: "全套配搭方案" }
-        ]
+        "type": "image",
+        "src": "./assets/demo-ba/ba-hix-nasolabial-3.jpg",
+        "label": "前後對比 · 法令紋提拉緊緻"
       },
       {
-        id: "napara-am", brand: "NAPARA", tag: "抗氧日霜",
-        name: "NAPARA Antioxidant AM Infusion 抗氧日霜", price: 1380, officialUsd: 185,
-        desc: "日間抗氧保濕精華日霜，抵禦環境壓力與暗沉，全日保持水潤光澤。",
-        highlights: ["輕盈易吸收，日間長效抗氧", "配搭 Napara 去角質與晚霜效果更完整"],
-        slides: [
-          { type: "image", src: "./assets/clean/napara-am.png", label: "產品主圖" },
-          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/01.jpg", label: "產品亮點概覽" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/02.jpg", label: "核心活性成分" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/03.jpg", label: "專櫃三步用法" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/04.jpg", label: "使用頻率與步驟" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/05.jpg", label: "適用膚質與貼士" },
-          { type: "image", src: "./assets/demo-ba/ba-hix-day-cream.jpg", label: "前後對比 · 使用 4 週水潤提亮實測", afterBadge: "使用 4 週" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 02 AM Infusion 日霜/06.jpg", label: "全套配搭方案" }
-        ]
+        "type": "image",
+        "src": "./assets/demo-ba/ba-hix-nasolabial-5.jpg",
+        "label": "前後對比 · 男士法令紋減淡"
       },
       {
-        id: "napara-night", brand: "NAPARA", tag: "維C修護晚霜",
-        name: "NAPARA Vitamin C Night Cream 維C晚霜", price: 1680, officialUsd: 225,
-        desc: "高活性維他命 C 夜間修護晚霜，針對暗沉疲倦肌密集提亮滋潤。",
-        highlights: ["夜間均勻膚色、淡化疲態", "滋潤不厚重，一覺醒來透亮有神"],
-        slides: [
-          { type: "image", src: "./assets/clean/napara-night.png", label: "產品主圖" },
-          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/01.jpg", label: "產品亮點概覽" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/02.jpg", label: "核心活性成分" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/03.jpg", label: "專櫃三步用法" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/04.jpg", label: "使用頻率與步驟" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/05.jpg", label: "適用膚質與貼士" },
-          { type: "image", src: "./assets/demo-ba/ba-hix-night-cream.jpg", label: "前後對比 · 使用 6 週夜間修護實測", afterBadge: "使用 6 週" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 03 Vitamin C Night Cream 晚霜/06.jpg", label: "全套配搭方案" }
-        ]
-      },
-      {
-        id: "napara-vc", brand: "NAPARA", tag: "亮白精華",
-        name: "NAPARA Active Glow Vitamin C Serum 維C精華", price: 2680, officialUsd: 350,
-        desc: "高濃度活性維 C 亮白精華，直擊暗啞蠟黃，打造透亮水光肌。",
-        highlights: ["快速滲透肌底，提亮均勻膚色", "配搭日夜霜使用效果更顯著"],
-        slides: [
-          { type: "image", src: "./assets/clean/napara-vc.png", label: "產品主圖" },
-          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/01.jpg", label: "產品亮點概覽" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/02.jpg", label: "核心活性成分" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/03.jpg", label: "專櫃三步用法" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/04.jpg", label: "使用頻率與步驟" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/05.jpg", label: "適用膚質與貼士" },
-          { type: "image", src: "./assets/ipad-demo/napara/繁體/02 Napara/繁 Napara 04 Vitamin C Serum 精華/06.jpg", label: "全套配搭方案" }
-        ]
-      },
-
-      // === ELESQ 全線（面霜＋眼霜＋眼精華＋爽膚水） ===
-      {
-        id: "elesq-ab-cream", brand: "ELESQ", tag: "保濕面霜",
-        name: "ELESQ Aqua Balancing Cream 保濕面霜", price: 1476, officialUsd: 210,
-        desc: "專為配搭 DUALSONIC 儀器後黃金修護期而設，深層補水鎖緊膠原。",
-        highlights: ["儀器後黃金吸收期必配：即時舒緩兼倍大光澤感", "質地輕盈絲滑，清爽唔笠"],
-        slides: [
-          { type: "image", src: "./assets/clean/elesq-ab-cream.png", label: "產品主圖" },
-          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/01.jpg", label: "產品亮點概覽" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/02.jpg", label: "核心活性成分" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/03.jpg", label: "專櫃三步用法" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/04.jpg", label: "使用頻率與步驟" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/05.jpg", label: "適用膚質與貼士" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 03 Aqua 面霜/06.jpg", label: "全套配搭方案" }
-        ]
-      },
-      {
-        id: "elesq-ab-eye", brand: "ELESQ", tag: "保濕眼精華",
-        name: "ELESQ Aqua Balancing Eye Serum 保濕眼精華", price: 738, officialUsd: 105,
-        desc: "水感保濕眼部精華，針對乾燥乾紋與浮腫，輕盈好吸收唔起油脂粒。",
-        highlights: ["專為眼周幼嫩肌膚設計，補水淡乾紋", "配搭儀器眼部模式效果更出眾"],
-        slides: [
-          { type: "image", src: "./assets/clean/elesq-ab-eye.png", label: "產品主圖" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/01.jpg", label: "產品亮點概覽" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/02.jpg", label: "核心活性成分" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/03.jpg", label: "專櫃三步用法" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/04.jpg", label: "使用頻率與步驟" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/05.jpg", label: "適用膚質與貼士" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 02 Aqua 眼部精華/06.jpg", label: "全套配搭方案" }
-        ]
-      },
-      {
-        id: "elesq-ab-toner", brand: "ELESQ", tag: "保濕爽膚水",
-        name: "ELESQ Aqua Balancing Toner 保濕爽膚水", price: 622, officialUsd: 88,
-        desc: "水油平衡保濕爽膚水，洗完面第一步迅速補水軟化角質。",
-        highlights: ["即時解渴保濕，提升後續面霜吸收", "敏弱乾燥肌皆適用"],
-        slides: [
-          { type: "image", src: "./assets/clean/elesq-ab-toner.png", label: "產品主圖" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/01.jpg", label: "產品亮點概覽" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/02.jpg", label: "核心活性成分" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/03.jpg", label: "專櫃三步用法" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/04.jpg", label: "使用頻率與步驟" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/05.jpg", label: "適用膚質與貼士" },
-          { type: "image", src: "./assets/demo-ba/ba-hix-toner-glow.jpg", label: "前後對比 · 使用 4 週水油平衡實測", afterBadge: "使用 4 週" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 01 Aqua 爽膚水/06.jpg", label: "全套配搭方案" }
-        ]
-      },
-      {
-        id: "elesq-lc-cream", brand: "ELESQ", tag: "緊緻面霜",
-        name: "ELESQ Lifting Control Cream 緊緻面霜", price: 1476, officialUsd: 210,
-        desc: "抗老緊緻拉提面霜，重點改善輪廓鬆弛與彈性流失，鎖緊 HIFU 提拉效果。",
-        highlights: ["專攻緊緻彈性，延長儀器拉提效果", "豐潤細滑，熟齡肌最愛"],
-        slides: [
-          { type: "image", src: "./assets/clean/elesq-lc-cream.png", label: "產品主圖" },
-          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/01.jpg", label: "產品亮點概覽" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/02.jpg", label: "核心活性成分" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/03.jpg", label: "專櫃三步用法" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/04.jpg", label: "使用頻率與步驟" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/05.jpg", label: "適用膚質與貼士" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 06 Lifting 面霜/06.jpg", label: "全套配搭方案" }
-        ]
-      },
-      {
-        id: "elesq-lc-eye", brand: "ELESQ", tag: "緊緻眼霜",
-        name: "ELESQ Lifting Control Eye Cream 緊緻眼霜", price: 738, officialUsd: 105,
-        desc: "緊緻抗皺眼霜，針對眼尾細紋與下垂，重塑緊實明眸。",
-        highlights: ["密集滋潤眼周，撫平乾紋細紋", "早晚輕點按壓，緊緻提亮"],
-        slides: [
-          { type: "image", src: "./assets/clean/elesq-lc-eye.png", label: "產品主圖" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/01.jpg", label: "產品亮點概覽" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/02.jpg", label: "核心活性成分" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/03.jpg", label: "專櫃三步用法" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/04.jpg", label: "使用頻率與步驟" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/05.jpg", label: "適用膚質與貼士" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 05 Lifting 眼霜/06.jpg", label: "全套配搭方案" }
-        ]
-      },
-      {
-        id: "elesq-lc-toner", brand: "ELESQ", tag: "緊緻爽膚水",
-        name: "ELESQ Lifting Control Toner 緊緻爽膚水", price: 622, officialUsd: 88,
-        desc: "緊緻彈潤爽膚水，潔面後即時喚醒肌膚彈性，為抗老護理打好基礎。",
-        highlights: ["保濕同時注入緊緻能量", "配搭 Lifting Control 面霜眼霜組成全套"],
-        slides: [
-          { type: "image", src: "./assets/clean/elesq-lc-toner.png", label: "產品主圖" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/01.jpg", label: "產品亮點概覽" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/02.jpg", label: "核心活性成分" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/03.jpg", label: "專櫃三步用法" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/04.jpg", label: "使用頻率與步驟" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/05.jpg", label: "適用膚質與貼士" },
-          { type: "image", src: "./assets/demo-ba/ba-hix-toner-glow.jpg", label: "前後對比 · 使用 4 週水油平衡實測", afterBadge: "使用 4 週" },
-          { type: "image", src: "./assets/ipad-demo/dualsonic/繁體/03 Dualsonic/繁 Dualsonic 04 Lifting 爽膚水/06.jpg", label: "全套配搭方案" }
-        ]
-      },
-
-      // === DO-ENA 全線 ===
-      {
-        id: "doena-ampoule", brand: "DO-ENA", tag: "高濃膠原安瓶",
-        name: "DO-ENA Lifting Collagen Ampoule 膠原安瓶", price: 550, officialUsd: 80,
-        desc: "高濃度活性膠原安瓶直達肌底，為乾燥缺水肌迅速注入光澤彈性。",
-        highlights: ["高濃膠原迅速滲透，一抹即見水潤透亮光澤", "配搭 Alto 美容儀導入吸收加倍"],
-        slides: [{ type: "image", src: "./assets/clean/doena-ampoule.png", label: "產品主圖" },
-          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" }]
-      },
-      {
-        id: "doena-toner", brand: "DO-ENA", tag: "膠原爽膚水",
-        name: "DO-ENA Lifting Collagen Toner 膠原爽膚水", price: 430, officialUsd: 62,
-        desc: "膠原蛋白爽膚水，溫和補水緊緻，高性價比日常打底之選。",
-        highlights: ["清爽保濕，提升肌膚水潤彈性", "極適合配搭安瓶與面霜做入門套裝"],
-        slides: [
-          { type: "image", src: "./assets/clean/doena-toner.png", label: "產品主圖" },
-          { type: "image", src: "./assets/demo-ba/ba-doena-toner.jpg", label: "前後對比 · 急救乾紋與膠原彈潤飽滿", afterBadge: "使用 4 週" }
-        ]
-      },
-      {
-        id: "doena-cream", brand: "DO-ENA", tag: "膠原面霜",
-        name: "DO-ENA Lifting Collagen Cream 膠原面霜", price: 630, officialUsd: 90,
-        desc: "膠原緊緻修護面霜，長效鎖水彈潤，完成日常抗初老最後一步。",
-        highlights: ["鎖住安瓶養分，令肌膚持久飽滿", "深層鎖水修護，令肌膚持久飽滿彈潤"],
-        slides: [{ type: "image", src: "./assets/clean/doena-cream.png", label: "產品主圖" },
-          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" }]
-      },
-
-      // === LIONESSE 全線 ===
-      {
-        id: "lio-wp-day", brand: "LIONESSE", tag: "白珍珠日霜",
-        name: "LIONESSE White Pearl Day Moisturizer 白珍珠日霜", price: 2350, officialUsd: 320,
-        desc: "奢華白珍珠亮白保濕日霜，日間提亮防暗沉，重現通透陶瓷肌。",
-        highlights: ["專櫃人氣白珍珠亮白系列，送禮自用極具高級感", "絲滑易推，全日水潤透亮"],
-        slides: [
-          { type: "image", src: "./assets/clean/lio-wp-day.png", label: "產品主圖" },
-          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" },
-          { type: "image", src: "./assets/demo-ba/ba-hix-day-cream.jpg", label: "前後對比 · 使用 4 週水潤提亮實測", afterBadge: "使用 4 週" }
-        ]
-      },
-      {
-        id: "lio-wp-night", brand: "LIONESSE", tag: "白珍珠晚霜",
-        name: "LIONESSE White Pearl Night Cream 白珍珠晚霜", price: 2350, officialUsd: 320,
-        desc: "白珍珠夜間密集修護晚霜，睡眠中深層滋養亮白，改善疲態。",
-        highlights: ["與白珍珠日霜日夜接力，均勻提亮膚色", "豐潤不油膩"],
-        slides: [
-          { type: "image", src: "./assets/clean/lio-wp-night.png", label: "產品主圖" },
-          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" },
-          { type: "image", src: "./assets/demo-ba/ba-hix-night-cream.jpg", label: "前後對比 · 使用 6 週夜間修護實測", afterBadge: "使用 6 週" }
-        ]
-      },
-      {
-        id: "lio-wp-vc", brand: "LIONESSE", tag: "白珍珠維C精華",
-        name: "LIONESSE White Pearl Vitamin C Serum 維C精華", price: 3000, officialUsd: 400,
-        desc: "高濃度維他命 C 亮白精華，重點提亮暗沉與色斑，倍大日夜霜效果。",
-        highlights: ["光澤感即時提升", "白珍珠系列核心精華"],
-        slides: [{ type: "image", src: "./assets/clean/lio-wp-vc.png", label: "產品主圖" }]
-      },
-      {
-        id: "lio-wp-cleanser", brand: "LIONESSE", tag: "白珍珠潔面",
-        name: "LIONESSE White Pearl Facial Cleanser 潔面乳", price: 2350, officialUsd: 315,
-        desc: "溫和潔淨同時保濕亮膚，洗完面清爽不緊繃。",
-        highlights: ["溫和帶走污垢油脂，保留天然水潤屏障"],
-        slides: [{ type: "image", src: "./assets/clean/lio-wp-cleanser.png", label: "產品主圖" },
-          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" }]
-      },
-      {
-        id: "lio-amber-serum", brand: "LIONESSE", tag: "琥珀眼精華",
-        name: "LIONESSE Amber Eye Serum 琥珀眼精華", price: 3100, officialUsd: 415,
-        desc: "奢華琥珀眼部精華，集中修護眼周細紋與疲倦暗沉。",
-        highlights: ["輕盈精華質地，直達眼周肌底", "配搭琥珀眼霜雙重抗老"],
-        slides: [{ type: "image", src: "./assets/clean/lio-amber-serum.png", label: "產品主圖" }]
-      },
-      {
-        id: "lio-amber-cream", brand: "LIONESSE", tag: "琥珀眼霜",
-        name: "LIONESSE Amber Dark Circle Eye Cream 琥珀眼霜", price: 3100, officialUsd: 415,
-        desc: "針對黑眼圈、眼袋與細紋嘅高效奢華眼霜，令雙眼重現神采。",
-        highlights: ["密集淡化黑眼圈與乾紋", "澳門旅客高回購眼部皇牌"],
-        slides: [{ type: "image", src: "./assets/clean/lio-amber-cream.png", label: "產品主圖" }]
-      },
-      {
-        id: "lio-opal-serum", brand: "LIONESSE", tag: "頂級膠原精華",
-        name: "LIONESSE Opal Sheer Collagen Serum 膠原精華", price: 7820, officialUsd: 1050,
-        desc: "蛋白石高濃膠原緊緻精華，為熟齡肌注入極致彈力與光澤。",
-        highlights: ["高端抗老系列核心精華", "配搭 Opal 溶融面膜效果驚艷"],
-        slides: [{ type: "image", src: "./assets/clean/lio-opal-serum.png", label: "產品主圖" }]
-      },
-      {
-        id: "lio-opal-mask", brand: "LIONESSE", tag: "頂級溶融面膜",
-        name: "LIONESSE Opal Sheer Melting Mask 溶融面膜", price: 9385, officialUsd: 1250,
-        desc: "奢華蛋白石溶融修護面膜，即時深層滋養緊緻，院線級居家享受。",
-        highlights: ["敷完即時見到飽滿透亮感", "VIP 高單價禮遇首選"],
-        slides: [
-          { type: "image", src: "./assets/clean/lio-opal-mask.png", label: "產品主圖" },
-          { type: "image", src: "./assets/demo-ba/ba-lio-opal-mask.jpg", label: "前後對比 · 溶融補水透亮與飽滿水光肌" }
-        ]
-      },
-
-      // === CELESTOLITE 皇牌（含大支 Filler 法令紋前後對比） ===
-      {
-        id: "cel-beta-filler", brand: "CELESTOLITE", tag: "法令紋王牌大支裝",
-        name: "CELESTOLITE Cosmic Enhancing Beta Filler 全臉撫紋精華 (大 Filler)", price: 15890, officialUsd: 2150,
-        desc: "大容量全臉加強版即時撫紋精華，專攻深刻法令紋、木偶紋、額頭紋與眼袋，現場實測前後對比極度震撼。",
-        highlights: ["大支裝全臉＋眼袋通用：法令紋即時視覺撫平首選", "專櫃現場 60 秒半臉實測對比，重要場合急救神器"],
-        slides: [
-          { type: "image", src: "./assets/clean/cel-age-revive.png", label: "產品主圖" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/07_celestolite.jpg", label: "全臉加強撫紋" },
-          { type: "image", src: "./assets/consult/tc/consult-filler-instant-lift.png", label: "3D 解構 · 微網撫紋支撐" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/08_celestolite.jpg", label: "核心抗皺成分" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/09_celestolite.jpg", label: "三重緊緻作用" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/10_celestolite.jpg", label: "法令紋＋眼袋手法" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/11_celestolite.jpg", label: "專櫃用法 5 步" },
-          { type: "image", src: "./assets/demo-ba/ba-hix-nasolabial-1.jpg", label: "前後對比 · 使用 1 個月實測", afterBadge: "使用 1 個月" },
-          { type: "image", src: "./assets/demo-ba/ba-hix-filler-3m.jpg", label: "前後對比 · 使用 3 個月實測", afterBadge: "使用 3 個月" },
-          { type: "image", src: "./assets/demo-ba/ba-hix-filler-6m.jpg", label: "前後對比 · 6 個月 Full Treatment", afterBadge: "6 個月 Full Treatment" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/14_compare.jpg", label: "大小兩支點樣揀" },
-          { type: "image", src: "./assets/ipad-demo/filler/简体/15_promo.jpg", label: "專櫃買大送小禮遇" }
-        ]
-      },
-      {
-        id: "cel-night", brand: "CELESTOLITE", tag: "星曜晚霜",
-        name: "CELESTOLITE Estrella Night Cream 晚霜", price: 2405, officialUsd: 325,
-        desc: "隕石星曜修護晚霜，夜間密集修護緊緻，重塑細緻嫩滑膚質。",
-        highlights: ["溫和滋養，改善乾燥粗糙", "高回購奢華晚霜"],
-        slides: [
-          { type: "image", src: "./assets/clean/cel-night.png", label: "產品主圖" },
-          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" },
-          { type: "image", src: "./assets/demo-ba/ba-hix-night-cream.jpg", label: "前後對比 · 使用 6 週夜間修護實測", afterBadge: "使用 6 週" }
-        ]
-      },
-      {
-        id: "cel-vc", brand: "CELESTOLITE", tag: "煥采維C精華",
-        name: "CELESTOLITE Estrella Renewing Vitamin C Serum", price: 2430, officialUsd: 330,
-        desc: "星曜煥采維他命 C 精華，提亮暗沉均勻膚色，激發肌膚光采。",
-        highlights: ["高活性亮白成分", "早晚皆可使用"],
-        slides: [{ type: "image", src: "./assets/clean/cel-renewing-vc.png", label: "產品主圖" }]
-      },
-      {
-        id: "cel-nova", brand: "CELESTOLITE", tag: "亮白精華",
-        name: "CELESTOLITE Nova Bright Glow-C Serum", price: 3120, officialUsd: 420,
-        desc: "進階亮白精華，針對頑固暗啞與不均膚色，打造鑽石光感肌。",
-        highlights: ["專攻光澤度與通透感"],
-        slides: [{ type: "image", src: "./assets/clean/cel-nova.png", label: "產品主圖" }]
-      },
-      {
-        id: "cel-luna-touch", brand: "CELESTOLITE", tag: "月光修護",
-        name: "CELESTOLITE Luna Luminous Touch", price: 6410, officialUsd: 860,
-        desc: "月光煥采重點修護精華，撫紋提亮一步到位。",
-        highlights: ["高階抗老亮膚單品"],
-        slides: [{ type: "image", src: "./assets/clean/cel-luna-touch.png", label: "產品主圖" }]
-      },
-      {
-        id: "cel-luna-lava", brand: "CELESTOLITE", tag: "溫熱面膜",
-        name: "CELESTOLITE Luna Lava Mask 火山溫熱面膜", price: 6560, officialUsd: 880,
-        desc: "獨特溫熱發熱面膜，深層淨化毛孔同時促進微循環，敷完即見紅潤透亮。",
-        highlights: ["現場手背溫熱體驗極具記憶點"],
-        slides: [
-          { type: "image", src: "./assets/clean/cel-luna-lava.png", label: "產品主圖" },
-          { type: "image", src: "./assets/consult/tc/consult-skin-layers-aging.png", label: "3D 解構 · 肌膚 3 大成因" },
-          { type: "image", src: "./assets/demo-ba/ba-cel-luna-lava.jpg", label: "前後對比 · 溫熱排毒收細毛孔與紅潤光澤" }
-        ]
-      },
-      {
-        id: "cel-jade", brand: "CELESTOLITE", tag: "翡翠微珠霜",
-        name: "CELESTOLITE Jade Spectra Bead Cream", price: 7000, officialUsd: 940,
-        desc: "翡翠微珠抗老面霜，塗抹瞬間釋放鮮活修護能量。",
-        highlights: ["微珠鎖鮮科技，緊緻潤澤"],
-        slides: [{ type: "image", src: "./assets/clean/cel-jade.png", label: "產品主圖" }]
-      },
-
-      // === 精選套裝（純白真貨零重疊拼砌 · 親民高轉化禮盒優先 · 不放 Lionesse） ===
-      {
-        id: "set-doena-trio", brand: "精選套裝", tag: "親民入門首選",
-        name: "DO-ENA 高濃膠原煥活全套禮盒（爽膚水＋安瓶＋面霜）", price: 1480, officialUsd: 232,
-        desc: "韓國 Dualsonic 旗下膠原煥活三步曲：膠原爽膚水＋高濃膠原安瓶＋膠原修護面霜，輕鬆入手全套韓系水光保養。",
-        highlights: ["超高性價比全套 3 件禮盒（單買原價 MOP 1,610）", "送禮自用皆宜，配搭美容儀導入吸收效果倍增"],
-        slides: [{ type: "image", src: "./assets/clean/set-doena-trio.png", label: "純白專櫃全套禮盒" }]
-      },
-      {
-        id: "set-elesq-aqua", brand: "精選套裝", tag: "人氣全套禮盒",
-        name: "ELESQ 水衡保濕修護全套禮盒（爽膚水＋眼精華＋保濕面霜）", price: 2798, officialUsd: 403,
-        desc: "韓國 ELESQ 皇牌水衡保濕全套 3 件：水衡爽膚水＋水感眼部精華＋深層保濕面霜，一站式鎖水亮澤。",
-        highlights: ["全套 3 件專櫃禮遇價 MOP 2,798，親民易入手", "美容儀後黃金吸收期必備全套修護"],
-        slides: [{ type: "image", src: "./assets/clean/set-elesq-aqua.png", label: "純白專櫃全套禮盒" }]
-      },
-      {
-        id: "set-elesq-lifting", brand: "精選套裝", tag: "緊緻全套禮盒",
-        name: "ELESQ 緊緻提拉抗老全套禮盒（緊緻爽膚水＋眼霜＋緊緻面霜）", price: 2798, officialUsd: 403,
-        desc: "韓國 ELESQ 黑金緊緻抗老全套 3 件：緊緻爽膚水＋抗皺眼霜＋緊緻拉提面霜，全面鞏固輪廓彈性。",
-        highlights: ["全套 3 件黑金尊享價 MOP 2,798，熟齡緊緻首選", "日夜鎖緊膠原，延長超聲波拉提效果"],
-        slides: [{ type: "image", src: "./assets/clean/set-elesq-lifting.png", label: "純白專櫃全套禮盒" }]
-      },
-      {
-        id: "set-avinichi-trio", brand: "精選套裝", tag: "限時禮遇套裝",
-        name: "AVINICHI 煥采修護全效套裝（去角質＋日霜＋晚霜）", price: 4940, officialUsd: 660,
-        desc: "全方位日夜修護三步曲：Noni Polishing Peel ＋ Morning Glow 日霜 ＋ Night Repair 晚霜。",
-        highlights: ["三件純白專櫃皇牌一次齊備", "同日選購單品即可於禮遇袋直接抵扣升級"],
-        slides: [{ type: "image", src: "./assets/clean/set-avinichi.png", label: "純白專櫃套裝圖" }]
-      },
-      {
-        id: "set-alto-doena", brand: "精選套裝", tag: "輕奢美容儀套裝",
-        name: "DUALSONIC Alto ＋ DO-ENA 膠原全效套裝", price: 7973, officialUsd: 1120,
-        desc: "Alto 7 頻射頻儀配搭 DO-ENA 膠原爽膚水、安瓶與面霜，輕鬆開啟居家拉提。",
-        highlights: ["高性價比美容儀＋全套護膚組合，新手最易入手"],
-        slides: [{ type: "image", src: "./assets/clean/set-alto-doena.png", label: "純白專櫃套裝圖" }]
-      },
-      {
-        id: "macau-vip-set", brand: "精選套裝", tag: "VIP 皇牌組合",
-        name: "DUALSONIC 旗艦拉提＋ELESQ 尊享套裝", price: 13388, officialUsd: 1980,
-        desc: "DUALSONIC Maximum Alpha 配搭 ELESQ 爽膚水＋皇牌保濕面霜，買機送護膚一步到位。",
-        highlights: ["一機配齊專屬修護保養，居家拉提鎖水一步到位", "聖誕專櫃尊享旗艦拉提與深層修護完整禮盒"],
-        slides: [{ type: "image", src: "./assets/clean/set-maxalpha-elesq.png", label: "純白專櫃套裝圖" }]
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/max-alpha/09.jpg",
+        "label": "專櫃禮遇與支付"
       }
-    ];
+    ]
+  },
+  {
+    "id": "ds-pro-alpha",
+    "brand": "DUALSONIC",
+    "tag": "院線頂級 HIFU",
+    "name": "DUALSONIC Professional Alpha",
+    "price": 35000,
+    "officialUsd": 4500,
+    "desc": "高能量院線級雙層 HIFU，配備面頭＋眼頭，專攻深層鬆弛、雙下巴同眼周細紋。",
+    "highlights": [
+      "雙重深度精準聚焦：3.0mm＋4.5mm 同步輸出",
+      "專屬眼周機頭：針對眼袋、眼尾下垂與魚尾紋",
+      "每兩星期做一次，高效抗老神器"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/ds-professional-alpha.png",
+        "label": "產品主圖"
+      },
+      {
+        "type": "image",
+        "src": "./assets/consult/tc/consult-hifu-rf-depth.png",
+        "label": "3D 解構 · 雙層 HIFU 分層深度"
+      },
+      {
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/pro-alpha/01.jpg",
+        "label": "韓國雙星代言"
+      },
+      {
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/pro-alpha/02.jpg",
+        "label": "頂級 HIFU 旗艦規格"
+      },
+      {
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/pro-alpha/03.jpg",
+        "label": "旗艦機專屬規格"
+      },
+      {
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/pro-alpha/04.jpg",
+        "label": "深層皮膚結構"
+      },
+      {
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/pro-alpha/05.jpg",
+        "label": "HIFU 聚焦原理"
+      },
+      {
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/pro-alpha/06.jpg",
+        "label": "韓歐美專利雙層"
+      },
+      {
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/pro-alpha/07.jpg",
+        "label": "國際安全認證"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-ba/ba-hix-nasolabial-4.jpg",
+        "label": "前後對比 · 深層法令紋淡化"
+      },
+      {
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/pro-alpha/08.jpg",
+        "label": "專櫃禮遇與支付"
+      }
+    ]
+  },
+  {
+    "id": "ds-pro",
+    "brand": "DUALSONIC",
+    "tag": "經典專業 HIFU",
+    "name": "DUALSONIC Professional",
+    "price": 18700,
+    "officialUsd": 2450,
+    "desc": "經典院線級雙層 HIFU 美容儀，深層提拉蘋果肌、收緊下顎線與眼周輪廓。",
+    "highlights": [
+      "雙層超聲波直達 3.0mm 與 4.5mm 筋膜層",
+      "配備面部與眼部專屬探頭",
+      "高性價比專業 HIFU 之選"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/ds-professional.png",
+        "label": "產品主圖"
+      },
+      {
+        "type": "image",
+        "src": "./assets/consult/tc/consult-hifu-rf-depth.png",
+        "label": "3D 解構 · 雙層 HIFU 分層深度"
+      },
+      {
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/pro/01.jpg",
+        "label": "韓國雙星代言"
+      },
+      {
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/pro/02.jpg",
+        "label": "專業 HIFU 機頭規格"
+      },
+      {
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/pro/03.jpg",
+        "label": "專業機專屬規格"
+      },
+      {
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/pro/04.jpg",
+        "label": "深層皮膚結構"
+      },
+      {
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/pro/05.jpg",
+        "label": "HIFU 聚焦原理"
+      },
+      {
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/pro/06.jpg",
+        "label": "韓歐美專利雙層"
+      },
+      {
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/pro/07.jpg",
+        "label": "國際安全認證"
+      },
+      {
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/pro/08.jpg",
+        "label": "專櫃禮遇與支付"
+      }
+    ]
+  },
+  {
+    "id": "ds-max-white",
+    "brand": "DUALSONIC",
+    "tag": "人氣美容儀",
+    "name": "DUALSONIC Maximum (White)",
+    "price": 10500,
+    "officialUsd": 1450,
+    "desc": "經典白色 Maximum 多功能拉提儀，日常提拉緊緻與精華導入一部搞掂。",
+    "highlights": [
+      "集 HIFU、射頻與微電流於一身",
+      "機身輕巧易上手，適合日常居家護理"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/ds-maximum-white.png",
+        "label": "產品主圖"
+      },
+      {
+        "type": "image",
+        "src": "./assets/consult/tc/consult-hifu-rf-depth.png",
+        "label": "3D 解構 · 雙層 HIFU 分層深度"
+      }
+    ]
+  },
+  {
+    "id": "ds-alto",
+    "brand": "DUALSONIC",
+    "tag": "輕奢入門機",
+    "name": "DUALSONIC Alto 7 頻射頻儀",
+    "price": 6363,
+    "officialUsd": 980,
+    "desc": "7 重不同頻率射頻均勻加熱真皮層，喚醒膠原蛋白自生，改善暗沉與鬆弛。",
+    "highlights": [
+      "溫熱舒適零痛感，初次接觸美容儀最易接受",
+      "配搭 DO-ENA 或專用凝膠，5 分鐘即見水光飽滿"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/ds-alto.png",
+        "label": "產品主圖"
+      },
+      {
+        "type": "image",
+        "src": "./assets/consult/tc/consult-hifu-rf-depth.png",
+        "label": "3D 解構 · 雙層 HIFU 分層深度"
+      },
+      {
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/alto/01.jpg",
+        "label": "韓國雙星代言"
+      },
+      {
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/alto/02.jpg",
+        "label": "6 大部位改善模式"
+      },
+      {
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/alto/03.jpg",
+        "label": "7 頻射頻規格"
+      },
+      {
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/alto/04.jpg",
+        "label": "深層皮膚結構"
+      },
+      {
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/alto/05.jpg",
+        "label": "RF 射頻溫熱原理"
+      },
+      {
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/alto/06.jpg",
+        "label": "國際安全認證"
+      },
+      {
+        "type": "image",
+        "src": "./assets/ipad-demo/devices/alto/07.jpg",
+        "label": "專櫃禮遇與支付"
+      }
+    ]
+  },
+  {
+    "id": "ds-fitup",
+    "brand": "DUALSONIC",
+    "tag": "塑形儀器",
+    "name": "DUALSONIC Fit Up Belt (Peach)",
+    "price": 2260,
+    "officialUsd": 300,
+    "desc": "EMS 微電流塑形腰帶，居家輕鬆鍛鍊核心與舒緩疲勞。",
+    "highlights": [
+      "無線輕便設計，屋企睇電視都用得",
+      "多段強度自由調節"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/fitup-belt.png",
+        "label": "產品主圖"
+      }
+    ]
+  },
+  {
+    "id": "ds-firming-gel",
+    "brand": "DUALSONIC",
+    "tag": "儀器必備凝膠",
+    "name": "DUALSONIC Firming Collagen Gel 緊緻膠原凝膠",
+    "price": 280,
+    "officialUsd": 40,
+    "desc": "專為 Dualsonic 美容儀設計嘅高傳導緊緻膠原凝膠，提升導入效果並保護肌膚。",
+    "highlights": [
+      "儀器專用傳導媒介，一枝約用 5 個月",
+      "溫和補水不黏膩"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/ds-firming-gel.png",
+        "label": "產品主圖"
+      }
+    ]
+  },
+  {
+    "id": "avinichi-peel",
+    "brand": "AVINICHI",
+    "tag": "專櫃人氣經典",
+    "name": "AVINICHI Noni Polishing Peel 去角質",
+    "price": 1580,
+    "officialUsd": 210,
+    "desc": "諾麗果溫和去角質，專櫃 30 秒現場實測即見柔滑亮澤，打開後續精華吸收通道。",
+    "highlights": [
+      "一星期一次，溫和帶走老廢角質與多餘油脂",
+      "溫和煥膚即見細滑透亮，打開後續精華吸收通道"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/avinichi-noni-peel.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-peel-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 溫和代謝淨化原理",
+          "title": "軟化老廢角質\n疏通毛孔即時透亮",
+          "points": [
+            "植物酵素溫和包裹死皮，零磨砂顆粒唔傷肌膚屏障",
+            "清走毛孔堆積油脂與暗沉，即時摸落嫩滑細緻",
+            "打開後續吸收通道，令精華面霜吸收力倍增"
+          ],
+          "badge": "專櫃手背 30 秒實測即時見效"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步去角質手法",
+          "title": "乾手乾臉打圈\n每週 1–2 次就夠",
+          "points": [
+            "潔面抹乾後取適量塗於 T 字位及兩頰",
+            "指腹輕柔打圈 20–30 秒，帶走老廢角質",
+            "清水沖淨後即刻拍爽膚水，鎖住嫩滑水光"
+          ],
+          "badge": "溫和不刺激 · 敏感肌亦適用"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-ba/ba-hix-peel-gentle.jpg",
+        "label": "前後對比 · 使用 4 週毛孔淨化實測",
+        "afterBadge": "使用 4 週"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-ba/ba-avinichi-peel-nose.jpg",
+        "label": "前後對比 · 清除鼻頭黑頭與淨化毛孔",
+        "afterBadge": "使用 4 週"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-ba/ba-avinichi-peel-redness.jpg",
+        "label": "前後對比 · 舒緩泛紅與均勻提亮膚色",
+        "afterBadge": "使用 4 週"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$13",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "avinichi-toner",
+    "brand": "AVINICHI",
+    "tag": "收毛孔爽膚水",
+    "name": "AVINICHI Noni Pore Purifying Toner 爽膚水",
+    "price": 980,
+    "officialUsd": 130,
+    "desc": "諾麗果淨膚收毛孔爽膚水，二次清潔兼即時補水，為日夜修護打底。",
+    "highlights": [
+      "去角質後必配：即時鎮靜兼收細毛孔",
+      "清爽水潤質地，四季適用"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/avinichi-toner.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-toner-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 淨化毛孔與導入原理",
+          "title": "微米水分子滲透\n打開肌底吸收通道",
+          "points": [
+            "潔面後即時二次清潔，平衡肌膚水油與 pH 值",
+            "微細保濕因子迅速浸潤角質層，細緻收斂毛孔",
+            "為後續精華同面霜打好底，吸收效果事半功倍"
+          ],
+          "badge": "每日護膚第 1 步關鍵打底"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步拍水手法",
+          "title": "輕抹再輕拍\n即時注滿水分",
+          "points": [
+            "潔面後以化妝棉沾濕，由內向外輕拭全臉",
+            "再倒適量於掌心，輕拍兩頰與乾燥位至吸收",
+            "趁肌膚微濕即刻搽精華，鎖水力即時倍增"
+          ],
+          "badge": "早晚必備 · 濕敷急救亦得"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-ba/ba-avinichi-toner.jpg",
+        "label": "前後對比 · 水油平衡與收細粗大毛孔",
+        "afterBadge": "使用 4 週"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$8",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "avinichi-morning",
+    "brand": "AVINICHI",
+    "tag": "日間亮澤日霜",
+    "name": "AVINICHI Noni Morning Glow 日霜",
+    "price": 1680,
+    "officialUsd": 225,
+    "desc": "諾麗果日間煥采日霜，輕盈保濕兼提亮膚色，上妝更貼服持久。",
+    "highlights": [
+      "日間長效鎖水防暗沉",
+      "質地絲滑唔笠，配搭晚霜效果倍增"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/avinichi-morning.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-daycream-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 日間鎖水屏障原理",
+          "title": "輕盈水光保護膜\n全日鎖水唔泛油",
+          "points": [
+            "於肌表形成透氣保濕屏障，鎖住微細水分子",
+            "抵禦冷氣乾燥與日間環境壓力，長效水潤貼妝",
+            "質地絲滑秒吸收，搽完即刻透出自然健康光澤"
+          ],
+          "badge": "日間保濕＋妝前打底首選"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步手法",
+          "title": "由內向外輕推\n順紋理向上提拉",
+          "points": [
+            "潔面爽膚後取適量於掌心微微回溫",
+            "沿兩頰、下顎線由內向外輕柔推開",
+            "掌心輕按 5 秒幫助活性成分深層吸收"
+          ],
+          "badge": "早晚適用 · 配合儀器效果更佳"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-ba/ba-hix-day-cream.jpg",
+        "label": "前後對比 · 使用 4 週水潤提亮實測",
+        "afterBadge": "使用 4 週"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$14",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "avinichi-night",
+    "brand": "AVINICHI",
+    "tag": "夜間深層晚霜",
+    "name": "AVINICHI Noni Night Repair Cream 晚霜",
+    "price": 1680,
+    "officialUsd": 225,
+    "desc": "諾麗果夜間深層修護晚霜，把握睡眠黃金期密集滋養，第二朝起身水嫩飽滿。",
+    "highlights": [
+      "深層修護乾燥細紋，強化肌膚屏障",
+      "配搭日霜＋去角質組成皇牌三步曲"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/avinichi-night.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-nightcream-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 夜間深層修護原理",
+          "title": "把握黃金修護期\n瞓醒肌膚飽滿彈嫩",
+          "points": [
+            "豐潤修護微滴深層滲透，於夜間密集修補受損屏障",
+            "支援膠原與彈性纖維重整，改善細紋與乾燥鬆弛",
+            "第二朝起身摸落軟滑有光澤，上妝更貼服"
+          ],
+          "badge": "晚間密集抗老修護核心"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步手法",
+          "title": "由內向外輕推\n順紋理向上提拉",
+          "points": [
+            "潔面爽膚後取適量於掌心微微回溫",
+            "沿兩頰、下顎線由內向外輕柔推開",
+            "掌心輕按 5 秒幫助活性成分深層吸收"
+          ],
+          "badge": "早晚適用 · 配合儀器效果更佳"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-ba/ba-hix-night-cream.jpg",
+        "label": "前後對比 · 使用 6 週夜間修護實測",
+        "afterBadge": "使用 6 週"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$14",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "avinichi-filler",
+    "brand": "AVINICHI",
+    "tag": "專櫃人氣皇牌",
+    "name": "AVINICHI 即時撫紋精華 (Filler)",
+    "price": 7880,
+    "officialUsd": 1050,
+    "desc": "專櫃現場 60 秒即時視覺撫平眼袋、淚溝與細紋，重現緊緻年輕明眸。",
+    "highlights": [
+      "60 秒即時視覺緊緻效果，專櫃現場親眼見證前後對比",
+      "無須注射：重要場合前居家安全撫紋"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/avinichi-filler.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-plump-support.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 底層填充支撐原理",
+          "title": "微球填充承托\n撐起底層凹陷紋",
+          "points": [
+            "搽落去即時有感填充，將底層細紋支撐返起身",
+            "3D 彈力微網緊貼紋路，專攻法令紋與眼周細紋",
+            "質地輕盈貼膚，緊緻同時保持自然表情"
+          ],
+          "badge": "專櫃現場 60 秒即時撫紋體驗"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-3-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步輕點手法",
+          "title": "輕點向上提拉\n唔使打圈揉搓",
+          "points": [
+            "爽膚水後取一粒米份量於指尖",
+            "重點輕點於法令紋、眼底或額頭紋位置",
+            "順肌膚紋理向上輕拍提拉至完全吸收"
+          ],
+          "badge": "早晚可用 · 妝前打底更貼服"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-ba/ba-hix-nasolabial-2.jpg",
+        "label": "前後對比 · 法令紋即時撫平"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 支用足 4–6 個月\n平均每日約 HK$44",
+          "points": [
+            "重點局部使用，用量極省、CP 值極高",
+            "重要約會前急救首選，長期用膚質更飽滿",
+            "配搭日霜或晚霜鎖水，撫紋效果更持久"
+          ],
+          "badge": "專櫃口碑急救王牌"
+        }
+      }
+    ]
+  },
+  {
+    "id": "napara-peel",
+    "brand": "NAPARA",
+    "tag": "微磨砂去角質",
+    "name": "NAPARA Micro-Resurfacing Facial Peel 去角質",
+    "price": 1580,
+    "officialUsd": 210,
+    "desc": "微磨砂去角質 60ml，蘊含神經酰胺 NP 與核桃殼粉，溫和煥亮暗沉膚色。",
+    "highlights": [
+      "潔淨乾爽皮膚打圈按摩，即刻呈現細緻透亮感",
+      "高回購護膚入門單品"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/napara-peel.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-peel-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 溫和代謝淨化原理",
+          "title": "軟化老廢角質\n疏通毛孔即時透亮",
+          "points": [
+            "植物酵素溫和包裹死皮，零磨砂顆粒唔傷肌膚屏障",
+            "清走毛孔堆積油脂與暗沉，即時摸落嫩滑細緻",
+            "打開後續吸收通道，令精華面霜吸收力倍增"
+          ],
+          "badge": "專櫃手背 30 秒實測即時見效"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步去角質手法",
+          "title": "乾手乾臉打圈\n每週 1–2 次就夠",
+          "points": [
+            "潔面抹乾後取適量塗於 T 字位及兩頰",
+            "指腹輕柔打圈 20–30 秒，帶走老廢角質",
+            "清水沖淨後即刻拍爽膚水，鎖住嫩滑水光"
+          ],
+          "badge": "溫和不刺激 · 敏感肌亦適用"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-ba/ba-hix-peel-gentle.jpg",
+        "label": "前後對比 · 使用 4 週毛孔淨化實測",
+        "afterBadge": "使用 4 週"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-ba/ba-napara-peel-texture.jpg",
+        "label": "前後對比 · 撫平粗糙凹凸肌與細緻毛孔",
+        "afterBadge": "使用 4 週"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-ba/ba-napara-peel-nose.jpg",
+        "label": "前後對比 · 深層溶解黑頭死皮與平滑鼻翼",
+        "afterBadge": "使用 4 週"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$13",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "napara-am",
+    "brand": "NAPARA",
+    "tag": "抗氧日霜",
+    "name": "NAPARA Antioxidant AM Infusion 抗氧日霜",
+    "price": 1380,
+    "officialUsd": 185,
+    "desc": "日間抗氧保濕精華日霜，抵禦環境壓力與暗沉，全日保持水潤光澤。",
+    "highlights": [
+      "輕盈易吸收，日間長效抗氧",
+      "配搭 Napara 去角質與晚霜效果更完整"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/napara-am.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-daycream-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 日間鎖水屏障原理",
+          "title": "輕盈水光保護膜\n全日鎖水唔泛油",
+          "points": [
+            "於肌表形成透氣保濕屏障，鎖住微細水分子",
+            "抵禦冷氣乾燥與日間環境壓力，長效水潤貼妝",
+            "質地絲滑秒吸收，搽完即刻透出自然健康光澤"
+          ],
+          "badge": "日間保濕＋妝前打底首選"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步手法",
+          "title": "由內向外輕推\n順紋理向上提拉",
+          "points": [
+            "潔面爽膚後取適量於掌心微微回溫",
+            "沿兩頰、下顎線由內向外輕柔推開",
+            "掌心輕按 5 秒幫助活性成分深層吸收"
+          ],
+          "badge": "早晚適用 · 配合儀器效果更佳"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-ba/ba-hix-day-cream.jpg",
+        "label": "前後對比 · 使用 4 週水潤提亮實測",
+        "afterBadge": "使用 4 週"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$12",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "napara-night",
+    "brand": "NAPARA",
+    "tag": "維C修護晚霜",
+    "name": "NAPARA Vitamin C Night Cream 維C晚霜",
+    "price": 1680,
+    "officialUsd": 225,
+    "desc": "高活性維他命 C 夜間修護晚霜，針對暗沉疲倦肌密集提亮滋潤。",
+    "highlights": [
+      "夜間均勻膚色、淡化疲態",
+      "滋潤不厚重，一覺醒來透亮有神"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/napara-night.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-nightcream-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 夜間深層修護原理",
+          "title": "把握黃金修護期\n瞓醒肌膚飽滿彈嫩",
+          "points": [
+            "豐潤修護微滴深層滲透，於夜間密集修補受損屏障",
+            "支援膠原與彈性纖維重整，改善細紋與乾燥鬆弛",
+            "第二朝起身摸落軟滑有光澤，上妝更貼服"
+          ],
+          "badge": "晚間密集抗老修護核心"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步手法",
+          "title": "由內向外輕推\n順紋理向上提拉",
+          "points": [
+            "潔面爽膚後取適量於掌心微微回溫",
+            "沿兩頰、下顎線由內向外輕柔推開",
+            "掌心輕按 5 秒幫助活性成分深層吸收"
+          ],
+          "badge": "早晚適用 · 配合儀器效果更佳"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-ba/ba-hix-night-cream.jpg",
+        "label": "前後對比 · 使用 6 週夜間修護實測",
+        "afterBadge": "使用 6 週"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$14",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "napara-vc",
+    "brand": "NAPARA",
+    "tag": "亮白精華",
+    "name": "NAPARA Active Glow Vitamin C Serum 維C精華",
+    "price": 2680,
+    "officialUsd": 350,
+    "desc": "高濃度活性維 C 亮白精華，直擊暗啞蠟黃，打造透亮水光肌。",
+    "highlights": [
+      "快速滲透肌底，提亮均勻膚色",
+      "配搭日夜霜使用效果更顯著"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/napara-vc.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-vitc-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 高活維 C 抗氧提亮原理",
+          "title": "截擊暗沉氧化\n由肌底透出亮白光",
+          "points": [
+            "高穩定維他命 C 微滴形成抗氧保護罩，對抗黃氣",
+            "淡化膚色不均與倦容，令肌膚重現通透光澤",
+            "同時促進膠原活力，提亮兼顧彈嫩細緻"
+          ],
+          "badge": "暗沉蠟黃肌必備提亮精華"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步導入手法",
+          "title": "爽膚後即刻搽\n輕按全臉鎖住光澤",
+          "points": [
+            "爽膚水後取 2–3 滴於掌心輕輕按壓全臉",
+            "暗沉或色斑位置可重點輕拍多一層",
+            "日間使用配合防曬／日霜，抗氧提亮事半功倍"
+          ],
+          "badge": "早晚適用 · 零黏膩極速吸收"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$22",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "elesq-ab-cream",
+    "brand": "ELESQ",
+    "tag": "保濕面霜",
+    "name": "ELESQ Aqua Balancing Cream 保濕面霜",
+    "price": 1476,
+    "officialUsd": 210,
+    "desc": "專為配搭 DUALSONIC 儀器後黃金修護期而設，深層補水鎖緊膠原。",
+    "highlights": [
+      "儀器後黃金吸收期必配：即時舒緩兼倍大光澤感",
+      "質地輕盈絲滑，清爽唔笠"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/elesq-ab-cream.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-daycream-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 日間鎖水屏障原理",
+          "title": "輕盈水光保護膜\n全日鎖水唔泛油",
+          "points": [
+            "於肌表形成透氣保濕屏障，鎖住微細水分子",
+            "抵禦冷氣乾燥與日間環境壓力，長效水潤貼妝",
+            "質地絲滑秒吸收，搽完即刻透出自然健康光澤"
+          ],
+          "badge": "日間保濕＋妝前打底首選"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步手法",
+          "title": "由內向外輕推\n順紋理向上提拉",
+          "points": [
+            "潔面爽膚後取適量於掌心微微回溫",
+            "沿兩頰、下顎線由內向外輕柔推開",
+            "掌心輕按 5 秒幫助活性成分深層吸收"
+          ],
+          "badge": "早晚適用 · 配合儀器效果更佳"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$12",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "elesq-ab-eye",
+    "brand": "ELESQ",
+    "tag": "保濕眼精華",
+    "name": "ELESQ Aqua Balancing Eye Serum 保濕眼精華",
+    "price": 738,
+    "officialUsd": 105,
+    "desc": "水感保濕眼部精華，針對乾燥乾紋與浮腫，輕盈好吸收唔起油脂粒。",
+    "highlights": [
+      "專為眼周幼嫩肌膚設計，補水淡乾紋",
+      "配搭儀器眼部模式效果更出眾"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/elesq-ab-eye.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-eye-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 眼周微循環緊緻原理",
+          "title": "撫平眼底細紋\n提亮倦容淡化暗沉",
+          "points": [
+            "針對極薄眼周肌膚設計，絲滑精華溫和滲透唔起油脂粒",
+            "促進眼周微循環，改善黑眼圈暗沉與浮腫疲態",
+            "補充眼底彈力支撐，令眼神即時明亮有神"
+          ],
+          "badge": "專攻眼紋、眼袋與黑眼圈"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-3-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步點按手法",
+          "title": "無名指輕點提拉\n零拉扯最呵護眼周",
+          "points": [
+            "取半粒米份量於無名指腹輕輕點開",
+            "由內眼角沿眼底向外至太陽穴輕點按壓",
+            "切忌大力拉扯，輕拍至吸收即見柔滑光澤"
+          ],
+          "badge": "早晚適用 · 唔起油脂粒"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$6",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "elesq-ab-toner",
+    "brand": "ELESQ",
+    "tag": "保濕爽膚水",
+    "name": "ELESQ Aqua Balancing Toner 保濕爽膚水",
+    "price": 622,
+    "officialUsd": 88,
+    "desc": "水油平衡保濕爽膚水，洗完面第一步迅速補水軟化角質。",
+    "highlights": [
+      "即時解渴保濕，提升後續面霜吸收",
+      "敏弱乾燥肌皆適用"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/elesq-ab-toner.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-toner-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 淨化毛孔與導入原理",
+          "title": "微米水分子滲透\n打開肌底吸收通道",
+          "points": [
+            "潔面後即時二次清潔，平衡肌膚水油與 pH 值",
+            "微細保濕因子迅速浸潤角質層，細緻收斂毛孔",
+            "為後續精華同面霜打好底，吸收效果事半功倍"
+          ],
+          "badge": "每日護膚第 1 步關鍵打底"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步拍水手法",
+          "title": "輕抹再輕拍\n即時注滿水分",
+          "points": [
+            "潔面後以化妝棉沾濕，由內向外輕拭全臉",
+            "再倒適量於掌心，輕拍兩頰與乾燥位至吸收",
+            "趁肌膚微濕即刻搽精華，鎖水力即時倍增"
+          ],
+          "badge": "早晚必備 · 濕敷急救亦得"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-ba/ba-hix-toner-glow.jpg",
+        "label": "前後對比 · 使用 4 週水油平衡實測",
+        "afterBadge": "使用 4 週"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$5",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "elesq-lc-cream",
+    "brand": "ELESQ",
+    "tag": "緊緻面霜",
+    "name": "ELESQ Lifting Control Cream 緊緻面霜",
+    "price": 1476,
+    "officialUsd": 210,
+    "desc": "抗老緊緻拉提面霜，重點改善輪廓鬆弛與彈性流失，鎖緊 HIFU 提拉效果。",
+    "highlights": [
+      "專攻緊緻彈性，延長儀器拉提效果",
+      "豐潤細滑，熟齡肌最愛"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/elesq-lc-cream.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-daycream-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 日間鎖水屏障原理",
+          "title": "輕盈水光保護膜\n全日鎖水唔泛油",
+          "points": [
+            "於肌表形成透氣保濕屏障，鎖住微細水分子",
+            "抵禦冷氣乾燥與日間環境壓力，長效水潤貼妝",
+            "質地絲滑秒吸收，搽完即刻透出自然健康光澤"
+          ],
+          "badge": "日間保濕＋妝前打底首選"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步手法",
+          "title": "由內向外輕推\n順紋理向上提拉",
+          "points": [
+            "潔面爽膚後取適量於掌心微微回溫",
+            "沿兩頰、下顎線由內向外輕柔推開",
+            "掌心輕按 5 秒幫助活性成分深層吸收"
+          ],
+          "badge": "早晚適用 · 配合儀器效果更佳"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$12",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "elesq-lc-eye",
+    "brand": "ELESQ",
+    "tag": "緊緻眼霜",
+    "name": "ELESQ Lifting Control Eye Cream 緊緻眼霜",
+    "price": 738,
+    "officialUsd": 105,
+    "desc": "緊緻抗皺眼霜，針對眼尾細紋與下垂，重塑緊實明眸。",
+    "highlights": [
+      "密集滋潤眼周，撫平乾紋細紋",
+      "早晚輕點按壓，緊緻提亮"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/elesq-lc-eye.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-eye-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 眼周微循環緊緻原理",
+          "title": "撫平眼底細紋\n提亮倦容淡化暗沉",
+          "points": [
+            "針對極薄眼周肌膚設計，絲滑精華溫和滲透唔起油脂粒",
+            "促進眼周微循環，改善黑眼圈暗沉與浮腫疲態",
+            "補充眼底彈力支撐，令眼神即時明亮有神"
+          ],
+          "badge": "專攻眼紋、眼袋與黑眼圈"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-3-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步點按手法",
+          "title": "無名指輕點提拉\n零拉扯最呵護眼周",
+          "points": [
+            "取半粒米份量於無名指腹輕輕點開",
+            "由內眼角沿眼底向外至太陽穴輕點按壓",
+            "切忌大力拉扯，輕拍至吸收即見柔滑光澤"
+          ],
+          "badge": "早晚適用 · 唔起油脂粒"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$6",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "elesq-lc-toner",
+    "brand": "ELESQ",
+    "tag": "緊緻爽膚水",
+    "name": "ELESQ Lifting Control Toner 緊緻爽膚水",
+    "price": 622,
+    "officialUsd": 88,
+    "desc": "緊緻彈潤爽膚水，潔面後即時喚醒肌膚彈性，為抗老護理打好基礎。",
+    "highlights": [
+      "保濕同時注入緊緻能量",
+      "配搭 Lifting Control 面霜眼霜組成全套"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/elesq-lc-toner.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-toner-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 淨化毛孔與導入原理",
+          "title": "微米水分子滲透\n打開肌底吸收通道",
+          "points": [
+            "潔面後即時二次清潔，平衡肌膚水油與 pH 值",
+            "微細保濕因子迅速浸潤角質層，細緻收斂毛孔",
+            "為後續精華同面霜打好底，吸收效果事半功倍"
+          ],
+          "badge": "每日護膚第 1 步關鍵打底"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步拍水手法",
+          "title": "輕抹再輕拍\n即時注滿水分",
+          "points": [
+            "潔面後以化妝棉沾濕，由內向外輕拭全臉",
+            "再倒適量於掌心，輕拍兩頰與乾燥位至吸收",
+            "趁肌膚微濕即刻搽精華，鎖水力即時倍增"
+          ],
+          "badge": "早晚必備 · 濕敷急救亦得"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-ba/ba-hix-toner-glow.jpg",
+        "label": "前後對比 · 使用 4 週水油平衡實測",
+        "afterBadge": "使用 4 週"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$5",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "doena-ampoule",
+    "brand": "DO-ENA",
+    "tag": "高濃膠原安瓶",
+    "name": "DO-ENA Lifting Collagen Ampoule 膠原安瓶",
+    "price": 550,
+    "officialUsd": 80,
+    "desc": "高濃度活性膠原安瓶直達肌底，為乾燥缺水肌迅速注入光澤彈性。",
+    "highlights": [
+      "高濃膠原迅速滲透，一抹即見水潤透亮光澤",
+      "配搭 Alto 美容儀導入吸收加倍"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/doena-ampoule.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-daycream-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 日間鎖水屏障原理",
+          "title": "輕盈水光保護膜\n全日鎖水唔泛油",
+          "points": [
+            "於肌表形成透氣保濕屏障，鎖住微細水分子",
+            "抵禦冷氣乾燥與日間環境壓力，長效水潤貼妝",
+            "質地絲滑秒吸收，搽完即刻透出自然健康光澤"
+          ],
+          "badge": "日間保濕＋妝前打底首選"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步手法",
+          "title": "由內向外輕推\n順紋理向上提拉",
+          "points": [
+            "潔面爽膚後取適量於掌心微微回溫",
+            "沿兩頰、下顎線由內向外輕柔推開",
+            "掌心輕按 5 秒幫助活性成分深層吸收"
+          ],
+          "badge": "早晚適用 · 配合儀器效果更佳"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$5",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "doena-toner",
+    "brand": "DO-ENA",
+    "tag": "膠原爽膚水",
+    "name": "DO-ENA Lifting Collagen Toner 膠原爽膚水",
+    "price": 430,
+    "officialUsd": 62,
+    "desc": "膠原蛋白爽膚水，溫和補水緊緻，高性價比日常打底之選。",
+    "highlights": [
+      "清爽保濕，提升肌膚水潤彈性",
+      "極適合配搭安瓶與面霜做入門套裝"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/doena-toner.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-toner-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 淨化毛孔與導入原理",
+          "title": "微米水分子滲透\n打開肌底吸收通道",
+          "points": [
+            "潔面後即時二次清潔，平衡肌膚水油與 pH 值",
+            "微細保濕因子迅速浸潤角質層，細緻收斂毛孔",
+            "為後續精華同面霜打好底，吸收效果事半功倍"
+          ],
+          "badge": "每日護膚第 1 步關鍵打底"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步拍水手法",
+          "title": "輕抹再輕拍\n即時注滿水分",
+          "points": [
+            "潔面後以化妝棉沾濕，由內向外輕拭全臉",
+            "再倒適量於掌心，輕拍兩頰與乾燥位至吸收",
+            "趁肌膚微濕即刻搽精華，鎖水力即時倍增"
+          ],
+          "badge": "早晚必備 · 濕敷急救亦得"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-ba/ba-doena-toner.jpg",
+        "label": "前後對比 · 急救乾紋與膠原彈潤飽滿",
+        "afterBadge": "使用 4 週"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$5",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "doena-cream",
+    "brand": "DO-ENA",
+    "tag": "膠原面霜",
+    "name": "DO-ENA Lifting Collagen Cream 膠原面霜",
+    "price": 630,
+    "officialUsd": 90,
+    "desc": "膠原緊緻修護面霜，長效鎖水彈潤，完成日常抗初老最後一步。",
+    "highlights": [
+      "鎖住安瓶養分，令肌膚持久飽滿",
+      "深層鎖水修護，令肌膚持久飽滿彈潤"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/doena-cream.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-daycream-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 日間鎖水屏障原理",
+          "title": "輕盈水光保護膜\n全日鎖水唔泛油",
+          "points": [
+            "於肌表形成透氣保濕屏障，鎖住微細水分子",
+            "抵禦冷氣乾燥與日間環境壓力，長效水潤貼妝",
+            "質地絲滑秒吸收，搽完即刻透出自然健康光澤"
+          ],
+          "badge": "日間保濕＋妝前打底首選"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步手法",
+          "title": "由內向外輕推\n順紋理向上提拉",
+          "points": [
+            "潔面爽膚後取適量於掌心微微回溫",
+            "沿兩頰、下顎線由內向外輕柔推開",
+            "掌心輕按 5 秒幫助活性成分深層吸收"
+          ],
+          "badge": "早晚適用 · 配合儀器效果更佳"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$5",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "lio-wp-day",
+    "brand": "LIONESSE",
+    "tag": "白珍珠日霜",
+    "name": "LIONESSE White Pearl Day Moisturizer 白珍珠日霜",
+    "price": 2350,
+    "officialUsd": 320,
+    "desc": "奢華白珍珠亮白保濕日霜，日間提亮防暗沉，重現通透陶瓷肌。",
+    "highlights": [
+      "專櫃人氣白珍珠亮白系列，送禮自用極具高級感",
+      "絲滑易推，全日水潤透亮"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/lio-wp-day.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-daycream-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 日間鎖水屏障原理",
+          "title": "輕盈水光保護膜\n全日鎖水唔泛油",
+          "points": [
+            "於肌表形成透氣保濕屏障，鎖住微細水分子",
+            "抵禦冷氣乾燥與日間環境壓力，長效水潤貼妝",
+            "質地絲滑秒吸收，搽完即刻透出自然健康光澤"
+          ],
+          "badge": "日間保濕＋妝前打底首選"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步手法",
+          "title": "由內向外輕推\n順紋理向上提拉",
+          "points": [
+            "潔面爽膚後取適量於掌心微微回溫",
+            "沿兩頰、下顎線由內向外輕柔推開",
+            "掌心輕按 5 秒幫助活性成分深層吸收"
+          ],
+          "badge": "早晚適用 · 配合儀器效果更佳"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-ba/ba-hix-day-cream.jpg",
+        "label": "前後對比 · 使用 4 週水潤提亮實測",
+        "afterBadge": "使用 4 週"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$20",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "lio-wp-night",
+    "brand": "LIONESSE",
+    "tag": "白珍珠晚霜",
+    "name": "LIONESSE White Pearl Night Cream 白珍珠晚霜",
+    "price": 2350,
+    "officialUsd": 320,
+    "desc": "白珍珠夜間密集修護晚霜，睡眠中深層滋養亮白，改善疲態。",
+    "highlights": [
+      "與白珍珠日霜日夜接力，均勻提亮膚色",
+      "豐潤不油膩"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/lio-wp-night.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-nightcream-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 夜間深層修護原理",
+          "title": "把握黃金修護期\n瞓醒肌膚飽滿彈嫩",
+          "points": [
+            "豐潤修護微滴深層滲透，於夜間密集修補受損屏障",
+            "支援膠原與彈性纖維重整，改善細紋與乾燥鬆弛",
+            "第二朝起身摸落軟滑有光澤，上妝更貼服"
+          ],
+          "badge": "晚間密集抗老修護核心"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步手法",
+          "title": "由內向外輕推\n順紋理向上提拉",
+          "points": [
+            "潔面爽膚後取適量於掌心微微回溫",
+            "沿兩頰、下顎線由內向外輕柔推開",
+            "掌心輕按 5 秒幫助活性成分深層吸收"
+          ],
+          "badge": "早晚適用 · 配合儀器效果更佳"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-ba/ba-hix-night-cream.jpg",
+        "label": "前後對比 · 使用 6 週夜間修護實測",
+        "afterBadge": "使用 6 週"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$20",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "lio-wp-vc",
+    "brand": "LIONESSE",
+    "tag": "白珍珠維C精華",
+    "name": "LIONESSE White Pearl Vitamin C Serum 維C精華",
+    "price": 3000,
+    "officialUsd": 400,
+    "desc": "高濃度維他命 C 亮白精華，重點提亮暗沉與色斑，倍大日夜霜效果。",
+    "highlights": [
+      "光澤感即時提升",
+      "白珍珠系列核心精華"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/lio-wp-vc.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-vitc-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 高活維 C 抗氧提亮原理",
+          "title": "截擊暗沉氧化\n由肌底透出亮白光",
+          "points": [
+            "高穩定維他命 C 微滴形成抗氧保護罩，對抗黃氣",
+            "淡化膚色不均與倦容，令肌膚重現通透光澤",
+            "同時促進膠原活力，提亮兼顧彈嫩細緻"
+          ],
+          "badge": "暗沉蠟黃肌必備提亮精華"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步導入手法",
+          "title": "爽膚後即刻搽\n輕按全臉鎖住光澤",
+          "points": [
+            "爽膚水後取 2–3 滴於掌心輕輕按壓全臉",
+            "暗沉或色斑位置可重點輕拍多一層",
+            "日間使用配合防曬／日霜，抗氧提亮事半功倍"
+          ],
+          "badge": "早晚適用 · 零黏膩極速吸收"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$25",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "lio-wp-cleanser",
+    "brand": "LIONESSE",
+    "tag": "白珍珠潔面",
+    "name": "LIONESSE White Pearl Facial Cleanser 潔面乳",
+    "price": 2350,
+    "officialUsd": 315,
+    "desc": "溫和潔淨同時保濕亮膚，洗完面清爽不緊繃。",
+    "highlights": [
+      "溫和帶走污垢油脂，保留天然水潤屏障"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/lio-wp-cleanser.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-peel-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 溫和代謝淨化原理",
+          "title": "軟化老廢角質\n疏通毛孔即時透亮",
+          "points": [
+            "植物酵素溫和包裹死皮，零磨砂顆粒唔傷肌膚屏障",
+            "清走毛孔堆積油脂與暗沉，即時摸落嫩滑細緻",
+            "打開後續吸收通道，令精華面霜吸收力倍增"
+          ],
+          "badge": "專櫃手背 30 秒實測即時見效"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步去角質手法",
+          "title": "乾手乾臉打圈\n每週 1–2 次就夠",
+          "points": [
+            "潔面抹乾後取適量塗於 T 字位及兩頰",
+            "指腹輕柔打圈 20–30 秒，帶走老廢角質",
+            "清水沖淨後即刻拍爽膚水，鎖住嫩滑水光"
+          ],
+          "badge": "溫和不刺激 · 敏感肌亦適用"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$20",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "lio-amber-serum",
+    "brand": "LIONESSE",
+    "tag": "琥珀眼精華",
+    "name": "LIONESSE Amber Eye Serum 琥珀眼精華",
+    "price": 3100,
+    "officialUsd": 415,
+    "desc": "奢華琥珀眼部精華，集中修護眼周細紋與疲倦暗沉。",
+    "highlights": [
+      "輕盈精華質地，直達眼周肌底",
+      "配搭琥珀眼霜雙重抗老"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/lio-amber-serum.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-daycream-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 日間鎖水屏障原理",
+          "title": "輕盈水光保護膜\n全日鎖水唔泛油",
+          "points": [
+            "於肌表形成透氣保濕屏障，鎖住微細水分子",
+            "抵禦冷氣乾燥與日間環境壓力，長效水潤貼妝",
+            "質地絲滑秒吸收，搽完即刻透出自然健康光澤"
+          ],
+          "badge": "日間保濕＋妝前打底首選"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步手法",
+          "title": "由內向外輕推\n順紋理向上提拉",
+          "points": [
+            "潔面爽膚後取適量於掌心微微回溫",
+            "沿兩頰、下顎線由內向外輕柔推開",
+            "掌心輕按 5 秒幫助活性成分深層吸收"
+          ],
+          "badge": "早晚適用 · 配合儀器效果更佳"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$26",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "lio-amber-cream",
+    "brand": "LIONESSE",
+    "tag": "琥珀眼霜",
+    "name": "LIONESSE Amber Dark Circle Eye Cream 琥珀眼霜",
+    "price": 3100,
+    "officialUsd": 415,
+    "desc": "針對黑眼圈、眼袋與細紋嘅高效奢華眼霜，令雙眼重現神采。",
+    "highlights": [
+      "密集淡化黑眼圈與乾紋",
+      "澳門旅客高回購眼部皇牌"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/lio-amber-cream.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-daycream-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 日間鎖水屏障原理",
+          "title": "輕盈水光保護膜\n全日鎖水唔泛油",
+          "points": [
+            "於肌表形成透氣保濕屏障，鎖住微細水分子",
+            "抵禦冷氣乾燥與日間環境壓力，長效水潤貼妝",
+            "質地絲滑秒吸收，搽完即刻透出自然健康光澤"
+          ],
+          "badge": "日間保濕＋妝前打底首選"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步手法",
+          "title": "由內向外輕推\n順紋理向上提拉",
+          "points": [
+            "潔面爽膚後取適量於掌心微微回溫",
+            "沿兩頰、下顎線由內向外輕柔推開",
+            "掌心輕按 5 秒幫助活性成分深層吸收"
+          ],
+          "badge": "早晚適用 · 配合儀器效果更佳"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$26",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "lio-opal-serum",
+    "brand": "LIONESSE",
+    "tag": "頂級膠原精華",
+    "name": "LIONESSE Opal Sheer Collagen Serum 膠原精華",
+    "price": 7820,
+    "officialUsd": 1050,
+    "desc": "蛋白石高濃膠原緊緻精華，為熟齡肌注入極致彈力與光澤。",
+    "highlights": [
+      "高端抗老系列核心精華",
+      "配搭 Opal 溶融面膜效果驚艷"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/lio-opal-serum.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-collagen-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 膠原彈力網支撐原理",
+          "title": "重織肌底彈力網\n由內向外撐起輪廓",
+          "points": [
+            "高濃膠原與胜肽微分子直達肌底，補充流失彈力",
+            "如同為肌膚注入隱形彈簧網，改善鬆弛與下垂感",
+            "持續使用輪廓更緊緻飽滿，觸感細嫩有彈性"
+          ],
+          "badge": "緊緻抗老必備核心主力"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步手法",
+          "title": "由內向外輕推\n順紋理向上提拉",
+          "points": [
+            "潔面爽膚後取適量於掌心微微回溫",
+            "沿兩頰、下顎線由內向外輕柔推開",
+            "掌心輕按 5 秒幫助活性成分深層吸收"
+          ],
+          "badge": "早晚適用 · 配合儀器效果更佳"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$65",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "lio-opal-mask",
+    "brand": "LIONESSE",
+    "tag": "頂級溶融面膜",
+    "name": "LIONESSE Opal Sheer Melting Mask 溶融面膜",
+    "price": 9385,
+    "officialUsd": 1250,
+    "desc": "奢華蛋白石溶融修護面膜，即時深層滋養緊緻，院線級居家享受。",
+    "highlights": [
+      "敷完即時見到飽滿透亮感",
+      "VIP 高單價禮遇首選"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/lio-opal-mask.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-mask-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 溫熱／溶融導入原理",
+          "title": "深層軟化打開毛孔\n奢華養分直達肌底",
+          "points": [
+            "接觸肌膚即時釋放溫潤修護能量，舒緩並打開吸收通道",
+            "一邊溫和帶走深層濁質，一邊注入高濃膠原與礦物精華",
+            "敷完 10 分鐘即時呈現專櫃級水光透亮感"
+          ],
+          "badge": "每週 1–2 次居家奢華 SPA"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步手法",
+          "title": "由內向外輕推\n順紋理向上提拉",
+          "points": [
+            "潔面爽膚後取適量於掌心微微回溫",
+            "沿兩頰、下顎線由內向外輕柔推開",
+            "掌心輕按 5 秒幫助活性成分深層吸收"
+          ],
+          "badge": "早晚適用 · 配合儀器效果更佳"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-ba/ba-lio-opal-mask.jpg",
+        "label": "前後對比 · 溶融補水透亮與飽滿水光肌"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$78",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "cel-beta-filler",
+    "brand": "CELESTOLITE",
+    "tag": "法令紋王牌大支裝",
+    "name": "CELESTOLITE Cosmic Enhancing Beta Filler 全臉撫紋精華 (大 Filler)",
+    "price": 15890,
+    "officialUsd": 2150,
+    "desc": "大容量全臉加強版即時撫紋精華，專攻深刻法令紋、木偶紋、額頭紋與眼袋，現場實測前後對比極度震撼。",
+    "highlights": [
+      "大支裝全臉＋眼袋通用：法令紋即時視覺撫平首選",
+      "專櫃現場 60 秒半臉實測對比，重要場合急救神器"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/cel-age-revive.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-plump-support.jpg",
+        "label": "底層填充支撐原理",
+        "cardOverlay": {
+          "kicker": "01 · 底層填充支撐原理",
+          "title": "微球填充承托\n撐起底層凹陷紋",
+          "points": [
+            "搽落去即時形成隱形彈力微網，有感填補凹陷位",
+            "從底層溫和承托法令紋、木偶紋及眼袋細紋",
+            "透明質酸微球＋胜肽協同，緊緻同時保持自然表情"
+          ],
+          "badge": "專櫃現場 60 秒半臉實測首選"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-3-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步輕點手法",
+          "title": "輕點向上提拉\n唔使打圈揉搓",
+          "points": [
+            "爽膚水後取一粒米份量於指尖",
+            "重點輕點於法令紋、眼底或額頭紋",
+            "順肌膚紋理向上輕拍提拉至吸收"
+          ],
+          "badge": "早晚可用 · 妝前打底更貼服"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-ba/ba-hix-nasolabial-1.jpg",
+        "label": "自然實測 · 使用 1 個月",
+        "afterBadge": "使用 1 個月"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-ba/ba-hix-filler-3m.jpg",
+        "label": "自然實測 · 使用 3 個月",
+        "afterBadge": "使用 3 個月"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-ba/ba-hix-filler-6m.jpg",
+        "label": "自然實測 · 6 個月療程",
+        "afterBadge": "6 個月 Full Treatment"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 支用足 6 個月\n專櫃級日常抗老",
+          "points": [
+            "大容量全臉＋眼周通用，一支抵多支",
+            "6 個月療程計，平均每日約 HK$88",
+            "澳門專櫃限定：買大送細尊貴禮遇"
+          ],
+          "badge": "附專屬大小支配搭建議"
+        }
+      }
+    ]
+  },
+  {
+    "id": "cel-night",
+    "brand": "CELESTOLITE",
+    "tag": "星曜晚霜",
+    "name": "CELESTOLITE Estrella Night Cream 晚霜",
+    "price": 2405,
+    "officialUsd": 325,
+    "desc": "隕石星曜修護晚霜，夜間密集修護緊緻，重塑細緻嫩滑膚質。",
+    "highlights": [
+      "溫和滋養，改善乾燥粗糙",
+      "高回購奢華晚霜"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/cel-night.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-nightcream-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 夜間深層修護原理",
+          "title": "把握黃金修護期\n瞓醒肌膚飽滿彈嫩",
+          "points": [
+            "豐潤修護微滴深層滲透，於夜間密集修補受損屏障",
+            "支援膠原與彈性纖維重整，改善細紋與乾燥鬆弛",
+            "第二朝起身摸落軟滑有光澤，上妝更貼服"
+          ],
+          "badge": "晚間密集抗老修護核心"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步手法",
+          "title": "由內向外輕推\n順紋理向上提拉",
+          "points": [
+            "潔面爽膚後取適量於掌心微微回溫",
+            "沿兩頰、下顎線由內向外輕柔推開",
+            "掌心輕按 5 秒幫助活性成分深層吸收"
+          ],
+          "badge": "早晚適用 · 配合儀器效果更佳"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-ba/ba-hix-night-cream.jpg",
+        "label": "前後對比 · 使用 6 週夜間修護實測",
+        "afterBadge": "使用 6 週"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$20",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "cel-vc",
+    "brand": "CELESTOLITE",
+    "tag": "煥采維C精華",
+    "name": "CELESTOLITE Estrella Renewing Vitamin C Serum",
+    "price": 2430,
+    "officialUsd": 330,
+    "desc": "星曜煥采維他命 C 精華，提亮暗沉均勻膚色，激發肌膚光采。",
+    "highlights": [
+      "高活性亮白成分",
+      "早晚皆可使用"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/cel-renewing-vc.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-vitc-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 高活維 C 抗氧提亮原理",
+          "title": "截擊暗沉氧化\n由肌底透出亮白光",
+          "points": [
+            "高穩定維他命 C 微滴形成抗氧保護罩，對抗黃氣",
+            "淡化膚色不均與倦容，令肌膚重現通透光澤",
+            "同時促進膠原活力，提亮兼顧彈嫩細緻"
+          ],
+          "badge": "暗沉蠟黃肌必備提亮精華"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步導入手法",
+          "title": "爽膚後即刻搽\n輕按全臉鎖住光澤",
+          "points": [
+            "爽膚水後取 2–3 滴於掌心輕輕按壓全臉",
+            "暗沉或色斑位置可重點輕拍多一層",
+            "日間使用配合防曬／日霜，抗氧提亮事半功倍"
+          ],
+          "badge": "早晚適用 · 零黏膩極速吸收"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$20",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "cel-nova",
+    "brand": "CELESTOLITE",
+    "tag": "亮白精華",
+    "name": "CELESTOLITE Nova Bright Glow-C Serum",
+    "price": 3120,
+    "officialUsd": 420,
+    "desc": "進階亮白精華，針對頑固暗啞與不均膚色，打造鑽石光感肌。",
+    "highlights": [
+      "專攻光澤度與通透感"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/cel-nova.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-vitc-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 高活維 C 抗氧提亮原理",
+          "title": "截擊暗沉氧化\n由肌底透出亮白光",
+          "points": [
+            "高穩定維他命 C 微滴形成抗氧保護罩，對抗黃氣",
+            "淡化膚色不均與倦容，令肌膚重現通透光澤",
+            "同時促進膠原活力，提亮兼顧彈嫩細緻"
+          ],
+          "badge": "暗沉蠟黃肌必備提亮精華"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步導入手法",
+          "title": "爽膚後即刻搽\n輕按全臉鎖住光澤",
+          "points": [
+            "爽膚水後取 2–3 滴於掌心輕輕按壓全臉",
+            "暗沉或色斑位置可重點輕拍多一層",
+            "日間使用配合防曬／日霜，抗氧提亮事半功倍"
+          ],
+          "badge": "早晚適用 · 零黏膩極速吸收"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$26",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "cel-luna-touch",
+    "brand": "CELESTOLITE",
+    "tag": "月光修護",
+    "name": "CELESTOLITE Luna Luminous Touch",
+    "price": 6410,
+    "officialUsd": 860,
+    "desc": "月光煥采重點修護精華，撫紋提亮一步到位。",
+    "highlights": [
+      "高階抗老亮膚單品"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/cel-luna-touch.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-collagen-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 膠原彈力網支撐原理",
+          "title": "重織肌底彈力網\n由內向外撐起輪廓",
+          "points": [
+            "高濃膠原與胜肽微分子直達肌底，補充流失彈力",
+            "如同為肌膚注入隱形彈簧網，改善鬆弛與下垂感",
+            "持續使用輪廓更緊緻飽滿，觸感細嫩有彈性"
+          ],
+          "badge": "緊緻抗老必備核心主力"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步手法",
+          "title": "由內向外輕推\n順紋理向上提拉",
+          "points": [
+            "潔面爽膚後取適量於掌心微微回溫",
+            "沿兩頰、下顎線由內向外輕柔推開",
+            "掌心輕按 5 秒幫助活性成分深層吸收"
+          ],
+          "badge": "早晚適用 · 配合儀器效果更佳"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$53",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "cel-luna-lava",
+    "brand": "CELESTOLITE",
+    "tag": "溫熱面膜",
+    "name": "CELESTOLITE Luna Lava Mask 火山溫熱面膜",
+    "price": 6560,
+    "officialUsd": 880,
+    "desc": "獨特溫熱發熱面膜，深層淨化毛孔同時促進微循環，敷完即見紅潤透亮。",
+    "highlights": [
+      "現場手背溫熱體驗極具記憶點"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/cel-luna-lava.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-mask-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 溫熱／溶融導入原理",
+          "title": "深層軟化打開毛孔\n奢華養分直達肌底",
+          "points": [
+            "接觸肌膚即時釋放溫潤修護能量，舒緩並打開吸收通道",
+            "一邊溫和帶走深層濁質，一邊注入高濃膠原與礦物精華",
+            "敷完 10 分鐘即時呈現專櫃級水光透亮感"
+          ],
+          "badge": "每週 1–2 次居家奢華 SPA"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步手法",
+          "title": "由內向外輕推\n順紋理向上提拉",
+          "points": [
+            "潔面爽膚後取適量於掌心微微回溫",
+            "沿兩頰、下顎線由內向外輕柔推開",
+            "掌心輕按 5 秒幫助活性成分深層吸收"
+          ],
+          "badge": "早晚適用 · 配合儀器效果更佳"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-ba/ba-cel-luna-lava.jpg",
+        "label": "前後對比 · 溫熱排毒收細毛孔與紅潤光澤"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$55",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "cel-jade",
+    "brand": "CELESTOLITE",
+    "tag": "翡翠微珠霜",
+    "name": "CELESTOLITE Jade Spectra Bead Cream",
+    "price": 7000,
+    "officialUsd": 940,
+    "desc": "翡翠微珠抗老面霜，塗抹瞬間釋放鮮活修護能量。",
+    "highlights": [
+      "微珠鎖鮮科技，緊緻潤澤"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/cel-jade.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-nightcream-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 夜間深層修護原理",
+          "title": "把握黃金修護期\n瞓醒肌膚飽滿彈嫩",
+          "points": [
+            "豐潤修護微滴深層滲透，於夜間密集修補受損屏障",
+            "支援膠原與彈性纖維重整，改善細紋與乾燥鬆弛",
+            "第二朝起身摸落軟滑有光澤，上妝更貼服"
+          ],
+          "badge": "晚間密集抗老修護核心"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步手法",
+          "title": "由內向外輕推\n順紋理向上提拉",
+          "points": [
+            "潔面爽膚後取適量於掌心微微回溫",
+            "沿兩頰、下顎線由內向外輕柔推開",
+            "掌心輕按 5 秒幫助活性成分深層吸收"
+          ],
+          "badge": "早晚適用 · 配合儀器效果更佳"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 價值與專櫃禮遇",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$58",
+          "points": [
+            "濃縮高活性配方，每次只需少量已足夠全臉",
+            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "澳門專櫃享專屬禮遇及專業膚質跟進"
+          ],
+          "badge": "專櫃熱賣 · 建議配搭全套療程"
+        }
+      }
+    ]
+  },
+  {
+    "id": "set-doena-trio",
+    "brand": "精選套裝",
+    "tag": "親民入門首選",
+    "name": "DO-ENA 高濃膠原煥活全套禮盒（爽膚水＋安瓶＋面霜）",
+    "price": 1480,
+    "officialUsd": 232,
+    "desc": "韓國 Dualsonic 旗下膠原煥活三步曲：膠原爽膚水＋高濃膠原安瓶＋膠原修護面霜，輕鬆入手全套韓系水光保養。",
+    "highlights": [
+      "超高性價比全套 3 件禮盒（單買原價 MOP 1,610）",
+      "送禮自用皆宜，配搭美容儀導入吸收效果倍增"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/set-doena-trio.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-collagen-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 全套協同倍效原理",
+          "title": "步驟環環相扣\n1+1 大於 2 療程效果",
+          "points": [
+            "由清潔導入、核心精華到鎖水緊緻，全套成分完美互補",
+            "避免不同品牌成分衝突，穩定發揮最高修護效能",
+            "一套搞掂早晚完整流程，客人返屋企即刻識用"
+          ],
+          "badge": "專櫃最受歡迎全效配搭方案"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步手法",
+          "title": "由內向外輕推\n順紋理向上提拉",
+          "points": [
+            "潔面爽膚後取適量於掌心微微回溫",
+            "沿兩頰、下顎線由內向外輕柔推開",
+            "掌心輕按 5 秒幫助活性成分深層吸收"
+          ],
+          "badge": "早晚適用 · 配合儀器效果更佳"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 套裝專屬禮遇",
+          "title": "全套專享套裝價\n比單買更抵更齊全",
+          "points": [
+            "一次過配齊黃金護膚步驟，慳返逐件配搭煩惱",
+            "平均每日只需數十元，享受完整澳門專櫃級療程",
+            "專櫃現場提供一對一用法教學及售後跟進"
+          ],
+          "badge": "澳門專櫃限定尊享套裝"
+        }
+      }
+    ]
+  },
+  {
+    "id": "set-elesq-aqua",
+    "brand": "精選套裝",
+    "tag": "人氣全套禮盒",
+    "name": "ELESQ 水衡保濕修護全套禮盒（爽膚水＋眼精華＋保濕面霜）",
+    "price": 2798,
+    "officialUsd": 403,
+    "desc": "韓國 ELESQ 皇牌水衡保濕全套 3 件：水衡爽膚水＋水感眼部精華＋深層保濕面霜，一站式鎖水亮澤。",
+    "highlights": [
+      "全套 3 件專櫃禮遇價 MOP 2,798，親民易入手",
+      "美容儀後黃金吸收期必備全套修護"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/set-elesq-aqua.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-collagen-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 全套協同倍效原理",
+          "title": "步驟環環相扣\n1+1 大於 2 療程效果",
+          "points": [
+            "由清潔導入、核心精華到鎖水緊緻，全套成分完美互補",
+            "避免不同品牌成分衝突，穩定發揮最高修護效能",
+            "一套搞掂早晚完整流程，客人返屋企即刻識用"
+          ],
+          "badge": "專櫃最受歡迎全效配搭方案"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步手法",
+          "title": "由內向外輕推\n順紋理向上提拉",
+          "points": [
+            "潔面爽膚後取適量於掌心微微回溫",
+            "沿兩頰、下顎線由內向外輕柔推開",
+            "掌心輕按 5 秒幫助活性成分深層吸收"
+          ],
+          "badge": "早晚適用 · 配合儀器效果更佳"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 套裝專屬禮遇",
+          "title": "全套專享套裝價\n比單買更抵更齊全",
+          "points": [
+            "一次過配齊黃金護膚步驟，慳返逐件配搭煩惱",
+            "平均每日只需數十元，享受完整澳門專櫃級療程",
+            "專櫃現場提供一對一用法教學及售後跟進"
+          ],
+          "badge": "澳門專櫃限定尊享套裝"
+        }
+      }
+    ]
+  },
+  {
+    "id": "set-elesq-lifting",
+    "brand": "精選套裝",
+    "tag": "緊緻全套禮盒",
+    "name": "ELESQ 緊緻提拉抗老全套禮盒（緊緻爽膚水＋眼霜＋緊緻面霜）",
+    "price": 2798,
+    "officialUsd": 403,
+    "desc": "韓國 ELESQ 黑金緊緻抗老全套 3 件：緊緻爽膚水＋抗皺眼霜＋緊緻拉提面霜，全面鞏固輪廓彈性。",
+    "highlights": [
+      "全套 3 件黑金尊享價 MOP 2,798，熟齡緊緻首選",
+      "日夜鎖緊膠原，延長超聲波拉提效果"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/set-elesq-lifting.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-collagen-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 全套協同倍效原理",
+          "title": "步驟環環相扣\n1+1 大於 2 療程效果",
+          "points": [
+            "由清潔導入、核心精華到鎖水緊緻，全套成分完美互補",
+            "避免不同品牌成分衝突，穩定發揮最高修護效能",
+            "一套搞掂早晚完整流程，客人返屋企即刻識用"
+          ],
+          "badge": "專櫃最受歡迎全效配搭方案"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步手法",
+          "title": "由內向外輕推\n順紋理向上提拉",
+          "points": [
+            "潔面爽膚後取適量於掌心微微回溫",
+            "沿兩頰、下顎線由內向外輕柔推開",
+            "掌心輕按 5 秒幫助活性成分深層吸收"
+          ],
+          "badge": "早晚適用 · 配合儀器效果更佳"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 套裝專屬禮遇",
+          "title": "全套專享套裝價\n比單買更抵更齊全",
+          "points": [
+            "一次過配齊黃金護膚步驟，慳返逐件配搭煩惱",
+            "平均每日只需數十元，享受完整澳門專櫃級療程",
+            "專櫃現場提供一對一用法教學及售後跟進"
+          ],
+          "badge": "澳門專櫃限定尊享套裝"
+        }
+      }
+    ]
+  },
+  {
+    "id": "set-avinichi-trio",
+    "brand": "精選套裝",
+    "tag": "限時禮遇套裝",
+    "name": "AVINICHI 煥采修護全效套裝（去角質＋日霜＋晚霜）",
+    "price": 4940,
+    "officialUsd": 660,
+    "desc": "全方位日夜修護三步曲：Noni Polishing Peel ＋ Morning Glow 日霜 ＋ Night Repair 晚霜。",
+    "highlights": [
+      "三件純白專櫃皇牌一次齊備",
+      "同日選購單品即可於禮遇袋直接抵扣升級"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/set-avinichi.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-collagen-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 全套協同倍效原理",
+          "title": "步驟環環相扣\n1+1 大於 2 療程效果",
+          "points": [
+            "由清潔導入、核心精華到鎖水緊緻，全套成分完美互補",
+            "避免不同品牌成分衝突，穩定發揮最高修護效能",
+            "一套搞掂早晚完整流程，客人返屋企即刻識用"
+          ],
+          "badge": "專櫃最受歡迎全效配搭方案"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步手法",
+          "title": "由內向外輕推\n順紋理向上提拉",
+          "points": [
+            "潔面爽膚後取適量於掌心微微回溫",
+            "沿兩頰、下顎線由內向外輕柔推開",
+            "掌心輕按 5 秒幫助活性成分深層吸收"
+          ],
+          "badge": "早晚適用 · 配合儀器效果更佳"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 套裝專屬禮遇",
+          "title": "全套專享套裝價\n比單買更抵更齊全",
+          "points": [
+            "一次過配齊黃金護膚步驟，慳返逐件配搭煩惱",
+            "平均每日只需數十元，享受完整澳門專櫃級療程",
+            "專櫃現場提供一對一用法教學及售後跟進"
+          ],
+          "badge": "澳門專櫃限定尊享套裝"
+        }
+      }
+    ]
+  },
+  {
+    "id": "set-alto-doena",
+    "brand": "精選套裝",
+    "tag": "輕奢美容儀套裝",
+    "name": "DUALSONIC Alto ＋ DO-ENA 膠原全效套裝",
+    "price": 7973,
+    "officialUsd": 1120,
+    "desc": "Alto 7 頻射頻儀配搭 DO-ENA 膠原爽膚水、安瓶與面霜，輕鬆開啟居家拉提。",
+    "highlights": [
+      "高性價比美容儀＋全套護膚組合，新手最易入手"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/set-alto-doena.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-collagen-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 全套協同倍效原理",
+          "title": "步驟環環相扣\n1+1 大於 2 療程效果",
+          "points": [
+            "由清潔導入、核心精華到鎖水緊緻，全套成分完美互補",
+            "避免不同品牌成分衝突，穩定發揮最高修護效能",
+            "一套搞掂早晚完整流程，客人返屋企即刻識用"
+          ],
+          "badge": "專櫃最受歡迎全效配搭方案"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步手法",
+          "title": "由內向外輕推\n順紋理向上提拉",
+          "points": [
+            "潔面爽膚後取適量於掌心微微回溫",
+            "沿兩頰、下顎線由內向外輕柔推開",
+            "掌心輕按 5 秒幫助活性成分深層吸收"
+          ],
+          "badge": "早晚適用 · 配合儀器效果更佳"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 套裝專屬禮遇",
+          "title": "全套專享套裝價\n比單買更抵更齊全",
+          "points": [
+            "一次過配齊黃金護膚步驟，慳返逐件配搭煩惱",
+            "平均每日只需數十元，享受完整澳門專櫃級療程",
+            "專櫃現場提供一對一用法教學及售後跟進"
+          ],
+          "badge": "澳門專櫃限定尊享套裝"
+        }
+      }
+    ]
+  },
+  {
+    "id": "macau-vip-set",
+    "brand": "精選套裝",
+    "tag": "VIP 皇牌組合",
+    "name": "DUALSONIC 旗艦拉提＋ELESQ 尊享套裝",
+    "price": 13388,
+    "officialUsd": 1980,
+    "desc": "DUALSONIC Maximum Alpha 配搭 ELESQ 爽膚水＋皇牌保濕面霜，買機送護膚一步到位。",
+    "highlights": [
+      "一機配齊專屬修護保養，居家拉提鎖水一步到位",
+      "聖誕專櫃尊享旗艦拉提與深層修護完整禮盒"
+    ],
+    "slides": [
+      {
+        "type": "image",
+        "src": "./assets/clean/set-maxalpha-elesq.png",
+        "label": "產品主圖 · 一眼定位"
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-collagen-mechanism.jpg",
+        "label": "原理與成分圖解",
+        "cardOverlay": {
+          "kicker": "01 · 全套協同倍效原理",
+          "title": "步驟環環相扣\n1+1 大於 2 療程效果",
+          "points": [
+            "由清潔導入、核心精華到鎖水緊緻，全套成分完美互補",
+            "避免不同品牌成分衝突，穩定發揮最高修護效能",
+            "一套搞掂早晚完整流程，客人返屋企即刻識用"
+          ],
+          "badge": "專櫃最受歡迎全效配搭方案"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/demo-skincare-technique.jpg",
+        "label": "專櫃 Demo 手法",
+        "cardOverlay": {
+          "kicker": "02 · 專櫃 3 步手法",
+          "title": "由內向外輕推\n順紋理向上提拉",
+          "points": [
+            "潔面爽膚後取適量於掌心微微回溫",
+            "沿兩頰、下顎線由內向外輕柔推開",
+            "掌心輕按 5 秒幫助活性成分深層吸收"
+          ],
+          "badge": "早晚適用 · 配合儀器效果更佳"
+        }
+      },
+      {
+        "type": "image",
+        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "label": "價值與專櫃禮遇",
+        "cardOverlay": {
+          "kicker": "03 · 套裝專屬禮遇",
+          "title": "全套專享套裝價\n比單買更抵更齊全",
+          "points": [
+            "一次過配齊黃金護膚步驟，慳返逐件配搭煩惱",
+            "平均每日只需數十元，享受完整澳門專櫃級療程",
+            "專櫃現場提供一對一用法教學及售後跟進"
+          ],
+          "badge": "澳門專櫃限定尊享套裝"
+        }
+      }
+    ]
+  }
+];
 
     // =========================================================================
     // v11 · LANGUAGE ENGINE (繁 / 简 INSTANT SWITCH FOR UI + DEMOS + GUIDES)
@@ -6121,9 +8647,20 @@
         }
         const isSplitBa = resolvedSrc.includes("/demo-ba/");
         const afterBadgeText = tr(s.afterBadge || "使用後");
+        const luxOverlayHtml = s.cardOverlay ? `
+          <div class="lux-card-overlay">
+            <div class="lux-card-inner">
+              <div class="lux-card-kicker">${tr(s.cardOverlay.kicker || "")}</div>
+              <h3 class="lux-card-title">${tr(s.cardOverlay.title || "").replace(/\n/g, "<br>")}</h3>
+              ${Array.isArray(s.cardOverlay.points) ? `<ul class="lux-card-points">${s.cardOverlay.points.map(pt => `<li><span>${tr(pt)}</span></li>`).join("")}</ul>` : ""}
+              ${s.cardOverlay.badge ? `<div class="lux-card-badge">${tr(s.cardOverlay.badge)}</div>` : ""}
+            </div>
+          </div>
+        ` : "";
         return `
           <div class="carousel-slide" onclick="openZoomLightbox('${resolvedSrc}', ${idx})" style="cursor:zoom-in;">
             <button class="zoom-pill-btn" onclick="event.stopPropagation(); openZoomLightbox('${resolvedSrc}', ${idx})">🔍 ${tr("放大")}</button>
+            ${luxOverlayHtml}
             ${isSplitBa ? `
               <div class="ba-split-divider"></div>
               <div class="ba-split-badge before"><span class="ba-en">BEFORE</span><span class="ba-sep">·</span><span>${tr("使用前")}</span></div>
