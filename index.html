@@ -3286,7 +3286,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 24px 72px 64px;
+      padding: 24px 84px 68px;
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
@@ -3294,8 +3294,58 @@
     #zoomLightbox.open {
       display: flex;
     }
-    #zoomLightbox img {
-      max-width: 88vw;
+    #zoomLightboxStage {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+      will-change: transform, opacity;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    #zoomLightboxStage.is-swiping {
+      transition: none;
+    }
+    #zoomLightboxStage.has-lux-card {
+      width: min(86vw, 1080px);
+      aspect-ratio: 16 / 9;
+      background: #F6F2EB;
+    }
+    #zoomLightboxStage.has-lux-card #zoomLightboxImg {
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      object-fit: cover;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    #zoomLightboxOverlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #zoomLightboxStage.has-lux-card .lux-card-overlay {
+      padding: 34px 36px 38px 50px;
+    }
+    #zoomLightboxStage.has-lux-card .lux-card-title {
+      font-size: clamp(22px, 2.5vw, 32px);
+    }
+    #zoomLightboxStage.has-lux-card .lux-card-points li {
+      font-size: clamp(14px, 1.3vw, 17px);
+    }
+    #zoomLightboxStage.has-lux-card .lux-ing-name {
+      font-size: clamp(13.5px, 1.25vw, 16px);
+    }
+    #zoomLightboxStage.has-lux-card .lux-ing-desc {
+      font-size: clamp(12.5px, 1.1vw, 14px);
+    }
+    #zoomLightboxImg {
+      max-width: 86vw;
       max-height: 82vh;
       object-fit: contain;
       border-radius: 14px;
@@ -3303,20 +3353,18 @@
       pointer-events: none;
       user-select: none;
       -webkit-user-drag: none;
-      will-change: transform, opacity;
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
-    }
-    #zoomLightbox img.is-swiping {
-      transition: none;
+      display: block;
     }
     #zoomLightboxClose {
       position: absolute;
       top: 20px;
       right: 24px;
-      z-index: 4;
-      background: rgba(255,255,255,0.14);
+      z-index: 6;
+      background: rgba(20, 18, 16, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       color: #FFFFFF;
-      border: 1px solid rgba(255,255,255,0.25);
+      border: 1px solid rgba(255,255,255,0.28);
       border-radius: 999px;
       padding: 9px 18px;
       font-size: 14px;
@@ -3327,12 +3375,14 @@
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      z-index: 4;
+      z-index: 6;
       width: 54px;
       height: 54px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(20, 18, 16, 0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.32);
       color: #FFFFFF;
       font-size: 28px;
       line-height: 1;
@@ -3342,11 +3392,76 @@
       cursor: pointer;
       transition: background 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
     }
-    .zoom-nav-btn:hover { background: rgba(255, 255, 255, 0.26); }
+    .zoom-nav-btn:hover { background: rgba(20, 18, 16, 0.88); }
     .zoom-nav-btn:active { transform: translateY(-50%) scale(0.92); }
-    #zoomLightboxPrev { left: 20px; }
-    #zoomLightboxNext { right: 20px; }
+    #zoomLightboxPrev { left: 16px; }
+    #zoomLightboxNext { right: 16px; }
     .zoom-nav-btn.hidden { display: none; }
+    @media (max-width: 680px) {
+      #zoomLightbox {
+        padding: 64px 12px 84px;
+      }
+      #zoomLightboxStage.has-lux-card {
+        width: 94vw;
+        aspect-ratio: auto;
+        min-height: 360px;
+        max-height: 76vh;
+      }
+      #zoomLightboxStage.has-lux-card #zoomLightboxImg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      #zoomLightboxStage.has-lux-card #zoomLightboxOverlay {
+        position: relative;
+        width: 100%;
+      }
+      #zoomLightboxStage.has-lux-card .lux-card-overlay {
+        position: relative;
+        padding: 20px 18px 22px 18px;
+        background: linear-gradient(180deg, rgba(246, 242, 235, 0.92) 0%, rgba(246, 242, 235, 0.84) 68%, rgba(246, 242, 235, 0.52) 100%);
+      }
+      #zoomLightboxStage.has-lux-card .lux-card-inner {
+        max-width: 100%;
+        gap: 8px;
+      }
+      #zoomLightboxStage.has-lux-card .lux-card-title {
+        font-size: 19px;
+      }
+      #zoomLightboxStage.has-lux-card .lux-card-points li {
+        font-size: 13px;
+      }
+      #zoomLightboxStage.has-lux-card .lux-ing-row {
+        padding: 6px 10px;
+      }
+      #zoomLightboxStage.has-lux-card .lux-ing-name {
+        font-size: 13px;
+      }
+      #zoomLightboxStage.has-lux-card .lux-ing-desc {
+        font-size: 11.5px;
+      }
+      #zoomLightboxStage.has-lux-card .lux-card-product-stage {
+        position: absolute;
+        right: 8px;
+        bottom: 10px;
+        width: 30%;
+        height: 44%;
+        opacity: 0.95;
+      }
+      .zoom-nav-btn {
+        top: auto;
+        bottom: 18px;
+        transform: none;
+        width: 42px;
+        height: 42px;
+        font-size: 22px;
+      }
+      .zoom-nav-btn:active { transform: scale(0.92); }
+      #zoomLightboxPrev { left: 12px; }
+      #zoomLightboxNext { right: 12px; }
+    }
     #zoomLightboxMeta {
       position: absolute;
       bottom: 20px;
@@ -4702,7 +4817,10 @@
   <div id="zoomLightbox" onclick="onZoomBackdropClick(event)">
     <button id="zoomLightboxClose" onclick="event.stopPropagation(); closeZoomLightbox()">✕ 關閉放大</button>
     <button id="zoomLightboxPrev" class="zoom-nav-btn" aria-label="上一張" onclick="event.stopPropagation(); stepZoomLightbox(-1)">‹</button>
-    <img loading="lazy" decoding="async" id="zoomLightboxImg" src="" alt="Zoom" draggable="false" />
+    <div id="zoomLightboxStage">
+      <img loading="lazy" decoding="async" id="zoomLightboxImg" src="" alt="Zoom" draggable="false" />
+      <div id="zoomLightboxOverlay"></div>
+    </div>
     <button id="zoomLightboxNext" class="zoom-nav-btn" aria-label="下一張" onclick="event.stopPropagation(); stepZoomLightbox(1)">›</button>
     <div id="zoomLightboxMeta">
       <span id="zoomLightboxCounter">1 / 1</span>
@@ -6702,32 +6820,32 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "src": "./assets/demo-cards/doena-ing-ampoule.jpg",
         "label": "核心成分與功效",
         "cardOverlay": {
           "kicker": "KEY INGREDIENTS · 核心成分與功效",
-          "title": "日間水光防護成分\n全日保濕唔笠唔暗沉",
+          "title": "高濃活性膠原安瓶\n直達肌底灌注水光彈性",
           "ingredients": [
             {
-              "name": "植物抗氧複合物",
-              "tag": "日間防護",
-              "fn": "於肌表形成透氣抗氧保護膜",
-              "eff": "抵禦冷氣乾燥與日間暗沉黃氣"
+              "name": "高濃度小分子水解膠原",
+              "tag": "速滲彈潤",
+              "fn": "直接滲透肌底補充流失膠原蛋白",
+              "eff": "乾燥缺水肌即時飽滿透亮、重現緊緻彈性"
             },
             {
-              "name": "神經醯胺 ＋ 角鯊烷",
-              "tag": "鎖水修護",
-              "fn": "填補角質間隙減少水分流失",
-              "eff": "全日維持柔軟彈嫩，上妝更貼服"
+              "name": "多重透明質酸水光複合物",
+              "tag": "立體抓水",
+              "fn": "於表層至肌底層層鎖住水分",
+              "eff": "一抹即見水潤光澤，配搭 Alto 導入吸收加倍"
             },
             {
-              "name": "小分子透明質酸",
-              "tag": "清透保濕",
-              "fn": "長效抓水唔厚重唔黏膩",
-              "eff": "清爽水潤，男女四季都啱用"
+              "name": "腺苷 ＋ 植物舒緩精萃",
+              "tag": "撫紋抗初老",
+              "fn": "溫和淡化乾紋細紋並安定肌膚",
+              "eff": "日常輕盈抗初老，敏感缺水肌都安心用"
             }
           ],
-          "badge": "日間必備 · 鎖水＋防護一步完成"
+          "badge": "高濃膠原安瓶 · 配搭儀器導入吸收加倍"
         }
       },
       {
@@ -6747,17 +6865,18 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "src": "./assets/demo-cards/lux-value-pedestal-bg.jpg",
         "label": "價值與專櫃禮遇",
         "cardOverlay": {
           "kicker": "03 · 價值與專櫃禮遇",
           "title": "1 瓶用足 3–4 個月\n平均每日約 HK$5",
           "points": [
-            "濃縮高活性配方，每次只需少量已足夠全臉",
-            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "高濃縮膠原安瓶，早晚每次 2–3 滴已足夠全臉",
+            "親民高性價比，配搭 Alto 美容儀導入效果即時倍增",
             "澳門專櫃享專屬禮遇及專業膚質跟進"
           ],
-          "badge": "專櫃熱賣 · 建議配搭全套療程"
+          "badge": "高性價比膠原安瓶 · 日常抗初老首選",
+          "productImg": "./assets/clean/doena-ampoule.png"
         }
       }
     ]
@@ -6797,32 +6916,32 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "src": "./assets/demo-cards/doena-ing-toner.jpg",
         "label": "核心成分與功效",
         "cardOverlay": {
           "kicker": "KEY INGREDIENTS · 核心成分與功效",
-          "title": "微米補水調理成分\n先濕潤再放大吸收",
+          "title": "膠原保濕打底爽膚水\n打開肌膚吸收通道",
           "ingredients": [
             {
-              "name": "多重透明質酸",
-              "tag": "深層補水",
-              "fn": "微米分子迅速滲透角質層",
-              "eff": "即時舒緩乾燥繃緊，肌膚水潤飽滿"
+              "name": "海洋膠原精華水分子",
+              "tag": "溫和補水",
+              "fn": "潔面後即時軟化角質層、暢通吸收通道",
+              "eff": "令後續安瓶同面霜吸收力大幅提升"
             },
             {
-              "name": "水解膠原蛋白",
-              "tag": "收斂調理",
-              "fn": "平衡水油分泌、細緻毛孔紋理",
-              "eff": "膚質更平滑清透，減少出油暗粒"
+              "name": "維他命 B5 泛醇",
+              "tag": "舒緩修護",
+              "fn": "即時鎮靜洗完面後嘅乾燥緊繃感",
+              "eff": "肌膚摸落水嫩柔軟、穩定唔易泛紅"
             },
             {
-              "name": "維他命 B5（泛醇）",
-              "tag": "強化屏障",
-              "fn": "軟化角質並鎖住表層水分",
-              "eff": "提升後續精華與面霜滲透效率"
+              "name": "天然植物保濕因子",
+              "tag": "平衡水油",
+              "fn": "調節肌表水油比例，清爽零黏膩",
+              "eff": "四季早晚都啱用，打好健康水光肌底"
             }
           ],
-          "badge": "潔面後第一步 · 輕拍 2 層即時打造水光肌底"
+          "badge": "膠原打底爽膚水 · 打開吸收第一步"
         }
       },
       {
@@ -6848,17 +6967,18 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "src": "./assets/demo-cards/lux-value-pedestal-bg.jpg",
         "label": "價值與專櫃禮遇",
         "cardOverlay": {
           "kicker": "03 · 價值與專櫃禮遇",
-          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$5",
+          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$4",
           "points": [
-            "濃縮高活性配方，每次只需少量已足夠全臉",
-            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "大容量溫和膠原爽膚水，早晚輕拍或濕敷都咁抵用",
+            "潔面後第一步即刻補水緊緻，提升後續護膚品吸收",
             "澳門專櫃享專屬禮遇及專業膚質跟進"
           ],
-          "badge": "專櫃熱賣 · 建議配搭全套療程"
+          "badge": "高性價比打底水 · 建議配搭膠原全套",
+          "productImg": "./assets/clean/doena-toner.png"
         }
       }
     ]
@@ -6898,32 +7018,32 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "src": "./assets/demo-cards/doena-ing-cream.jpg",
         "label": "核心成分與功效",
         "cardOverlay": {
           "kicker": "KEY INGREDIENTS · 核心成分與功效",
-          "title": "日間水光防護成分\n全日保濕唔笠唔暗沉",
+          "title": "膠原緊緻鎖水面霜\n封存彈潤完成抗初老",
           "ingredients": [
             {
-              "name": "植物抗氧複合物",
-              "tag": "日間防護",
-              "fn": "於肌表形成透氣抗氧保護膜",
-              "eff": "抵禦冷氣乾燥與日間暗沉黃氣"
+              "name": "活性膠原彈力網絡",
+              "tag": "緊緻提拉",
+              "fn": "於肌表建立輕盈彈力支撐膜，緊鎖底層膠原",
+              "eff": "改善鬆弛乾紋，肌膚全日保持飽滿 Q 彈"
             },
             {
-              "name": "神經醯胺 ＋ 角鯊烷",
-              "tag": "鎖水修護",
-              "fn": "填補角質間隙減少水分流失",
-              "eff": "全日維持柔軟彈嫩，上妝更貼服"
+              "name": "角鯊烷 ＋ 神經醯胺",
+              "tag": "長效鎖水",
+              "fn": "修護受損皮脂屏障、減少水分蒸發",
+              "eff": "冷氣房坐足一日都唔乾唔繃緊"
             },
             {
-              "name": "小分子透明質酸",
-              "tag": "清透保濕",
-              "fn": "長效抓水唔厚重唔黏膩",
-              "eff": "清爽水潤，男女四季都啱用"
+              "name": "乳木果脂潤澤精華",
+              "tag": "絲滑唔笠",
+              "fn": "一抹化開深層滋養，同時保持清爽透氣",
+              "eff": "完成日常抗初老最後一步，妝前用亦好貼服"
             }
           ],
-          "badge": "日間必備 · 鎖水＋防護一步完成"
+          "badge": "膠原鎖水面霜 · 日常抗初老最後一步"
         }
       },
       {
@@ -6943,17 +7063,18 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "src": "./assets/demo-cards/lux-value-pedestal-bg.jpg",
         "label": "價值與專櫃禮遇",
         "cardOverlay": {
           "kicker": "03 · 價值與專櫃禮遇",
-          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$5",
+          "title": "1 瓶用足 4–5 個月\n平均每日約 HK$4–5",
           "points": [
-            "濃縮高活性配方，每次只需少量已足夠全臉",
-            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "豐潤輕盈膠原面霜，早晚每次取珍珠份量已夠全臉",
+            "鎖住爽膚水同安瓶營養，三步曲配搭性價比極高",
             "澳門專櫃享專屬禮遇及專業膚質跟進"
           ],
-          "badge": "專櫃熱賣 · 建議配搭全套療程"
+          "badge": "日常抗初老鎖水霜 · 入門全套人氣之選",
+          "productImg": "./assets/clean/doena-cream.png"
         }
       }
     ]
@@ -6993,32 +7114,32 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "src": "./assets/demo-cards/lio-ing-wp-day.jpg",
         "label": "核心成分與功效",
         "cardOverlay": {
           "kicker": "KEY INGREDIENTS · 核心成分與功效",
-          "title": "日間水光防護成分\n全日保濕唔笠唔暗沉",
+          "title": "白珍珠日間煥亮成分\n全日防暗沉重現陶瓷肌",
           "ingredients": [
             {
-              "name": "白珍珠煥亮微粉",
-              "tag": "日間防護",
-              "fn": "於肌表形成透氣抗氧保護膜",
-              "eff": "抵禦冷氣乾燥與日間暗沉黃氣"
+              "name": "奢華白珍珠煥亮微粉",
+              "tag": "日間提亮",
+              "fn": "蘊含天然胺基酸與微量礦物，均勻提亮膚色",
+              "eff": "即時掃走暗黃疲態，透出通透陶瓷光澤"
             },
             {
-              "name": "神經醯胺 ＋ 角鯊烷",
-              "tag": "鎖水修護",
-              "fn": "填補角質間隙減少水分流失",
-              "eff": "全日維持柔軟彈嫩，上妝更貼服"
+              "name": "維他命 E ＋ 綠茶抗氧精萃",
+              "tag": "抵禦暗沉",
+              "fn": "於日間建立透氣抗氧保護膜，隔絕環境壓力",
+              "eff": "全日唔易氧化發黃，保持朝早剛搽完嘅亮白感"
             },
             {
-              "name": "小分子透明質酸",
-              "tag": "清透保濕",
-              "fn": "長效抓水唔厚重唔黏膩",
-              "eff": "清爽水潤，男女四季都啱用"
+              "name": "天然植物甘油 ＋ 角鯊烷",
+              "tag": "水潤貼妝",
+              "fn": "絲滑易推秒吸收，長效鎖水唔泛油",
+              "eff": "妝前打底極貼服，全日水潤透亮唔卡粉"
             }
           ],
-          "badge": "日間必備 · 鎖水＋防護一步完成"
+          "badge": "白珍珠亮白系列 · 日間陶瓷光澤首選"
         }
       },
       {
@@ -7044,17 +7165,18 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "src": "./assets/demo-cards/lux-value-pedestal-bg.jpg",
         "label": "價值與專櫃禮遇",
         "cardOverlay": {
           "kicker": "03 · 價值與專櫃禮遇",
-          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$20",
+          "title": "1 瓶用足 4–5 個月\n平均每日約 HK$16–20",
           "points": [
-            "濃縮高活性配方，每次只需少量已足夠全臉",
-            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "專櫃人氣白珍珠亮白日霜，每次只需少量已夠全臉提亮",
+            "日間保濕防暗沉＋妝前打底二合一，送禮自用極具高級感",
             "澳門專櫃享專屬禮遇及專業膚質跟進"
           ],
-          "badge": "專櫃熱賣 · 建議配搭全套療程"
+          "badge": "白珍珠日間必備 · 建議配搭同系列晚霜",
+          "productImg": "./assets/clean/lio-wp-day.png"
         }
       }
     ]
@@ -7094,32 +7216,32 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "src": "./assets/demo-cards/lio-ing-wp-night.jpg",
         "label": "核心成分與功效",
         "cardOverlay": {
           "kicker": "KEY INGREDIENTS · 核心成分與功效",
-          "title": "夜間深層修護成分\n瞓住覺幫肌底充膠原",
+          "title": "白珍珠夜間密集修護\n睡眠中深層滋養亮白",
           "ingredients": [
             {
-              "name": "活性勝肽 ＋ 膠原精萃",
-              "tag": "緊緻彈力",
-              "fn": "把握夜間黃金修護期支撐肌底",
-              "eff": "改善鬆弛細紋，翌朝輪廓更緊緻"
+              "name": "高純白珍珠修護精萃",
+              "tag": "夜間亮白",
+              "fn": "把握晚間黃金修護期，深層淡化日間累積暗沉",
+              "eff": "第二朝起身膚色明顯勻淨透亮、唔再面有菜色"
             },
             {
-              "name": "乳木果油 ＋ 植物角鯊烷",
-              "tag": "深層滋養",
-              "fn": "形成豐潤鎖水膜修補日間損耗",
-              "eff": "起身摸落軟滑飽滿，告別乾紋"
+              "name": "荷荷巴油 ＋ 乳木果滋養脂",
+              "tag": "深層修護",
+              "fn": "豐潤修護受損皮脂膜，徹夜補充脂質與水分",
+              "eff": "改善乾燥細紋與疲態，瞓醒摸落軟滑飽滿"
             },
             {
-              "name": "維他命 E ＋ 煙醯胺",
-              "tag": "提亮修護",
-              "fn": "改善疲態暗啞與膚色不均",
-              "eff": "一覺醒來氣色透亮有光澤"
+              "name": "維他命 A ＋ E 抗老複合物",
+              "tag": "緊緻煥新",
+              "fn": "支援夜間肌膚更新與膠原彈性維護",
+              "eff": "日日疊加修護，重現細緻嫩滑陶瓷肌"
             }
           ],
-          "badge": "晚間黃金修護 · 配合向上提拉手法效果加倍"
+          "badge": "白珍珠夜間修護 · 瞓醒重現亮白好氣息"
         }
       },
       {
@@ -7145,17 +7267,18 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "src": "./assets/demo-cards/lux-value-pedestal-bg.jpg",
         "label": "價值與專櫃禮遇",
         "cardOverlay": {
           "kicker": "03 · 價值與專櫃禮遇",
-          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$20",
+          "title": "1 瓶用足 4–5 個月\n平均每日約 HK$16–20",
           "points": [
-            "濃縮高活性配方，每次只需少量已足夠全臉",
-            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "高濃縮夜間白珍珠滋養晚霜，晚間薄塗已足夠深層修護",
+            "配合白珍珠日霜日夜接力，亮白保濕效果更持久明顯",
             "澳門專櫃享專屬禮遇及專業膚質跟進"
           ],
-          "badge": "專櫃熱賣 · 建議配搭全套療程"
+          "badge": "夜間密集亮白霜 · 日夜配搭效果倍增",
+          "productImg": "./assets/clean/lio-wp-night.png"
         }
       }
     ]
@@ -7195,32 +7318,32 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "src": "./assets/demo-cards/lio-ing-wp-vc.jpg",
         "label": "核心成分與功效",
         "cardOverlay": {
           "kicker": "KEY INGREDIENTS · 核心成分與功效",
-          "title": "高活性亮白抗氧成分\n擊退暗沉蠟黃",
+          "title": "高濃維 C ＋ 白珍珠雙效\n重點擊退暗沉與色斑",
           "ingredients": [
             {
-              "name": "高純度穩定維他命 C",
-              "tag": "抗氧提亮",
-              "fn": "中和自由基、抑制暗沉形成",
-              "eff": "均勻膚色，肌膚重現透亮光澤"
+              "name": "高濃度穩定維他命 C",
+              "tag": "重點淡斑",
+              "fn": "精準截擊黑色素形成，重點改善暗沉同色斑位",
+              "eff": "膚色更均勻透亮，有效提亮蠟黃倦容"
             },
             {
-              "name": "維他命 E ＋ 阿魏酸",
-              "tag": "協同防護",
-              "fn": "穩定維 C 活性並加強抗氧網",
-              "eff": "全日抵禦紫外線與環境氧化"
+              "name": "白珍珠煥亮精華",
+              "tag": "倍大亮白",
+              "fn": "與維 C 協同放大亮白光澤，同時溫和滋養",
+              "eff": "令後續日夜霜亮白效果倍增，透出自然珍珠光"
             },
             {
-              "name": "透明質酸保濕因子",
-              "tag": "水潤不刺激",
-              "fn": "深層補水緩衝高活性成分",
-              "eff": "透亮同時保持水嫩柔滑唔拔乾"
+              "name": "小分子透明質酸 ＋ 維他命 E",
+              "tag": "鎖水抗氧",
+              "fn": "即時補水穩定維 C 活性，減少乾燥刺激",
+              "eff": "質地清爽秒滲透，早晚都用得安心舒適"
             }
           ],
-          "badge": "早晚適用 · 日間配防曬亮白效果更顯著"
+          "badge": "白珍珠維 C 精華 · 重點提亮淡斑核心"
         }
       },
       {
@@ -7240,17 +7363,18 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "src": "./assets/demo-cards/lux-value-pedestal-bg.jpg",
         "label": "價值與專櫃禮遇",
         "cardOverlay": {
           "kicker": "03 · 價值與專櫃禮遇",
-          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$25",
+          "title": "1 瓶用足 4–5 個月\n平均每日約 HK$20–25",
           "points": [
-            "濃縮高活性配方，每次只需少量已足夠全臉",
-            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "高濃度維 C 亮白精華，每次只需 2–3 滴重點按壓全臉",
+            "先精華後日夜霜，即時倍大白珍珠系列亮白提亮效果",
             "澳門專櫃享專屬禮遇及專業膚質跟進"
           ],
-          "badge": "專櫃熱賣 · 建議配搭全套療程"
+          "badge": "專櫃亮白精華核心 · 建議配搭白珍珠日夜霜",
+          "productImg": "./assets/clean/lio-wp-vc.png"
         }
       }
     ]
@@ -7289,32 +7413,32 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "src": "./assets/demo-cards/lio-ing-wp-cleanser.jpg",
         "label": "核心成分與功效",
         "cardOverlay": {
           "kicker": "KEY INGREDIENTS · 核心成分與功效",
-          "title": "溫和淨膚煥亮成分\n洗得乾淨又唔會緊繃",
+          "title": "白珍珠溫和保濕潔面\n潔淨同時亮膚唔緊繃",
           "ingredients": [
             {
-              "name": "胺基酸溫和潔淨因子",
-              "tag": "深層潔淨",
-              "fn": "細緻泡沫帶走油脂污垢與殘妝",
-              "eff": "毛孔乾淨清爽，唔會洗走天然皮脂"
+              "name": "微米綿密潔淨因子",
+              "tag": "溫和潔淨",
+              "fn": "細緻泡沫深入毛孔帶走多餘油脂、塵垢與殘留防曬",
+              "eff": "洗得乾淨透氣，唔會過度剝離天然皮脂膜"
             },
             {
-              "name": "白珍珠 ／ 植物亮白精萃",
-              "tag": "洗出透亮",
-              "fn": "潔面同時溫和提亮暗沉角質",
-              "eff": "洗完面唔暗啞，即時白淨有光澤"
+              "name": "白珍珠亮膚精華",
+              "tag": "邊洗邊亮",
+              "fn": "潔面同時溫和代謝暗沉老廢角質",
+              "eff": "洗完面即時顯得清爽通透、有自然光澤"
             },
             {
-              "name": "甘油 ＋ 蘆薈保濕精華",
-              "tag": "水潤舒緩",
-              "fn": "鎖住水分保持肌表柔軟度",
-              "eff": "洗後水嫩唔繃緊，敏弱肌都安心"
+              "name": "蘆薈 ＋ 甘油保濕精萃",
+              "tag": "水潤唔繃緊",
+              "fn": "喺表面留下一層清透鎖水膜",
+              "eff": "洗完面依然軟滑水潤，乾肌敏感肌都唔怕繃緊"
             }
           ],
-          "badge": "早晚潔面第一步 · 溫和不刺激"
+          "badge": "白珍珠保濕潔面 · 養膚級潔面第一步"
         }
       },
       {
@@ -7334,17 +7458,18 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "src": "./assets/demo-cards/lux-value-pedestal-bg.jpg",
         "label": "價值與專櫃禮遇",
         "cardOverlay": {
           "kicker": "03 · 價值與專櫃禮遇",
-          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$20",
+          "title": "1 瓶用足 5–6 個月\n平均每日約 HK$13–16",
           "points": [
-            "濃縮高活性配方，每次只需少量已足夠全臉",
-            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "高濃縮綿密配方，每次只需黃豆份量加水即可起豐富泡沫",
+            "早晚溫和潔淨同時保濕亮膚，打開後續保養吸收第一步",
             "澳門專櫃享專屬禮遇及專業膚質跟進"
           ],
-          "badge": "專櫃熱賣 · 建議配搭全套療程"
+          "badge": "專櫃養膚潔面 · 清爽唔繃緊首選",
+          "productImg": "./assets/clean/lio-wp-cleanser.png"
         }
       }
     ]
@@ -7384,32 +7509,32 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "src": "./assets/demo-cards/lio-ing-amber-serum.jpg",
         "label": "核心成分與功效",
         "cardOverlay": {
           "kicker": "KEY INGREDIENTS · 核心成分與功效",
-          "title": "日間水光防護成分\n全日保濕唔笠唔暗沉",
+          "title": "奢華琥珀眼部修護精華\n集中擊退細紋與疲倦暗沉",
           "ingredients": [
             {
-              "name": "白珍珠煥亮微粉",
-              "tag": "日間防護",
-              "fn": "於肌表形成透氣抗氧保護膜",
-              "eff": "抵禦冷氣乾燥與日間暗沉黃氣"
+              "name": "天然琥珀修護精萃",
+              "tag": "眼周活能",
+              "fn": "喚醒眼周微循環、注入高階抗氧修護能量",
+              "eff": "快速掃走熬夜疲態同眼周暗沉，雙眼更有神"
             },
             {
-              "name": "神經醯胺 ＋ 角鯊烷",
-              "tag": "鎖水修護",
-              "fn": "填補角質間隙減少水分流失",
-              "eff": "全日維持柔軟彈嫩，上妝更貼服"
+              "name": "緊緻六胜肽複合物",
+              "tag": "撫平細紋",
+              "fn": "精準針對魚尾紋、笑紋與眼底乾紋進行修護",
+              "eff": "持續使用眼周更平滑緊緻，減淡歲月痕跡"
             },
             {
-              "name": "小分子透明質酸",
-              "tag": "清透保濕",
-              "fn": "長效抓水唔厚重唔黏膩",
-              "eff": "清爽水潤，男女四季都啱用"
+              "name": "微分子透明質酸水精華",
+              "tag": "輕盈秒吸收",
+              "fn": "清爽水感直達眼周薄嫩肌膚，絕唔厚重",
+              "eff": "深層補水唔起油脂粒，之後疊擦眼霜更吸收"
             }
           ],
-          "badge": "日間必備 · 鎖水＋防護一步完成"
+          "badge": "琥珀眼部精華 · 集中修護眼周細紋暗沉"
         }
       },
       {
@@ -7429,17 +7554,18 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "src": "./assets/demo-cards/lux-value-pedestal-bg.jpg",
         "label": "價值與專櫃禮遇",
         "cardOverlay": {
           "kicker": "03 · 價值與專櫃禮遇",
-          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$26",
+          "title": "1 瓶用足 4–5 個月\n平均每日約 HK$21–26",
           "points": [
-            "濃縮高活性配方，每次只需少量已足夠全臉",
-            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "奢華高濃縮眼部精華，每次只需 1 泵輕點雙眼已足夠",
+            "先精華後眼霜雙重護理，眼周細紋與暗沉改善更顯著",
             "澳門專櫃享專屬禮遇及專業膚質跟進"
           ],
-          "badge": "專櫃熱賣 · 建議配搭全套療程"
+          "badge": "琥珀奢華眼精華 · 建議配搭琥珀眼霜",
+          "productImg": "./assets/clean/lio-amber-serum.png"
         }
       }
     ]
@@ -7479,32 +7605,32 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "src": "./assets/demo-cards/lio-ing-amber-cream.jpg",
         "label": "核心成分與功效",
         "cardOverlay": {
           "kicker": "KEY INGREDIENTS · 核心成分與功效",
-          "title": "日間水光防護成分\n全日保濕唔笠唔暗沉",
+          "title": "琥珀淡黑眼圈奢華眼霜\n全方位擊退眼袋與細紋",
           "ingredients": [
             {
-              "name": "白珍珠煥亮微粉",
-              "tag": "日間防護",
-              "fn": "於肌表形成透氣抗氧保護膜",
-              "eff": "抵禦冷氣乾燥與日間暗沉黃氣"
+              "name": "天然琥珀亮眼精萃",
+              "tag": "淡黑眼圈",
+              "fn": "針對色素型與疲勞型黑眼圈提亮修護",
+              "eff": "逐步減淡眼底暗青陰影，雙眼重現明亮神采"
             },
             {
-              "name": "神經醯胺 ＋ 角鯊烷",
-              "tag": "鎖水修護",
-              "fn": "填補角質間隙減少水分流失",
-              "eff": "全日維持柔軟彈嫩，上妝更貼服"
+              "name": "咖啡因 ＋ 植物緊緻胜肽",
+              "tag": "收緊眼袋",
+              "fn": "促進眼周循環排水，支撐鬆弛眼下肌膚",
+              "eff": "明顯改善晨起浮腫與眼袋問題，輪廓更精神"
             },
             {
-              "name": "小分子透明質酸",
-              "tag": "清透保濕",
-              "fn": "長效抓水唔厚重唔黏膩",
-              "eff": "清爽水潤，男女四季都啱用"
+              "name": "角鯊烷 ＋ 維他命 E 滋養膜",
+              "tag": "潤澤撫紋",
+              "fn": "絲滑奶油質地深層滋潤眼周乾紋、長效鎖水",
+              "eff": "潤而不膩唔起油脂粒，遮瑕上妝更順滑唔卡紋"
             }
           ],
-          "badge": "日間必備 · 鎖水＋防護一步完成"
+          "badge": "琥珀奢華眼霜 · 黑眼圈・眼袋・細紋三效合一"
         }
       },
       {
@@ -7524,17 +7650,18 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "src": "./assets/demo-cards/lux-value-pedestal-bg.jpg",
         "label": "價值與專櫃禮遇",
         "cardOverlay": {
           "kicker": "03 · 價值與專櫃禮遇",
-          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$26",
+          "title": "1 瓶用足 4–5 個月\n平均每日約 HK$21–26",
           "points": [
-            "濃縮高活性配方，每次只需少量已足夠全臉",
-            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "專攻黑眼圈、眼袋與細紋，每次取米粒份量無名指輕點",
+            "配搭琥珀眼精華使用，院線級眼周抗老緊緻效果倍增",
             "澳門專櫃享專屬禮遇及專業膚質跟進"
           ],
-          "badge": "專櫃熱賣 · 建議配搭全套療程"
+          "badge": "專櫃皇牌琥珀眼霜 · 雙眼重現神采",
+          "productImg": "./assets/clean/lio-amber-cream.png"
         }
       }
     ]
@@ -7574,32 +7701,32 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "src": "./assets/demo-cards/lio-ing-opal-serum.jpg",
         "label": "核心成分與功效",
         "cardOverlay": {
           "kicker": "KEY INGREDIENTS · 核心成分與功效",
-          "title": "高濃膠原彈力成分\n由底層撐起飽滿輪廓",
+          "title": "蛋白石高濃膠原緊緻精華\n為熟齡肌注入極致彈力",
           "ingredients": [
             {
-              "name": "小分子水解膠原蛋白",
+              "name": "珍稀蛋白石煥采礦物",
+              "tag": "極致光澤",
+              "fn": "以珍貴寶石礦物微量元素激活肌底光澤與活力",
+              "eff": "由內而外透出奢華絲緞光感，告別熟齡暗啞"
+            },
+            {
+              "name": "高濃度微分子膠原蛋白",
               "tag": "深層彈力",
-              "fn": "細分子更易滲透補充肌底支撐",
-              "eff": "提升蘋果肌飽滿度與肌膚回彈力"
+              "fn": "高純度活性膠原直達真皮層，補充流失彈力網",
+              "eff": "令蘋果肌與下顎線更飽滿緊緻，重拾年輕回彈力"
             },
             {
-              "name": "多重緊緻勝肽",
-              "tag": "輪廓提拉",
-              "fn": "協同強化彈性纖維網狀結構",
-              "eff": "改善鬆弛下垂，下顎線更清晰"
-            },
-            {
-              "name": "透明質酸 ＋ 泛醇 B5",
-              "tag": "水潤傳導",
-              "fn": "長效鎖水並提升儀器／吸收滑度",
-              "eff": "肌膚即刻水亮緊緻，彈性肉眼可見"
+              "name": "多重抗老胜肽精萃",
+              "tag": "撫平深紋",
+              "fn": "協同刺激膠原自生、強化肌膚緊實結構",
+              "eff": "針對熟齡肌法令紋與鬆弛問題提供殿堂級修護"
             }
           ],
-          "badge": "高濃縮精華 · 單用或配 DUALSONIC 儀器效果倍增"
+          "badge": "蛋白石頂級系列 · 熟齡肌高濃膠原緊緻首選"
         }
       },
       {
@@ -7619,17 +7746,18 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "src": "./assets/demo-cards/lux-value-pedestal-bg.jpg",
         "label": "價值與專櫃禮遇",
         "cardOverlay": {
           "kicker": "03 · 價值與專櫃禮遇",
-          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$65",
+          "title": "1 瓶用足 4–5 個月\n平均每日約 HK$52–65",
           "points": [
-            "濃縮高活性配方，每次只需少量已足夠全臉",
-            "配合同系列爽膚水或儀器，吸收力即時倍增",
-            "澳門專櫃享專屬禮遇及專業膚質跟進"
+            "頂級蛋白石高濃膠原精華，每次 2 滴已足夠全臉緊緻拉提",
+            "配合蛋白石溶融面膜或 Dualsonic 儀器，抗老效果更上一層樓",
+            "澳門專櫃享 VIP 專屬禮遇及專業膚質跟進"
           ],
-          "badge": "專櫃熱賣 · 建議配搭全套療程"
+          "badge": "殿堂級蛋白石膠原精華 · 熟齡抗老首選",
+          "productImg": "./assets/clean/lio-opal-serum.png"
         }
       }
     ]
@@ -7669,32 +7797,32 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "src": "./assets/demo-cards/lio-ing-opal-mask.jpg",
         "label": "核心成分與功效",
         "cardOverlay": {
           "kicker": "KEY INGREDIENTS · 核心成分與功效",
-          "title": "溫熱溶融導入成分\n打開毛孔深層滋養",
+          "title": "蛋白石溶融修護面膜\n院線級即時深層滋養緊緻",
           "ingredients": [
             {
-              "name": "親膚溫感溶融複合物",
-              "tag": "溫潤開孔",
-              "fn": "接觸肌膚微微發熱軟化毛孔",
-              "eff": "加速循環，令精華成分深入肌底"
+              "name": "溫感溶融滲透科技",
+              "tag": "一敷即融",
+              "fn": "接觸肌膚體溫瞬間由絲絨膏狀溶融為高濃修護精華",
+              "eff": "免卻繁複步驟，營養直接深層滲透毛孔唔浪費"
             },
             {
-              "name": "膠原蛋白 ＋ 植物精萃",
-              "tag": "密集修護",
-              "fn": "於毛孔打開時密集注入養分",
-              "eff": "敷完即刻柔滑透亮，倦容一掃而空"
+              "name": "蛋白石精萃 ＋ 活性膠原",
+              "tag": "即時緊緻",
+              "fn": "於 15 分鐘內為疲憊熟齡肌密集灌注膠原彈力",
+              "eff": "敷完即刻見到輪廓更飽滿緊緻、肌膚透出貴婦光澤"
             },
             {
-              "name": "天然礦物舒緩精華",
-              "tag": "細緻毛孔",
-              "fn": "洗淨後收斂平衡水油狀態",
-              "eff": "膚質細滑如做完專櫃 Facial"
+              "name": "天然植物修護油 ＋ 維他命 E",
+              "tag": "殿堂級滋養",
+              "fn": "形成絲緞般密集修護膜，徹底撫平乾燥粗糙",
+              "eff": "重要場合前急救必備，在家享受院線級奢華 Spa"
             }
           ],
-          "badge": "每週 1–2 次 · 屋企 10 分鐘享受專櫃級 Spa"
+          "badge": "蛋白石溶融面膜 · 院線級居家奢華修護"
         }
       },
       {
@@ -7719,17 +7847,18 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "src": "./assets/demo-cards/lux-value-pedestal-bg.jpg",
         "label": "價值與專櫃禮遇",
         "cardOverlay": {
           "kicker": "03 · 價值與專櫃禮遇",
-          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$78",
+          "title": "1 瓶用足 6–8 個月\n每次院線級修護約 HK$150–195",
           "points": [
-            "濃縮高活性配方，每次只需少量已足夠全臉",
-            "配合同系列爽膚水或儀器，吸收力即時倍增",
-            "澳門專櫃享專屬禮遇及專業膚質跟進"
+            "每週只需使用 1–2 次，每次薄敷全臉即享院線級密集修護",
+            "省卻外出做高級 Facial 時間與開支，重要約會前急救首選",
+            "澳門專櫃享 VIP 專屬禮遇及專業膚質跟進"
           ],
-          "badge": "專櫃熱賣 · 建議配搭全套療程"
+          "badge": "殿堂級溶融面膜 · 居家院線級 Spa 首選",
+          "productImg": "./assets/clean/lio-opal-mask.png"
         }
       }
     ]
@@ -7769,7 +7898,7 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "src": "./assets/demo-cards/cel-ing-beta-filler.jpg",
         "label": "核心成分與功效",
         "cardOverlay": {
           "kicker": "KEY INGREDIENTS · 核心成分與功效",
@@ -7832,17 +7961,18 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "src": "./assets/demo-cards/lux-value-pedestal-bg.jpg",
         "label": "價值與專櫃禮遇",
         "cardOverlay": {
           "kicker": "03 · 價值與專櫃禮遇",
-          "title": "1 支用足 6 個月\n專櫃級日常抗老",
+          "title": "1 支用足 6 個月\n平均每日約 HK$88",
           "points": [
-            "大容量全臉＋眼周通用，一支抵多支",
-            "6 個月療程計，平均每日約 HK$88",
+            "大容量全臉＋眼周通用，一支抵多支專櫃精華",
+            "按 6 個月完整療程計，每日享專櫃級即時撫紋",
             "澳門專櫃限定：買大送細尊貴禮遇"
           ],
-          "badge": "附專屬大小支配搭建議"
+          "badge": "附專屬大小支配搭建議",
+          "productImg": "./assets/clean/cel-age-revive.png"
         }
       }
     ]
@@ -7882,32 +8012,32 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "src": "./assets/demo-cards/cel-ing-night.jpg",
         "label": "核心成分與功效",
         "cardOverlay": {
           "kicker": "KEY INGREDIENTS · 核心成分與功效",
-          "title": "夜間深層修護成分\n瞓住覺幫肌底充膠原",
+          "title": "隕石星曜夜間修護成分\n瞓住覺幫肌底充膠原",
           "ingredients": [
             {
-              "name": "活性勝肽 ＋ 膠原精萃",
-              "tag": "緊緻彈力",
-              "fn": "把握夜間黃金修護期支撐肌底",
-              "eff": "改善鬆弛細紋，翌朝輪廓更緊緻"
+              "name": "隕石礦物微量精萃",
+              "tag": "喚活肌底",
+              "fn": "把握夜間黃金修護期激活細胞活力",
+              "eff": "改善疲態鬆弛，翌朝輪廓更緊緻"
+            },
+            {
+              "name": "多重活性胜肽 ＋ 膠原精萃",
+              "tag": "緊緻撫紋",
+              "fn": "深層支撐彈性纖維、填補細微乾紋",
+              "eff": "持續使用膚質更細緻飽滿有彈性"
             },
             {
               "name": "乳木果油 ＋ 植物角鯊烷",
-              "tag": "深層滋養",
-              "fn": "形成豐潤鎖水膜修補日間損耗",
-              "eff": "起身摸落軟滑飽滿，告別乾紋"
-            },
-            {
-              "name": "維他命 E ＋ 煙醯胺",
-              "tag": "提亮修護",
-              "fn": "改善疲態暗啞與膚色不均",
-              "eff": "一覺醒來氣色透亮有光澤"
+              "tag": "豐潤鎖水",
+              "fn": "形成絲絨鎖水屏障修補日間損耗",
+              "eff": "第二朝起身摸落軟滑有光澤唔乾燥"
             }
           ],
-          "badge": "晚間黃金修護 · 配合向上提拉手法效果加倍"
+          "badge": "星曜夜間修護核心 · 配合向上提拉手法效果加倍"
         }
       },
       {
@@ -7933,17 +8063,18 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "src": "./assets/demo-cards/lux-value-pedestal-bg.jpg",
         "label": "價值與專櫃禮遇",
         "cardOverlay": {
           "kicker": "03 · 價值與專櫃禮遇",
-          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$20",
+          "title": "1 瓶用足 4–5 個月\n平均每日約 HK$16–20",
           "points": [
-            "濃縮高活性配方，每次只需少量已足夠全臉",
-            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "高濃縮星曜修護晚霜，每晚取珍珠份量已足夠全臉",
+            "夜間黃金吸收期深層滋養，高回購奢華晚霜首選",
             "澳門專櫃享專屬禮遇及專業膚質跟進"
           ],
-          "badge": "專櫃熱賣 · 建議配搭全套療程"
+          "badge": "專櫃高回購晚霜 · 建議配搭維 C 精華",
+          "productImg": "./assets/clean/cel-night.png"
         }
       }
     ]
@@ -7983,29 +8114,29 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "src": "./assets/demo-cards/cel-ing-vc.jpg",
         "label": "核心成分與功效",
         "cardOverlay": {
           "kicker": "KEY INGREDIENTS · 核心成分與功效",
-          "title": "高活性亮白抗氧成分\n擊退暗沉蠟黃",
+          "title": "星曜煥采維 C 抗氧成分\n日常截擊黃氣暗啞",
           "ingredients": [
             {
-              "name": "高純度穩定維他命 C",
+              "name": "高穩定維他命 C 衍生物",
               "tag": "抗氧提亮",
-              "fn": "中和自由基、抑制暗沉形成",
-              "eff": "均勻膚色，肌膚重現透亮光澤"
+              "fn": "中和日間自由基、減少氧化暗沉",
+              "eff": "均勻膚色，令肌膚每日透出自然光采"
             },
             {
               "name": "維他命 E ＋ 阿魏酸",
               "tag": "協同防護",
-              "fn": "穩定維 C 活性並加強抗氧網",
-              "eff": "全日抵禦紫外線與環境氧化"
+              "fn": "穩定維 C 活性並加強日間抗氧保護網",
+              "eff": "全日抵禦紫外線與冷氣環境壓力"
             },
             {
-              "name": "透明質酸保濕因子",
-              "tag": "水潤不刺激",
+              "name": "小分子透明質酸",
+              "tag": "水潤導入",
               "fn": "深層補水緩衝高活性成分",
-              "eff": "透亮同時保持水嫩柔滑唔拔乾"
+              "eff": "提亮同時保持水嫩柔滑唔拔乾"
             }
           ],
           "badge": "早晚適用 · 日間配防曬亮白效果更顯著"
@@ -8028,17 +8159,18 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "src": "./assets/demo-cards/lux-value-pedestal-bg.jpg",
         "label": "價值與專櫃禮遇",
         "cardOverlay": {
           "kicker": "03 · 價值與專櫃禮遇",
-          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$20",
+          "title": "1 瓶用足 4–5 個月\n平均每日約 HK$16–20",
           "points": [
-            "濃縮高活性配方，每次只需少量已足夠全臉",
-            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "高濃縮煥采維 C 精華，每次只需 2–3 滴已足夠全臉",
+            "早晚皆可使用，配搭 Estrella 晚霜日夜接力亮白",
             "澳門專櫃享專屬禮遇及專業膚質跟進"
           ],
-          "badge": "專櫃熱賣 · 建議配搭全套療程"
+          "badge": "日常提亮主力 · 建議配搭同系列晚霜",
+          "productImg": "./assets/clean/cel-renewing-vc.png"
         }
       }
     ]
@@ -8077,32 +8209,32 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "src": "./assets/demo-cards/cel-ing-nova.jpg",
         "label": "核心成分與功效",
         "cardOverlay": {
           "kicker": "KEY INGREDIENTS · 核心成分與功效",
-          "title": "高活性亮白抗氧成分\n擊退暗沉蠟黃",
+          "title": "進階鑽石光感亮白成分\n專攻頑固暗啞與色斑",
           "ingredients": [
             {
-              "name": "高純度穩定維他命 C",
-              "tag": "抗氧提亮",
-              "fn": "中和自由基、抑制暗沉形成",
-              "eff": "均勻膚色，肌膚重現透亮光澤"
+              "name": "高濃度進階亮白維 C 複合物",
+              "tag": "精準淡斑",
+              "fn": "針對頑固暗沉與局部膚色不均精準提亮",
+              "eff": "改善蠟黃暗啞，打造通透鑽石光感肌"
             },
             {
-              "name": "維他命 E ＋ 阿魏酸",
-              "tag": "協同防護",
-              "fn": "穩定維 C 活性並加強抗氧網",
-              "eff": "全日抵禦紫外線與環境氧化"
+              "name": "珍珠礦物折光微粒 ＋ 煙醯胺",
+              "tag": "折射光澤",
+              "fn": "細緻肌理並提升肌膚自然透光度",
+              "eff": "素顏都透出高級清透亮澤感"
             },
             {
-              "name": "透明質酸保濕因子",
-              "tag": "水潤不刺激",
-              "fn": "深層補水緩衝高活性成分",
-              "eff": "透亮同時保持水嫩柔滑唔拔乾"
+              "name": "植物舒緩抗氧精萃",
+              "tag": "溫和煥亮",
+              "fn": "平衡高濃度亮白成分並穩定肌表屏障",
+              "eff": "進階提亮同時保持溫和舒適唔刺激"
             }
           ],
-          "badge": "早晚適用 · 日間配防曬亮白效果更顯著"
+          "badge": "進階亮白升級首選 · 針對頑固暗啞肌"
         }
       },
       {
@@ -8122,17 +8254,18 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "src": "./assets/demo-cards/lux-value-pedestal-bg.jpg",
         "label": "價值與專櫃禮遇",
         "cardOverlay": {
           "kicker": "03 · 價值與專櫃禮遇",
-          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$26",
+          "title": "1 瓶用足 4–5 個月\n平均每日約 HK$21–26",
           "points": [
-            "濃縮高活性配方，每次只需少量已足夠全臉",
-            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "進階高濃度鑽石亮白精華，每次 2–3 滴即可覆蓋全臉",
+            "專攻頑固暗啞與光澤度，重點位可疊塗加強淡化",
             "澳門專櫃享專屬禮遇及專業膚質跟進"
           ],
-          "badge": "專櫃熱賣 · 建議配搭全套療程"
+          "badge": "高階亮白首選 · 打造鑽石通透肌",
+          "productImg": "./assets/clean/cel-nova.png"
         }
       }
     ]
@@ -8171,32 +8304,32 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "src": "./assets/demo-cards/cel-ing-luna-touch.jpg",
         "label": "核心成分與功效",
         "cardOverlay": {
           "kicker": "KEY INGREDIENTS · 核心成分與功效",
-          "title": "溫和淨膚煥亮成分\n洗得乾淨又唔會緊繃",
+          "title": "月光煥采修護精華成分\n撫紋提亮一步到位",
           "ingredients": [
             {
-              "name": "胺基酸溫和潔淨因子",
-              "tag": "深層潔淨",
-              "fn": "細緻泡沫帶走油脂污垢與殘妝",
-              "eff": "毛孔乾淨清爽，唔會洗走天然皮脂"
+              "name": "月光珍珠礦物精萃",
+              "tag": "煥采提亮",
+              "fn": "即時柔和提亮倦容並均勻肌表光澤",
+              "eff": "令肌膚呈現細膩月光般柔焦透亮感"
             },
             {
-              "name": "白珍珠 ／ 植物亮白精萃",
-              "tag": "洗出透亮",
-              "fn": "潔面同時溫和提亮暗沉角質",
-              "eff": "洗完面唔暗啞，即時白淨有光澤"
+              "name": "高階抗老六胜肽複合物",
+              "tag": "重點撫紋",
+              "fn": "深入肌底舒緩細紋、支撐流失彈性",
+              "eff": "同步改善乾紋與輪廓鬆弛，觸感更緊緻"
             },
             {
-              "name": "甘油 ＋ 蘆薈保濕精華",
-              "tag": "水潤舒緩",
-              "fn": "鎖住水分保持肌表柔軟度",
-              "eff": "洗後水嫩唔繃緊，敏弱肌都安心"
+              "name": "多重透明質酸 ＋ 煙醯胺",
+              "tag": "水光修護",
+              "fn": "深層鎖水並強化肌膚透亮屏障",
+              "eff": "長效飽滿水潤，高階抗老亮膚一步到位"
             }
           ],
-          "badge": "早晚潔面第一步 · 溫和不刺激"
+          "badge": "高階抗老亮膚單品 · 重點修護首選"
         }
       },
       {
@@ -8216,17 +8349,18 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "src": "./assets/demo-cards/lux-value-pedestal-bg.jpg",
         "label": "價值與專櫃禮遇",
         "cardOverlay": {
           "kicker": "03 · 價值與專櫃禮遇",
-          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$53",
+          "title": "1 瓶用足 4–5 個月\n平均每日約 HK$45–53",
           "points": [
-            "濃縮高活性配方，每次只需少量已足夠全臉",
-            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "高階月光煥采重點修護精華，每次少量即可重點撫紋提亮",
+            "結合抗老與亮膚雙重功效，一瓶抵兩瓶高階精華",
             "澳門專櫃享專屬禮遇及專業膚質跟進"
           ],
-          "badge": "專櫃熱賣 · 建議配搭全套療程"
+          "badge": "高階抗老亮膚單品 · 建議配搭同系列面膜",
+          "productImg": "./assets/clean/cel-luna-touch.png"
         }
       }
     ]
@@ -8265,7 +8399,7 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "src": "./assets/demo-cards/cel-ing-luna-lava.jpg",
         "label": "核心成分與功效",
         "cardOverlay": {
           "kicker": "KEY INGREDIENTS · 核心成分與功效",
@@ -8315,17 +8449,18 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "src": "./assets/demo-cards/lux-value-pedestal-bg.jpg",
         "label": "價值與專櫃禮遇",
         "cardOverlay": {
           "kicker": "03 · 價值與專櫃禮遇",
-          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$55",
+          "title": "1 瓶用足 6–8 個月\n每週 1–2 次奢華 SPA",
           "points": [
-            "濃縮高活性配方，每次只需少量已足夠全臉",
-            "配合同系列爽膚水或儀器，吸收力即時倍增",
-            "澳門專櫃享專屬禮遇及專業膚質跟進"
+            "每週只需敷 1–2 次，每次薄敷全臉即可享受溫熱淨化",
+            "換算每次居家奢華 Spa 僅約 HK$100–130，遠勝外出做 Facial",
+            "澳門專櫃享專屬禮遇及現場手背溫熱實測體驗"
           ],
-          "badge": "專櫃熱賣 · 建議配搭全套療程"
+          "badge": "居家奢華溫熱 SPA · 敷完即見紅潤透亮",
+          "productImg": "./assets/clean/cel-luna-lava.png"
         }
       }
     ]
@@ -8364,32 +8499,32 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/lux-ingredients-bg.jpg",
+        "src": "./assets/demo-cards/cel-ing-jade.jpg",
         "label": "核心成分與功效",
         "cardOverlay": {
           "kicker": "KEY INGREDIENTS · 核心成分與功效",
-          "title": "夜間深層修護成分\n瞓住覺幫肌底充膠原",
+          "title": "翡翠微珠鎖鮮抗老成分\n塗抹瞬間釋放鮮活能量",
           "ingredients": [
             {
-              "name": "活性勝肽 ＋ 膠原精萃",
-              "tag": "緊緻彈力",
-              "fn": "把握夜間黃金修護期支撐肌底",
-              "eff": "改善鬆弛細紋，翌朝輪廓更緊緻"
+              "name": "翡翠鎖鮮微珠膠囊",
+              "tag": "現壓現釋",
+              "fn": "將高活性抗老精萃封存於微珠，塗抹瞬間爆破釋放",
+              "eff": "確保每次上臉都係最新鮮高效嘅修護能量"
             },
             {
-              "name": "乳木果油 ＋ 植物角鯊烷",
-              "tag": "深層滋養",
-              "fn": "形成豐潤鎖水膜修補日間損耗",
-              "eff": "起身摸落軟滑飽滿，告別乾紋"
+              "name": "隕石礦物 ＋ 緊緻胜肽",
+              "tag": "深層抗老",
+              "fn": "協同支撐肌底膠原結構、撫平細紋",
+              "eff": "持續使用肌膚更緊緻飽滿、輪廓更有彈性"
             },
             {
-              "name": "維他命 E ＋ 煙醯胺",
-              "tag": "提亮修護",
-              "fn": "改善疲態暗啞與膚色不均",
-              "eff": "一覺醒來氣色透亮有光澤"
+              "name": "天然植物脂質鎖水膜",
+              "tag": "潤澤不膩",
+              "fn": "微珠融化後形成柔滑透氣滋養膜",
+              "eff": "長效鎖水潤澤，展現奢華絲緞光澤肌"
             }
           ],
-          "badge": "晚間黃金修護 · 配合向上提拉手法效果加倍"
+          "badge": "微珠鎖鮮科技 · 輕推即融緊緻潤澤"
         }
       },
       {
@@ -8409,17 +8544,18 @@
       },
       {
         "type": "image",
-        "src": "./assets/demo-cards/filler-card-5-value.jpg",
+        "src": "./assets/demo-cards/lux-value-pedestal-bg.jpg",
         "label": "價值與專櫃禮遇",
         "cardOverlay": {
           "kicker": "03 · 價值與專櫃禮遇",
-          "title": "1 瓶用足 3–4 個月\n平均每日約 HK$58",
+          "title": "1 瓶用足 4–5 個月\n平均每日約 HK$47–58",
           "points": [
-            "濃縮高活性配方，每次只需少量已足夠全臉",
-            "配合同系列爽膚水或儀器，吸收力即時倍增",
+            "奢華翡翠微珠鎖鮮面霜，每次取一顆珍珠份量輕推即融",
+            "鮮活封存抗老能量，早晚修護緊緻潤澤一步到位",
             "澳門專櫃享專屬禮遇及專業膚質跟進"
           ],
-          "badge": "專櫃熱賣 · 建議配搭全套療程"
+          "badge": "專櫃奢華微珠面霜 · 鎖鮮緊緻首選",
+          "productImg": "./assets/clean/cel-jade.png"
         }
       }
     ]
@@ -10971,15 +11107,53 @@
     let _zoomIdx = 0;
     let _zoomSuppressCloseUntil = 0;
 
+    function buildZoomOverlayHtml(item) {
+      if (!item) return "";
+      const parts = [];
+      if (item.cardOverlay) {
+        const co = item.cardOverlay;
+        parts.push(`
+          <div class="lux-card-overlay">
+            <div class="lux-card-inner">
+              <div class="lux-card-kicker">${tr(co.kicker || "")}</div>
+              <h3 class="lux-card-title">${tr(co.title || "").replace(/\n/g, "<br>")}</h3>
+              ${Array.isArray(co.points) ? `<ul class="lux-card-points">${co.points.map(pt => `<li><span>${tr(pt)}</span></li>`).join("")}</ul>` : ""}
+              ${Array.isArray(co.ingredients) ? `<ul class="lux-ing-list">${co.ingredients.map(ing => `<li class="lux-ing-row"><div class="lux-ing-head"><span class="lux-ing-name">${tr(ing.name)}</span><span class="lux-ing-tag">${tr(ing.tag)}</span></div><p class="lux-ing-desc"><strong>${tr("作用")}：</strong>${tr(ing.fn)}　｜　<strong>${tr("功效")}：</strong>${tr(ing.eff)}</p></li>`).join("")}</ul>` : ""}
+              ${co.badge ? `<div class="lux-card-badge">${tr(co.badge)}</div>` : ""}
+            </div>
+          </div>
+        `);
+        if (co.productImg) {
+          parts.push(`<div class="lux-card-product-stage" style="mix-blend-mode:multiply;"><img class="lux-card-product-img" src="${co.productImg}" alt="" draggable="false" /></div>`);
+        }
+      }
+      if (item.isSplitBa) {
+        const afterBadgeText = tr(item.afterBadge || "使用後");
+        parts.push(`
+          <div class="ba-split-divider"></div>
+          <div class="ba-split-badge before"><span class="ba-en">BEFORE</span><span class="ba-sep">·</span><span>${tr("使用前")}</span></div>
+          <div class="ba-split-badge after"><span class="ba-en">AFTER</span><span class="ba-sep">·</span><span>${afterBadgeText}</span></div>
+          <div class="ba-disclaimer">※ ${tr("效果因人而異")}</div>
+        `);
+      }
+      return parts.join("");
+    }
+
     function openZoomLightbox(src, idx) {
       if (Date.now() < _suppressStripClickUntil) return;
       if (!src) return;
       if (currentProduct && Array.isArray(currentProduct.slides) && currentProduct.slides.length) {
-        _zoomSlides = currentProduct.slides.map((s, i) => ({
-          src: resolveDemoSrc(s.type === "ba" ? s.afterImg : s.src),
-          label: tr(s.label || ""),
-          slideIdx: i
-        }));
+        _zoomSlides = currentProduct.slides.map((s, i) => {
+          const resolved = resolveDemoSrc(s.type === "ba" ? s.afterImg : s.src);
+          return {
+            src: resolved,
+            label: tr(s.label || ""),
+            slideIdx: i,
+            cardOverlay: s.cardOverlay || null,
+            isSplitBa: resolved.includes("/demo-ba/"),
+            afterBadge: s.afterBadge || ""
+          };
+        });
         if (typeof idx === "number" && idx >= 0 && idx < _zoomSlides.length) {
           _zoomIdx = idx;
         } else {
@@ -10987,7 +11161,7 @@
           _zoomIdx = found >= 0 ? found : 0;
         }
       } else {
-        _zoomSlides = [{ src, label: "", slideIdx: 0 }];
+        _zoomSlides = [{ src, label: "", slideIdx: 0, cardOverlay: null, isSplitBa: false, afterBadge: "" }];
         _zoomIdx = 0;
       }
       renderZoomLightbox(0);
@@ -10998,7 +11172,9 @@
     function renderZoomLightbox(animDir) {
       const item = _zoomSlides[_zoomIdx];
       if (!item) return;
+      const stage = document.getElementById("zoomLightboxStage");
       const img = document.getElementById("zoomLightboxImg");
+      const overlay = document.getElementById("zoomLightboxOverlay");
       const counter = document.getElementById("zoomLightboxCounter");
       const label = document.getElementById("zoomLightboxLabel");
       const hint = document.getElementById("zoomLightboxHint");
@@ -11013,22 +11189,29 @@
       }
       if (counter) counter.textContent = `${_zoomIdx + 1} / ${_zoomSlides.length}`;
       if (label) label.textContent = item.label || "";
+      if (stage) {
+        stage.classList.toggle("has-lux-card", Boolean(item.cardOverlay));
+        stage.classList.remove("is-swiping");
+      }
+      if (overlay) {
+        overlay.innerHTML = buildZoomOverlayHtml(item);
+      }
       if (img) {
-        img.classList.remove("is-swiping");
+        img.src = item.src;
+      }
+      if (stage) {
         if (animDir) {
-          img.style.transition = "none";
-          img.style.opacity = "0.25";
-          img.style.transform = `translate3d(${animDir > 0 ? 48 : -48}px, 0, 0)`;
-          img.src = item.src;
+          stage.style.transition = "none";
+          stage.style.opacity = "0.25";
+          stage.style.transform = `translate3d(${animDir > 0 ? 48 : -48}px, 0, 0)`;
           requestAnimationFrame(() => {
-            img.style.transition = "";
-            img.style.opacity = "1";
-            img.style.transform = "translate3d(0, 0, 0)";
+            stage.style.transition = "";
+            stage.style.opacity = "1";
+            stage.style.transform = "translate3d(0, 0, 0)";
           });
         } else {
-          img.style.opacity = "1";
-          img.style.transform = "translate3d(0, 0, 0)";
-          img.src = item.src;
+          stage.style.opacity = "1";
+          stage.style.transform = "translate3d(0, 0, 0)";
         }
       }
       if (typeof item.slideIdx === "number" && typeof goToSlide === "function" && currentProduct) {
@@ -11052,8 +11235,8 @@
     // Touch + Pointer Swipe Engine for Fullscreen Zoom Lightbox (Redmi Tablet / iPad / Mouse)
     (function initZoomLightboxSwipe() {
       const lb = document.getElementById("zoomLightbox");
-      const img = document.getElementById("zoomLightboxImg");
-      if (!lb || !img) return;
+      const stage = document.getElementById("zoomLightboxStage");
+      if (!lb || !stage) return;
       let dragging = false;
       let startX = 0;
       let startY = 0;
@@ -11070,7 +11253,7 @@
         startY = y;
         lastX = x;
         startT = performance.now();
-        img.classList.add("is-swiping");
+        stage.classList.add("is-swiping");
       };
 
       const moveSwipe = (x, y, e) => {
@@ -11082,7 +11265,7 @@
           moved = true;
           if (e && e.cancelable) e.preventDefault();
           if (_zoomSlides.length > 1) {
-            img.style.transform = `translate3d(${dx * 0.68}px, 0, 0)`;
+            stage.style.transform = `translate3d(${dx * 0.68}px, 0, 0)`;
           }
         }
       };
@@ -11091,7 +11274,7 @@
         if (!dragging) return;
         dragging = false;
         activeSource = null;
-        img.classList.remove("is-swiping");
+        stage.classList.remove("is-swiping");
         const finalX = typeof endX === "number" ? endX : lastX;
         const dx = finalX - startX;
         const dt = Math.max(16, performance.now() - startT);
@@ -11102,7 +11285,7 @@
         if (_zoomSlides.length > 1 && (Math.abs(dx) > 42 || (Math.abs(vel) > 0.3 && Math.abs(dx) > 18))) {
           stepZoomLightbox(dx < 0 ? 1 : -1);
         } else {
-          img.style.transform = "translate3d(0, 0, 0)";
+          stage.style.transform = "translate3d(0, 0, 0)";
         }
       };
 
