@@ -902,6 +902,138 @@
       margin-right: 4px;
     }
 
+    /* Promotion Set Strikethrough Original Price + RMB + Savings */
+    .promo-price-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .promo-orig-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .promo-orig-strike {
+      font-size: 13px;
+      font-weight: 600;
+      color: #9A968F;
+      text-decoration: line-through;
+      letter-spacing: 0.01em;
+    }
+    .promo-save-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FBF5E8, #F3E5C8);
+      border: 1px solid rgba(176, 138, 72, 0.38);
+      color: #8A6222;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .promo-now-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      line-height: 1.1;
+    }
+    .promo-rmb-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(24, 24, 27, 0.06);
+      color: #52525B;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .card-price.has-promo {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      line-height: 1.15;
+    }
+    .card-price.has-promo .card-orig-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .card-price.has-promo .card-orig-strike {
+      font-size: 11px;
+      font-weight: 600;
+      color: #9A968F;
+      text-decoration: line-through;
+    }
+    .card-price.has-promo .card-save-tag {
+      font-size: 10px;
+      font-weight: 800;
+      color: #8A6222;
+      background: #FBF4E4;
+      border: 1px solid rgba(176, 138, 72, 0.32);
+      border-radius: 999px;
+      padding: 1px 6px;
+      white-space: nowrap;
+    }
+    .card-price.has-promo .card-now-line {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .card-price.has-promo .card-rmb-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: #6B665E;
+    }
+    .arc-price-tag.has-promo {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      padding: 6px 11px 6px 15px;
+      line-height: 1.15;
+    }
+    .arc-price-tag.has-promo .arc-orig-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .arc-price-tag.has-promo .arc-orig-strike {
+      color: #9A968F;
+      text-decoration: line-through;
+    }
+    .arc-price-tag.has-promo .arc-save-mini {
+      color: #8A6222;
+      background: #FBF4E4;
+      border-radius: 999px;
+      padding: 1px 5px;
+      font-size: 9.5px;
+      font-weight: 800;
+    }
+    .arc-price-tag.has-promo .arc-now-row {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--text);
+    }
+    .arc-price-tag.has-promo .arc-rmb-mini {
+      font-size: 10px;
+      font-weight: 700;
+      color: #6B665E;
+    }
+
     .official-price-box {
       display: none;
       background: var(--bg);
@@ -8566,6 +8698,7 @@
     "tag": "金沙會員專享 · 12月年尾限時",
     "name": "ELESQ 黑金緊緻抗老 3 件套裝（爽膚水＋眼霜＋面霜）",
     "price": 1782,
+    "originalPrice": 2798,
     "desc": "專為初老細紋與鬆弛肌設計：黑金三步曲由肌底補水、撫平眼周細紋到全臉緊緻提拉，一盒完成日常抗老修護。原價 MOP 2,798，金沙會員限定價 MOP 1,782。",
     "highlights": [
       "原價 MOP 2,798 → 限時價 MOP 1,782（即時省 MOP 1,016 · 約 64 折）",
@@ -8616,6 +8749,7 @@
     "tag": "金沙會員專享 · 12月年尾限時",
     "name": "AVINICHI 煥采修護 3 件套裝（去角質＋日霜＋晚霜）",
     "price": 2940,
+    "originalPrice": 4940,
     "desc": "先以皇牌 Noni 去角質溫和清走老廢角質與黑頭，再配合日霜防護提亮、晚霜深層修護，令肌膚重拾透亮細滑。原價 MOP 4,940，限定價 MOP 2,940。",
     "highlights": [
       "原價 MOP 4,940 → 限時價 MOP 2,940（即時省 MOP 2,000 · 約 6 折）",
@@ -8671,6 +8805,7 @@
     "tag": "🔥 新春必買推薦 · 12月年尾限時",
     "name": "DUALSONIC Alto 7 頻射頻儀 ＋ DO-ENA 膠原 3 件套裝",
     "price": 4888,
+    "originalPrice": 7973,
     "desc": "韓國 DUALSONIC Alto 7 頻循環射頻儀，配合 DO-ENA 高濃膠原三步曲（爽膚水＋安瓶＋面霜），儀器溫熱導入＋膠原倍效吸收，全面緊緻輪廓、收細毛孔。原價 MOP 7,973，限定價 MOP 4,888。",
     "highlights": [
       "原價 MOP 7,973 → 限時價 MOP 4,888（即時省 MOP 3,085 · 約 61 折）",
@@ -8741,6 +8876,7 @@
     "tag": "👑 旗艦限量尊享 · 12月年尾限時",
     "name": "DUALSONIC Maximum Alpha ＋ ELESQ 水霜 ＋ AVINICHI Filler 旗艦 4 件套",
     "price": 8888,
+    "originalPrice": 13388,
     "desc": "專櫃頂級皇牌全能組合：7 合 1 旗艦 Maximum Alpha 雙層 HIFU 直達筋膜層提拉，配 ELESQ 水衡保濕水霜鎮靜修護，加碼 AVINICHI 即時撫紋 Filler 精準淡化法令紋與眼紋。原價 MOP 13,388+，限定價 MOP 8,888。",
     "highlights": [
       "原價 MOP 13,388+ → 限時價 MOP 8,888（激省逾 MOP 4,500 · 旗艦限量）",
@@ -9347,7 +9483,18 @@
           <div class="arc-product-wrap">
             <img loading="lazy" decoding="async" class="arc-product-img" src="${p.slides[0]?.src || './assets/clean/ds-maximum-alpha.png'}" alt="${p.name}" draggable="false" />
             ${p.heroVideo ? `<video class="arc-hero-video" muted loop playsinline preload="none" poster="${p.slides[0]?.src || ''}"><source src="${p.heroVideo}" type="video/mp4" /></video>` : ''}
-            <div class="arc-price-tag">MOP ${p.price.toLocaleString()}</div>
+            ${(p.originalPrice && p.originalPrice > p.price) ? `
+              <div class="arc-price-tag has-promo">
+                <div class="arc-orig-row">
+                  <span class="arc-orig-strike">MOP ${p.originalPrice.toLocaleString()}</span>
+                  <span class="arc-save-mini">${tr(`省 MOP ${(p.originalPrice - p.price).toLocaleString()}`)}</span>
+                </div>
+                <div class="arc-now-row">
+                  <span>MOP ${p.price.toLocaleString()}</span>
+                  <span class="arc-rmb-mini">${tr(`約 ${fmtRmb(p.price)}`)}</span>
+                </div>
+              </div>
+            ` : `<div class="arc-price-tag">MOP ${p.price.toLocaleString()}</div>`}
           </div>
         </div>
       `).join("");
@@ -9445,7 +9592,10 @@
       if (nameEl) nameEl.textContent = tr(p.name);
       if (descEl) descEl.textContent = tr(p.desc);
       if (addBtn) {
-        addBtn.textContent = tr(`＋ 加入尊享禮遇袋 · MOP ${p.price.toLocaleString()}`);
+        const promoSave = (p.originalPrice && p.originalPrice > p.price) ? (p.originalPrice - p.price) : 0;
+        addBtn.textContent = promoSave > 0
+          ? tr(`＋ 加入尊享禮遇袋 · MOP ${p.price.toLocaleString()}（即省 MOP ${promoSave.toLocaleString()} / 約 ${fmtRmb(promoSave)}）`)
+          : tr(`＋ 加入尊享禮遇袋 · MOP ${p.price.toLocaleString()}`);
         addBtn.onclick = () => {
           const centerImg = document.querySelector(`.arc-item[data-idx="${arcIndex}"] .arc-product-wrap`) || addBtn;
           addToBag(p.id, false, centerImg);
@@ -9632,7 +9782,18 @@
             <h3 class="card-name">${tr(p.name)}</h3>
             <p class="card-desc">${tr(p.desc)}</p>
             <div class="card-footer">
-              <div class="card-price"><span>MOP</span>${p.price.toLocaleString()}</div>
+              ${(p.originalPrice && p.originalPrice > p.price) ? `
+                <div class="card-price has-promo">
+                  <div class="card-orig-line">
+                    <span class="card-orig-strike">MOP ${p.originalPrice.toLocaleString()}</span>
+                    <span class="card-save-tag">${tr(`省 MOP ${(p.originalPrice - p.price).toLocaleString()} · 約 ${fmtRmb(p.originalPrice - p.price)}`)}</span>
+                  </div>
+                  <div class="card-now-line">
+                    <span>MOP</span>${p.price.toLocaleString()}
+                    <span class="card-rmb-sub">${tr(`約 ${fmtRmb(p.price)}`)}</span>
+                  </div>
+                </div>
+              ` : `<div class="card-price"><span>MOP</span>${p.price.toLocaleString()}</div>`}
               <button class="quick-add" onclick="event.stopPropagation(); addToBag('${p.id}', false, this)">${tr("＋ 加入袋")}</button>
             </div>
           </div>
@@ -9688,7 +9849,23 @@
       document.getElementById("dBrand").textContent = tr(currentProduct.brand);
       document.getElementById("dName").textContent = tr(currentProduct.name);
       document.getElementById("dDesc").textContent = tr(currentProduct.desc);
-      document.getElementById("dPrice").innerHTML = `<small>MOP</small>${currentProduct.price.toLocaleString()}`;
+      if (currentProduct.originalPrice && currentProduct.originalPrice > currentProduct.price) {
+        const saveMop = currentProduct.originalPrice - currentProduct.price;
+        document.getElementById("dPrice").innerHTML = `
+          <div class="promo-price-stack">
+            <div class="promo-orig-row">
+              <span class="promo-orig-strike">${tr("原價")} MOP ${currentProduct.originalPrice.toLocaleString()}</span>
+              <span class="promo-save-pill">${tr(`激省 MOP ${saveMop.toLocaleString()} · 約 ${fmtRmb(saveMop)}`)}</span>
+            </div>
+            <div class="promo-now-row">
+              <span><small>MOP</small>${currentProduct.price.toLocaleString()}</span>
+              <span class="promo-rmb-chip">${tr(`約 ${fmtRmb(currentProduct.price)}`)}</span>
+            </div>
+          </div>
+        `;
+      } else {
+        document.getElementById("dPrice").innerHTML = `<small>MOP</small>${currentProduct.price.toLocaleString()}`;
+      }
       document.getElementById("officialPriceBox").classList.remove("show");
       document.getElementById("officialPriceBox").innerHTML = tr(`美國／國際官網建議零售價：`) + `<strong>USD $${(currentProduct.officialUsd || Math.round(currentProduct.price / 7.5)).toLocaleString()}</strong>` + tr(`（約 MOP ${Math.round((currentProduct.officialUsd || Math.round(currentProduct.price / 7.5)) * 8.05).toLocaleString()}）`);
       document.getElementById("dHighlights").innerHTML = (currentProduct.highlights || []).map(h => `<li>${tr(h)}</li>`).join("");
@@ -9935,7 +10112,7 @@
       if (existing) {
         existing.qty += 1;
       } else {
-        bag.push({ id: p.id, name: p.name, brand: p.brand, price: p.price, thumb: p.slides[0]?.src || '', qty: 1, isGift: !!asGift, discountPct: 0, customPrice: null });
+        bag.push({ id: p.id, name: p.name, brand: p.brand, price: p.price, originalPrice: p.originalPrice || p.price, thumb: p.slides[0]?.src || '', qty: 1, isGift: !!asGift, discountPct: 0, customPrice: null });
       }
       if (sourceEl) flyToCart(p.slides[0]?.src, sourceEl);
       renderBag();
@@ -9957,16 +10134,18 @@
     }
 
     function calcBag() {
-      let originalTotal = 0, paidOrigTotal = 0, paidCount = 0, giftCount = 0, giftValue = 0, subTotal = 0;
+      let originalTotal = 0, paidBaseTotal = 0, promoSetDiscAmt = 0, paidCount = 0, giftCount = 0, giftValue = 0, subTotal = 0;
       bag.forEach(item => {
-        const lineOrig = item.price * item.qty;
+        const lineOrig = (item.originalPrice || item.price) * item.qty;
+        const lineBase = item.price * item.qty;
         originalTotal += lineOrig;
         if (item.isGift) {
           giftCount += item.qty;
           giftValue += lineOrig;
         } else {
           paidCount += item.qty;
-          paidOrigTotal += lineOrig;
+          paidBaseTotal += lineBase;
+          if (lineOrig > lineBase) promoSetDiscAmt += (lineOrig - lineBase);
           subTotal += getLineFinal(item);
         }
       });
@@ -9974,10 +10153,13 @@
       const invoiceLines = [];
       invoiceLines.push({ type: "base", label: tr(`產品正價總計（${paidCount + giftCount} 件）`), amount: fmt(originalTotal) });
 
+      if (promoSetDiscAmt > 0) {
+        invoiceLines.push({ type: "deduct", label: tr("✦ 專櫃套裝限時禮遇"), amount: `− ${fmt(promoSetDiscAmt)}` });
+      }
       if (giftCount > 0) {
         invoiceLines.push({ type: "gift", label: tr(`🎁 專櫃免費贈禮（${giftCount} 件）`), amount: `− ${fmt(giftValue)}` });
       }
-      const itemDiscAmt = Math.max(0, paidOrigTotal - subTotal);
+      const itemDiscAmt = Math.max(0, paidBaseTotal - subTotal);
       if (itemDiscAmt > 0) {
         invoiceLines.push({ type: "deduct", label: tr("✦ 單品專櫃禮遇調整"), amount: `− ${fmt(itemDiscAmt)}` });
       }
