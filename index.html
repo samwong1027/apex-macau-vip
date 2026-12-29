@@ -8954,6 +8954,49 @@
 ];
 
     // =========================================================================
+    // 2027 CNY AUTO-SWITCH (Activates automatically at 2027-01-01 00:00 HKT, or ?cny=1)
+    // =========================================================================
+    (function applyCny2027PromoIfActive() {
+      try {
+        const params = new URLSearchParams(window.location.search || "");
+        const forceCny = params.get("cny") === "1" || params.get("preview") === "cny2027";
+        const isCny2027 = forceCny || Date.now() >= Date.parse("2027-01-01T00:00:00+08:00");
+        if (!isCny2027) return;
+        const cnyOverrides = {
+          "set-elesq-lifting": {
+            src: "./assets/clean/cny2027/set1-1782-cny2027.png",
+            tag: "🧧 金沙會員專享 · 2027 金羊新春限定",
+            label: "套裝主圖 · 2027 金羊新春限定"
+          },
+          "set-avinichi-trio": {
+            src: "./assets/clean/cny2027/set2-2940-cny2027.png",
+            tag: "🧧 金沙會員專享 · 2027 金羊新春限定",
+            label: "套裝主圖 · 2027 金羊新春限定"
+          },
+          "set-alto-doena": {
+            src: "./assets/clean/cny2027/set3-4888-cny2027.png",
+            tag: "🔥 新春必買推薦 · 2027 金羊新春限定",
+            label: "套裝主圖 · 2027 金羊新春限定"
+          },
+          "macau-vip-set": {
+            src: "./assets/clean/cny2027/set4-8888-cny2027.png",
+            tag: "👑 旗艦限量尊享 · 2027 金羊新春限定",
+            label: "套裝主圖 · 2027 金羊新春旗艦"
+          }
+        };
+        DEFAULT_PRODUCTS.forEach(p => {
+          const ov = cnyOverrides[p.id];
+          if (!ov) return;
+          p.tag = ov.tag;
+          if (Array.isArray(p.slides) && p.slides.length > 0) {
+            p.slides[0].src = ov.src;
+            p.slides[0].label = ov.label;
+          }
+        });
+      } catch (e) { /* safe fallback */ }
+    })();
+
+    // =========================================================================
     // v11 · LANGUAGE ENGINE (繁 / 简 INSTANT SWITCH FOR UI + DEMOS + GUIDES)
     // =========================================================================
     let currentLang = localStorage.getItem("shopper_lang") || "tc";
