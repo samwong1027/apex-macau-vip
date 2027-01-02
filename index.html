@@ -3006,32 +3006,81 @@
       padding: 5px 12px;
       border-radius: 999px;
     }
+    @keyframes kineticPopUp {
+      0% { opacity: 0; transform: translate3d(0, 32px, 0) scale(0.94); filter: blur(4px); }
+      65% { opacity: 1; transform: translate3d(0, -4px, 0) scale(1.015); filter: blur(0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+    }
+    @keyframes kineticSlideIn {
+      0% { opacity: 0; transform: translate3d(-34px, 0, 0) scale(0.96); }
+      70% { opacity: 1; transform: translate3d(4px, 0, 0) scale(1.01); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes kineticShimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
     .idle-chapter-box {
-      max-width: 560px;
-      transition: opacity 0.36s var(--spring-ease), transform 0.36s var(--spring-ease);
+      max-width: 680px;
+      transition: opacity 0.28s var(--spring-ease), transform 0.28s var(--spring-ease);
     }
     .idle-chapter-box.fading {
-      opacity: 0.45;
-      transform: translateY(3px);
+      opacity: 0;
+      transform: translate3d(0, 10px, 0) scale(0.98);
+    }
+    .idle-chapter-box.kinetic-enter .idle-chapter-kicker {
+      animation: kineticSlideIn 0.55s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+    }
+    .idle-chapter-box.kinetic-enter .idle-chapter-title {
+      animation: kineticPopUp 0.65s cubic-bezier(0.22, 1.35, 0.36, 1) 0.08s both;
+    }
+    .idle-chapter-box.kinetic-enter .idle-chapter-certs {
+      animation: kineticPopUp 0.58s cubic-bezier(0.22, 1.35, 0.36, 1) 0.18s both;
+    }
+    .idle-chapter-box.kinetic-enter .idle-chapter-points li:nth-child(1) {
+      animation: kineticSlideIn 0.58s cubic-bezier(0.22, 1.35, 0.36, 1) 0.26s both;
+    }
+    .idle-chapter-box.kinetic-enter .idle-chapter-points li:nth-child(2) {
+      animation: kineticSlideIn 0.58s cubic-bezier(0.22, 1.35, 0.36, 1) 0.38s both;
     }
     .idle-chapter-kicker {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 14px;
+      font-weight: 800;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: #E6C994;
+      color: #F2D299;
       margin-bottom: 14px;
     }
     .idle-chapter-title {
-      font-size: clamp(34px, 4vw, 52px);
-      font-weight: 800;
-      line-height: 1.14;
+      font-size: clamp(44px, 4.8vw, 66px);
+      font-weight: 900;
+      line-height: 1.12;
       letter-spacing: -0.025em;
       color: #FFFFFF;
+      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
       margin: 0 0 18px;
+    }
+    .idle-chapter-certs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+    }
+    .idle-chapter-cert-tag {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #FCE9C2;
+      background: linear-gradient(110deg, rgba(160, 26, 34, 0.72) 0%, rgba(212, 168, 94, 0.38) 50%, rgba(160, 26, 34, 0.72) 100%);
+      background-size: 200% 100%;
+      animation: kineticShimmer 4.5s linear infinite;
+      border: 1px solid rgba(242, 210, 153, 0.55);
+      padding: 6px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
     }
     .idle-chapter-points {
       list-style: none;
@@ -3039,19 +3088,21 @@
       margin: 0;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
     .idle-chapter-points li {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 16px;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.88);
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 10px 16px;
-      border-radius: 14px;
+      gap: 12px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: rgba(14, 12, 16, 0.56);
+      border: 1px solid rgba(242, 210, 153, 0.32);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(10px);
+      padding: 13px 20px;
+      border-radius: 16px;
       width: fit-content;
       max-width: 100%;
     }
@@ -4599,22 +4650,22 @@
     </div>
   </header>
 
-  <!-- Mounted 16:9 Flagship Boutique Holiday TV Commercial Banner (Featured View Top) -->
+  <!-- Mounted 16:9 Flagship Boutique CNY 2027 TV Commercial Banner (Featured View Top) -->
   <div class="hero-tv-wrap" id="heroTvWrap">
     <div class="hero-tv-frame" onclick="openDetail('ds-max-alpha')">
-      <video class="hero-tv-video" id="heroTvVideo" muted loop playsinline preload="none" poster="./assets/holiday/holiday-dualsonic-hero.webp">
-        <source src="./assets/video/dualsonic-holiday-film.mp4" type="video/mp4" />
+      <video class="hero-tv-video" id="heroTvVideo" muted loop playsinline preload="metadata" poster="./assets/video/apex-cny-2027-poster.jpg">
+        <source src="./assets/video/apex-cny-2027-film.mp4" type="video/mp4" />
       </video>
       <div class="hero-tv-scrim"></div>
-      <div class="hero-tv-badge-right" id="tvRightBadge">🎄 HOLIDAY EDITION · MACAU FLAGSHIP</div>
+      <div class="hero-tv-badge-right" id="tvRightBadge">🧧 LUNAR NEW YEAR 2027 · MACAU FLAGSHIP</div>
       <div class="hero-tv-content">
         <div>
-          <div class="hero-tv-kicker" id="tvKicker"><span class="arc-live-dot"></span>HOLIDAY EDITION · 澳門聖誕璀璨禮遇季</div>
-          <h1 class="hero-tv-headline" id="tvHeadline">聖誕璀璨獻禮・重塑立體輪廓</h1>
-          <p class="hero-tv-sub" id="tvSub">韓國專利雙層超聲波 7 合 1 旗艦儀器 · 聖誕專櫃尊享禮盒 · 現場免費體驗</p>
+          <div class="hero-tv-kicker" id="tvKicker"><span class="arc-live-dot"></span>LUNAR NEW YEAR 2027 · 澳門新春璀璨獻禮</div>
+          <h1 class="hero-tv-headline" id="tvHeadline">祝您農曆新年快樂・煥然一新</h1>
+          <p class="hero-tv-sub" id="tvSub">韓國專利雙層 HIFU 7 合 1 旗艦 · KC / CE / FCC 國際認證 · 專櫃現場免費體驗</p>
         </div>
         <div class="hero-tv-foot">
-          <button class="hero-tv-cta" id="tvCtaBtn" onclick="event.stopPropagation(); openDetail('ds-max-alpha')">探索聖誕皇牌 →</button>
+          <button class="hero-tv-cta" id="tvCtaBtn" onclick="event.stopPropagation(); openDetail('ds-max-alpha')">探索新春皇牌 →</button>
           <div class="tv-chapter-bars" id="tvChapterBars">
             <div class="tv-chapter-bar active"></div>
             <div class="tv-chapter-bar"></div>
@@ -4962,10 +5013,10 @@
     </div>
   </div>
 
-  <!-- 30s Fullscreen Luxury Commercial Standby Showcase (ZERO PRICE · Street Stopping Hook) -->
+  <!-- 35s Fullscreen Luxury Commercial Standby Showcase (ZERO PRICE · Street Stopping Hook) -->
   <div class="idle-showcase" id="idleShowcase" onclick="exitStandbyShowcase()" aria-hidden="true">
-    <video class="idle-bg-video" id="idleHeroVideo" muted loop playsinline preload="none" poster="./assets/holiday/holiday-dualsonic-hero.webp">
-      <source src="./assets/video/dualsonic-holiday-film.mp4" type="video/mp4" />
+    <video class="idle-bg-video" id="idleHeroVideo" muted loop playsinline preload="metadata" poster="./assets/video/apex-cny-2027-poster.jpg">
+      <source src="./assets/video/apex-cny-2027-film.mp4" type="video/mp4" />
     </video>
     <div class="idle-scrim"></div>
     <div class="idle-ui-layer">
@@ -4976,28 +5027,34 @@
           <div class="idle-brand-loc">MACAU FLAGSHIP · PARISIAN &amp; LONDONER</div>
         </div>
         <div class="idle-cert-pills">
+          <span class="idle-cert-pill">2027 新春限定</span>
           <span class="idle-cert-pill">KOREA MADE</span>
           <span class="idle-cert-pill">KC · CE · FCC</span>
           <span class="idle-cert-pill" id="idleCertPat">韓國專利技術</span>
         </div>
       </div>
 
-      <div class="idle-chapter-box" id="idleChapterBox">
-        <div class="idle-chapter-kicker" id="idleChapterKicker"><span class="arc-live-dot"></span><span>KOREA PATENTED BEAUTY TECH</span></div>
-        <h1 class="idle-chapter-title" id="idleChapterTitle">10 分鐘<br/>重塑立體輪廓線</h1>
+      <div class="idle-chapter-box kinetic-enter" id="idleChapterBox">
+        <div class="idle-chapter-kicker" id="idleChapterKicker"><span class="arc-live-dot"></span><span>LUNAR NEW YEAR 2027 · SPRING RADIANCE</span></div>
+        <h1 class="idle-chapter-title" id="idleChapterTitle">祝您農曆新年快樂<br/>由內而外綻放光采</h1>
+        <div class="idle-chapter-certs" id="idleChapterCerts">
+          <span class="idle-chapter-cert-tag">KOREA MADE</span>
+          <span class="idle-chapter-cert-tag">KC · CE · FCC 國際認證</span>
+          <span class="idle-chapter-cert-tag">專櫃免費體驗</span>
+        </div>
         <ul class="idle-chapter-points" id="idleChapterPoints">
-          <li><span class="star">✦</span><span>韓國院線級居家超聲波拉提科技</span></li>
-          <li><span class="star">✦</span><span>專櫃現場免費體驗半臉即時輪廓對比</span></li>
+          <li><span class="star">✦</span><span>澳門巴黎人及倫敦人旗艦專櫃・新春限定皇牌登場</span></li>
+          <li><span class="star">✦</span><span>現場免費親身試機，即場見證半臉立體提拉對比</span></li>
         </ul>
       </div>
 
       <div class="idle-bottom-bar">
         <div class="idle-progress-wrap">
           <div class="idle-progress-labels" id="idleProgressLabels">
-            <span class="active">01 聖誕獻禮</span>
-            <span>02 輪廓提拉</span>
-            <span>03 專利 7 合 1</span>
-            <span>04 無限發數認證</span>
+            <span class="active">01 新春獻禮</span>
+            <span>02 Maximum Alpha</span>
+            <span>03 Professional Alpha</span>
+            <span>04 AVINICHI Filler</span>
           </div>
           <div class="tv-chapter-bars" id="idleChapterBars" style="width:340px;">
             <div class="tv-chapter-bar active"></div>
@@ -11676,46 +11733,50 @@
       autoTranslateSubtree("#promoStrip, .arc-editorial-kicker, #arcLiveBadge, #brandModal, #guideModal, #adjustModal");
     }
 
-    // 4-Act Holiday Edition Luxury Commercial Chapters (ZERO PRICE · Verified Facts Only)
+    // 4-Act Lunar New Year 2027 Luxury Commercial Chapters (ZERO PRICE · Verified Certifications & Selling Points)
     const AD_CHAPTERS = [
       {
-        kicker: "HOLIDAY EDITION · 澳門聖誕璀璨禮遇季",
-        tvHeadline: "聖誕璀璨獻禮・重塑立體輪廓",
-        tvSub: "韓國專利雙層超聲波 7 合 1 旗艦儀器 · 聖誕專櫃尊享禮盒 · 現場免費體驗",
-        idleTitle: "聖誕璀璨獻禮<br/>重塑立體輪廓",
+        kicker: "LUNAR NEW YEAR 2027 · 澳門新春璀璨獻禮",
+        tvHeadline: "祝您農曆新年快樂・煥然一新",
+        tvSub: "韓國專利雙層 HIFU 旗艦 · KC / CE / FCC 國際認證 · 專櫃現場免費體驗",
+        idleTitle: "祝您農曆新年快樂<br/>由內而外綻放光采",
+        certs: ["2027 新春限定", "KOREA MADE", "KC · CE · FCC 國際認證"],
         points: [
-          "澳門巴黎人及倫敦人旗艦專櫃 · 聖誕限定皇牌禮盒璀璨登場",
-          "專櫃現場免費體驗韓國院線級提拉科技，親眼見證輪廓蛻變"
+          "澳門巴黎人及倫敦人旗艦專櫃 · 新春限定皇牌儀器與精華登場",
+          "專櫃現場免費體驗韓國院線級提拉科技，即場見證半臉對比"
         ]
       },
       {
-        kicker: "KOREA PATENTED BEAUTY TECH · 韓國高端美容科技",
-        tvHeadline: "10 分鐘・重塑立體輪廓線",
-        tvSub: "韓國專利雙層超聲波 7 合 1 旗艦儀器 · 無限發數免換機頭 · 專櫃免費體驗",
-        idleTitle: "10 分鐘<br/>重塑立體輪廓線",
+        kicker: "DUALSONIC MAXIMUM ALPHA · 韓國專利 7 合 1 旗艦",
+        tvHeadline: "7 合 1 雙層 HIFU・10 分鐘立體提拉",
+        tvSub: "專利雙層超聲波直達 SMAS 筋膜層 · 無限發數免換機頭 · KC / CE / FCC 認證",
+        idleTitle: "Maximum Alpha<br/>7 合 1 雙層 HIFU 旗艦",
+        certs: ["KOREA MADE", "KC · CE · FCC", "無限發數・免換機頭"],
         points: [
-          "韓國院線級居家超聲波拉提科技，專攻下頜線與蘋果肌",
-          "專櫃現場免費體驗，即場親眼見證半臉緊緻對比"
+          "韓國專利雙層 HIFU ＋ RF 射頻 ＋ 微電流，直達 SMAS 筋膜層",
+          "零後續機頭耗材費，屋企 10 分鐘做到美容院級緊緻提拉"
         ]
       },
       {
-        kicker: "PATENTED DUAL-LAYER HIFU · 韓國專利雙層超聲波",
-        tvHeadline: "7 種專業科技・6 大智能模式",
-        tvSub: "專利雙層 HIFU 同步聚焦深淺皮層 · 射頻 RF ＋ 紅光 ＋ 微電流 ＋ 精華導入",
-        idleTitle: "7 種專業科技<br/>6 大智能模式",
+        kicker: "DUALSONIC PROFESSIONAL ALPHA · 院線頂級雙層 HIFU",
+        tvHeadline: "3.0 + 4.5mm 雙重聚焦・深層精準抗老",
+        tvSub: "配備高能量面頭＋專屬眼頭 · 專攻深層鬆弛、雙下巴及眼周細紋 · 韓國原廠製造",
+        idleTitle: "Professional Alpha<br/>院線頂級雙層 HIFU",
+        certs: ["KOREA MADE", "KC · CE · FCC", "3.0 + 4.5mm 同步輸出"],
         points: [
-          "韓國專利雙層 HIFU：單次同時照顧真皮層與深層輪廓",
-          "整合三重射頻 RF、微電流、LED 紅光及精華導入一機全包"
+          "高能量面頭＋專屬眼周機頭，針對眼袋、雙下巴與深層鬆弛",
+          "每兩星期做一次即可維持緊緻輪廓，頂級抗老院線神器"
         ]
       },
       {
-        kicker: "UNLIMITED SHOTS · 韓國原廠國際認證旗艦",
-        tvHeadline: "無限 HIFU 發數・免換機頭",
-        tvSub: "零耗材超高性價比 · 韓國原廠製造 · 通過 KC / CE / FCC 國際安全認證",
-        idleTitle: "無限發數・免換機頭<br/>極致院線性價比",
+        kicker: "AVINICHI MICRO FILLER · 專櫃人氣皇牌撫紋精華",
+        tvHeadline: "60 秒即時視覺撫平眼袋與細紋",
+        tvSub: "無須注射・一扭一撳精準點塗 · 重要場合前居家安全撫紋 · 專櫃現場實測見證",
+        idleTitle: "AVINICHI Micro Filler<br/>60 秒即時撫紋精華",
+        certs: ["專櫃人氣皇牌", "無須注射・居家安全", "60 秒現場見證"],
         points: [
-          "無發數上限、零後續機頭耗材費，全臉眼周長期居家享用",
-          "100% 韓國原廠製造 · 通過 KC / CE / FCC 國際安全認證"
+          "專櫃現場 60 秒即時視覺撫平眼袋、淚溝與眼周細紋",
+          "無蓋旋轉開關＋底部精準點塗，瞬現緊緻飽滿年輕明眸"
         ]
       }
     ];
@@ -11740,13 +11801,25 @@
         document.querySelectorAll("#tvChapterBars .tv-chapter-bar").forEach((b, i) => b.classList.toggle("active", i === idx));
       }
 
-      // Update Fullscreen Standby Showcase (isolated state + cancelled timer!)
+      // Update Fullscreen Standby Showcase (isolated state + cancelled timer + kinetic spring replay!)
       if (updateIdle && (force || idx !== _activeIdleChapter)) {
         _activeIdleChapter = idx;
         const box = document.getElementById("idleChapterBox");
         const iK = document.getElementById("idleChapterKicker");
         const iT = document.getElementById("idleChapterTitle");
+        const iC = document.getElementById("idleChapterCerts");
         const iP = document.getElementById("idleChapterPoints");
+        const applyContent = () => {
+          if (iK) iK.innerHTML = `<span class="arc-live-dot"></span><span>${tr(ch.kicker)}</span>`;
+          if (iT) iT.innerHTML = tr(ch.idleTitle);
+          if (iC) iC.innerHTML = (ch.certs || []).map(c => `<span class="idle-chapter-cert-tag">${tr(c)}</span>`).join("");
+          if (iP) iP.innerHTML = ch.points.map(pt => `<li><span class="star">✦</span><span>${tr(pt)}</span></li>`).join("");
+          if (box) {
+            box.classList.remove("fading", "kinetic-enter");
+            void box.offsetWidth;
+            box.classList.add("kinetic-enter");
+          }
+        };
         if (_idleFadeTimer) {
           clearTimeout(_idleFadeTimer);
           _idleFadeTimer = null;
@@ -11754,17 +11827,11 @@
         if (box && !force) {
           box.classList.add("fading");
           _idleFadeTimer = setTimeout(() => {
-            if (iK) iK.innerHTML = `<span class="arc-live-dot"></span><span>${tr(ch.kicker)}</span>`;
-            if (iT) iT.innerHTML = tr(ch.idleTitle);
-            if (iP) iP.innerHTML = ch.points.map(pt => `<li><span class="star">✦</span><span>${tr(pt)}</span></li>`).join("");
-            box.classList.remove("fading");
+            applyContent();
             _idleFadeTimer = null;
-          }, 180);
+          }, 160);
         } else {
-          if (box) box.classList.remove("fading");
-          if (iK) iK.innerHTML = `<span class="arc-live-dot"></span><span>${tr(ch.kicker)}</span>`;
-          if (iT) iT.innerHTML = tr(ch.idleTitle);
-          if (iP) iP.innerHTML = ch.points.map(pt => `<li><span class="star">✦</span><span>${tr(pt)}</span></li>`).join("");
+          applyContent();
         }
         document.querySelectorAll("#idleChapterBars .tv-chapter-bar").forEach((b, i) => b.classList.toggle("active", i === idx));
         document.querySelectorAll("#idleProgressLabels span").forEach((s, i) => s.classList.toggle("active", i === idx));
